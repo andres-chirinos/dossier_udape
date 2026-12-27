@@ -10,6 +10,7 @@ in visible metadata or search strings.
 from __future__ import annotations
 
 import csv
+import datetime
 import json
 import re
 import shutil
@@ -428,6 +429,292 @@ def strip_accents(text: str) -> str:
     )
 
 
+# Display-only orthography fixes verified across datos/catalogo.csv (read-only upstream).
+TITLE_TYPOS: list[tuple[str, str]] = [
+    (r"\bautoreguladas\b", "autorreguladas"),
+    (r"\bsexo,por\b", "sexo, por"),
+    (r"\bhumanistico\b", "humanístico"),
+    (r"\bMatricula\b", "Matrícula"),
+    (r"\bmatricula\b", "matrícula"),
+    (r"\bsegun\b", "según"),
+    (r"\batentidos\b", "atendidos"),
+    (r"\brecaidas\b", "recaídas"),
+    (r"\baños\s+,", "años,"),
+    (r"\bÍndicadores\b", "Indicadores"),
+]
+
+UNIT_TYPOS: list[tuple[str, str]] = [
+    (r"\bEn porcetaje\b", "En porcentaje"),
+    (
+        r"\bEn miles de Dólares Americanos y Porcentaje\b",
+        "En miles de dólares y porcentaje",
+    ),
+    (r"\bPROMEDIO MENSUAL\b", "Promedio mensual"),
+]
+
+# Explicit acronym restoration AFTER optional sentence-casing (avoids Spanish words like "sin"/"can").
+ACRONYM_TOKENS: list[tuple[str, str]] = [
+    (r"\bd\.e\.g\.", "DEG"),
+    (r"\be\.c\.u\./euro\b", "ECU/euro"),
+    (r"\be\.c\.u\.", "ECU"),
+    (r"\bvih\s*/\s*sida\b", "VIH/SIDA"),
+    (r"\brc\s*-\s*iva\b", "RC-IVA"),
+    (r"\bex\s*-\s*enaf\b", "ex-ENAF"),
+    (r"\bhipc\s+ii\b", "HIPC II"),
+    (r"\bhipc\s+i\b", "HIPC I"),
+    (r"\bifds\b", "IFD"),
+    (r"\b(afp|aladi|anb|aps|asfi|abc|bbva|bcb|bcg|bid|bm|boa|caf|ciiu|comibol|cuci|cuode|enaf|ende|enfe|entel|fgt|fmi|ga|glp|hipc|ibc|idh|iehd|ifd|ina|ine|invofim|it|itf|iue|iva|lab|mdri|mercosur|nbi|ods|pib|rin|safci|sida|sip|siprunpcd|sspam|sumi|tgn|udape|ufv|unasur|unibol|vih|wti|ypfb)\b", ""),
+]
+
+# Explicit proper-noun phrase map (never blind Title Case).
+PROPER_NOUN_PHRASES: list[tuple[str, str]] = [
+    (r"\bministerio de trabajo, empleo y previsión social\b", "Ministerio de Trabajo, Empleo y Previsión Social"),
+    (r"\bservicio plurinacional de defensa pública\b", "Servicio Plurinacional de Defensa Pública"),
+    (r"\bgestora pública de la seguridad social de largo plazo\b", "Gestora Pública de la Seguridad Social de Largo Plazo"),
+    (r"\byacimientos petrolíferos fiscales bolivianos\b", "Yacimientos Petrolíferos Fiscales Bolivianos"),
+    (r"\badministradora boliviana de carreteras\b", "Administradora Boliviana de Carreteras"),
+    (r"\bempresa nacional de ferrocarriles\b", "Empresa Nacional de Ferrocarriles"),
+    (r"\bempresa nacional de electricidad\b", "Empresa Nacional de Electricidad"),
+    (r"\bcorporación minera de bolivia\b", "Corporación Minera de Bolivia"),
+    (r"\binstituto boliviano de ceguera\b", "Instituto Boliviano de Ceguera"),
+    (r"\bobjetivos de desarrollo sostenible\b", "Objetivos de Desarrollo Sostenible"),
+    (r"\btesoro general de la nación\b", "Tesoro General de la Nación"),
+    (r"\btesoro general\b", "Tesoro General"),
+    (r"\bbanco central de bolivia\b", "Banco Central de Bolivia"),
+    (r"\bbanco central\b", "Banco Central"),
+    (r"\bAFP futuro de bolivia\b", "AFP Futuro de Bolivia"),
+    (r"\bAFP previsión BBVA\b", "AFP Previsión BBVA"),
+    (r"\bpolicía boliviana\b", "Policía Boliviana"),
+    (r"\bley del diálogo 2000\b", "Ley del Diálogo 2000"),
+    (r"\bley 843\b", "Ley 843"),
+    (r"\bfoster,?\s+greer y thorbecke\b", "Foster, Greer y Thorbecke"),
+    (r"\bjuancito pinto\b", "Juancito Pinto"),
+    (r"\bjuana azurduy\b", "Juana Azurduy"),
+    (r"\brenta dignidad\b", "Renta Dignidad"),
+    (r"\bmi salud\b", "Mi Salud"),
+    (r"\bsanta cruz de la sierra\b", "Santa Cruz de la Sierra"),
+    (r"\bsanta cruz\b", "Santa Cruz"),
+    (r"\bchuquisaca\b", "Chuquisaca"),
+    (r"\bla paz\b", "La Paz"),
+    (r"\bel alto\b", "El Alto"),
+    (r"\bcochabamba\b", "Cochabamba"),
+    (r"\boruro\b", "Oruro"),
+    (r"\bpotosí\b", "Potosí"),
+    (r"\btarija\b", "Tarija"),
+    (r"\bbeni\b", "Beni"),
+    (r"\bpando\b", "Pando"),
+    (r"\bsucre\b", "Sucre"),
+    (r"\btrinidad\b", "Trinidad"),
+    (r"\bcobija\b", "Cobija"),
+    (r"\bvinto\b", "Vinto"),
+    (r"\bbolivia\b", "Bolivia"),
+]
+
+SERIE_METHODOLOGY: dict[str, dict[str, str]] = {
+    "c01050108": {},
+    "c01050113": {},
+    "c02070102": {},
+    "c02070103": {},
+    "c03020202": {"1": "base 1995", "2": "base 2017"},
+    "c03060101": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+    "c03060102": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+    "c03060103": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+    "c03060218": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+    "c03060219": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+    "c03060220": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+    "c03060301": {"1": "canasta 1990/1997", "2": "canasta 2015–2016"},
+}
+
+ACTIVIDAD_SHORT_LABELS: dict[str, str] = {
+    "Agricultura, ganadería, silvicultura y pesca": "Agricultura y ganadería",
+    "Actividades de alojamiento y de servicio de comidas y bebidas": "Alojamiento y comidas",
+    "Enseñanza": "Enseñanza",
+    "Comunicación e informaciones": "Comunicaciones",
+    "Administración pública": "Administración pública",
+    "Actividades artísticas, de entretenimiento, recreativas y otros servicios": "Otros servicios y cultura",
+    "Industrias manufactureras": "Industria manufacturera",
+    "Actividades de atención de la salud humana y de asistencia social": "Salud y asistencia social",
+    "Suministro de electricidad, agua y recolección de desechos sólidos": "Electricidad y agua",
+    "Comercio; reparación de vehículos automotores y motocicletas": "Comercio",
+    "Transporte y almacenamiento": "Transporte y almacenamiento",
+    "Actividades inmobiliarias, empresariales y de alquiler": "Inmobiliarias y alquiler",
+    "Actividades financieras y de seguros": "Finanzas y seguros",
+    "Actividad extractiva": "Actividad extractiva",
+    "Impuestos a los productos netos de subvenciones": "Impuestos netos",
+    "Construcción": "Construcción",
+}
+
+TOTAL_ROTULO_RE = re.compile(
+    r"\b(total|subtotal|resultado|utilidad|d[eé]ficit|super[aá]vit|ahorro|saldo|flujo neto|pasivo y patrimonio|patrimonio neto)\b",
+    re.IGNORECASE,
+)
+
+
+def _sentence_case_if_caps(text: str) -> str:
+    letters = [c for c in text if c.isalpha()]
+    if len(letters) < 6:
+        return text
+    if sum(c.isupper() for c in letters) / len(letters) < 0.70:
+        return text
+    lowered = list(text.lower())
+    for i, ch in enumerate(lowered):
+        if ch.isalpha():
+            lowered[i] = ch.upper()
+            break
+    return "".join(lowered)
+
+
+def normalize_editorial_title(raw: str | None) -> str:
+    s = sanitize_display_text(raw)
+    if not s:
+        return ""
+    s = _sentence_case_if_caps(s)
+    for pat, repl in TITLE_TYPOS:
+        s = re.sub(pat, repl, s)
+    for pat, repl in ACRONYM_TOKENS:
+        if repl:
+            s = re.sub(pat, repl, s, flags=re.IGNORECASE)
+        else:
+            s = re.sub(pat, lambda m: m.group(1).upper(), s, flags=re.IGNORECASE)
+    for pat, repl in PROPER_NOUN_PHRASES:
+        s = re.sub(pat, repl, s, flags=re.IGNORECASE)
+    # Restore "SAFCI-Mi Salud" hyphen capitalization cleanly
+    s = re.sub(r"\bsafci\s*-\s*mi salud\b", "SAFCI-Mi Salud", s, flags=re.IGNORECASE)
+    # Normalize spaced hyphen before acronyms like "ex - ENAF" already handled, clean duplicate spaces
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def normalize_editorial_unit(raw: str | None) -> str:
+    s = sanitize_display_text(raw)
+    if not s:
+        return "Unidad según serie"
+    for pat, repl in UNIT_TYPOS:
+        s = re.sub(pat, repl, s, flags=re.IGNORECASE)
+    s = re.sub(r"\b(mmpc|mpc|paf|pib|safi)\b", lambda m: m.group(1).upper(), s, flags=re.IGNORECASE)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def compact_unit(unidad: str) -> str:
+    if len(unidad) <= 48:
+        return unidad
+    if ";" in unidad:
+        first = unidad.split(";", 1)[0].strip()
+        if 4 <= len(first) <= 44:
+            return f"{first}…"
+        return "Múltiples unidades"
+    return unidad[:45].rsplit(" ", 1)[0].rstrip(" ,;·") + "…"
+
+
+def unit_rank(unidad: str) -> int:
+    u = strip_accents(unidad.lower())
+    if "variacion porcentual" in u or ("variacion" in u and "%" in u) or "tasa de variacion" in u:
+        return 3
+    if any(
+        k in u
+        for k in (
+            "estructura porcentual",
+            "composicion porcentual",
+            "distribucion porcentual",
+            "participacion porcentual",
+        )
+    ):
+        return 2
+    if u in ("en porcentaje", "porcentaje", "unidad segun serie"):
+        return 1
+    return 0
+
+
+def is_total_variable(v_tipo: str, v_rot: str) -> bool:
+    return v_tipo in ("compuesta", "parcial") or bool(TOTAL_ROTULO_RE.search(v_rot))
+
+
+def compute_accounting_levels(
+    x_vars: list[dict[str, Any]], x_idents: list[dict[str, Any]]
+) -> dict[str, int]:
+    """Derive safe top-down visual indentation levels (0..4) for accounting variables.
+
+    Only uses strict preceding additive parent->child links (pos[parent] < pos[child])
+    from x-identidades and parte_de, excluding cross-block balance/difference equations
+    so Pasivo is never indented under Activo and Ingresos totales never under sup_def_global.
+    """
+    order = [str(v.get("nombre") or "").strip() for v in x_vars]
+    order = [n for n in order if n]
+    pos = {name: idx for idx, name in enumerate(order)}
+    candidates: dict[str, list[str]] = {name: [] for name in order}
+
+    excluded_prefixes = ("sup_def_", "def_", "saldo_", "resultado_", "ahorro_", "brecha_")
+    balance_lhs = {"activo", "total_activo", "activos"}
+
+    for ident in x_idents:
+        formula = str(ident.get("formula") or "").strip()
+        if formula.count("=") != 1:
+            continue
+        lhs_raw, rhs_raw = formula.split("=", 1)
+        lhs = lhs_raw.strip()
+        if lhs not in pos or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", lhs):
+            continue
+        if "/" in rhs_raw or "*" in rhs_raw:
+            continue
+        lhs_low = lhs.lower()
+        if lhs_low.startswith(excluded_prefixes):
+            continue
+        if lhs_low == "financiamiento" and any(
+            tok in rhs_raw.lower() for tok in ("sup_def", "def_")
+        ):
+            continue
+        rhs_tokens = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", rhs_raw)
+        if len(rhs_tokens) < 2:
+            continue
+        rhs_low_set = {t.lower() for t in rhs_tokens}
+        if lhs_low in balance_lhs and any(
+            ("pasivo" in t or "patrimonio" in t) for t in rhs_low_set
+        ):
+            continue
+        if "pasivo" in lhs_low and "patrimonio" in lhs_low:
+            continue
+        for child in rhs_tokens:
+            if child != lhs and child in pos and pos[lhs] < pos[child]:
+                candidates[child].append(lhs)
+
+    for v in x_vars:
+        child = str(v.get("nombre") or "").strip()
+        parent = str(v.get("parte_de") or "").strip()
+        if (
+            child
+            and parent
+            and child != parent
+            and child in pos
+            and parent in pos
+            and pos[parent] < pos[child]
+        ):
+            candidates[child].append(parent)
+
+    parent_of: dict[str, str] = {}
+    for child, parents in candidates.items():
+        if parents:
+            # Nearest preceding valid parent yields exact nested statement indentation
+            parent_of[child] = max(set(parents), key=lambda p: pos[p])
+
+    memo: dict[str, int] = {}
+
+    def depth(node: str, stack: set[str]) -> int:
+        if node in memo:
+            return memo[node]
+        p = parent_of.get(node)
+        if not p or p in stack:
+            memo[node] = 0
+            return 0
+        stack.add(node)
+        val = min(4, depth(p, stack) + 1)
+        stack.remove(node)
+        memo[node] = val
+        return val
+
+    return {name: depth(name, set()) for name in order}
+
+
 def humanize_identifier(raw: str) -> str:
     if raw in COLUMN_LABELS:
         return COLUMN_LABELS[raw]
@@ -623,6 +910,24 @@ def load_ine_municipios() -> dict[str, str]:
     return out
 
 
+def load_ine_municipios_full() -> dict[str, str]:
+    """Load official full INE DPA municipality names (343 rows) for search labels."""
+    path = KNOWLEDGE_DIR / "references" / "ine-dpa" / "municipios.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"Missing INE DPA municipios reference: {path}")
+    out: dict[str, str] = {}
+    with path.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            code = (row["codigo_ine"] or "").strip()
+            muni = (row["municipio"] or "").strip()
+            if not code or not muni:
+                raise AssertionError(f"Invalid row in {path}: {row!r}")
+            out[code] = muni
+    if len(out) != 343:
+        raise AssertionError(f"Expected 343 INE DPA municipalities, got {len(out)}")
+    return out
+
+
 def write_json(path: Path, data: Any) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -691,6 +996,14 @@ def main() -> int:
     city_xw = load_crosswalk("ciudades_a_ine.csv")
     lugar_xw = load_crosswalk("lugares_a_ine.csv")
     ine_munis = load_ine_municipios()
+    ine_munis_full = load_ine_municipios_full()
+
+    muni_targets_by_raw: dict[str, set[str]] = {}
+    for src_key, (tgt, card) in muni_xw.items():
+        if not tgt or card == "1:0" or "|" not in src_key:
+            continue
+        _, raw_m_part = src_key.split("|", 1)
+        muni_targets_by_raw.setdefault(raw_m_part.strip(), set()).add(tgt)
 
     con = duckdb.connect()
 
@@ -710,6 +1023,8 @@ def main() -> int:
     pkg_by_code: dict[str, Path] = {}
     paquete_by_code: dict[str, str] = {}
     contable_muni_parquets: list[Path] = []
+    all_parquet_years: set[int] = set()
+    serie_tables_count = 0
 
     total_parquets = 0
     total_rows = 0
@@ -747,8 +1062,8 @@ def main() -> int:
         if freq_raw not in FRECUENCIA_LABELS:
             raise AssertionError(f"Unmapped frecuencia {freq_raw!r} in {codigo}")
 
-        titulo_clean = sanitize_display_text(row["titulo"])
-        unidad_clean = sanitize_display_text(row["unidad"]) or "Unidad según serie"
+        titulo_clean = normalize_editorial_title(row["titulo"])
+        unidad_clean = normalize_editorial_unit(row["unidad"])
         if contains_forbidden(titulo_clean):
             raise AssertionError(f"Dirty titulo in {codigo}: {titulo_clean!r}")
 
@@ -781,13 +1096,48 @@ def main() -> int:
             pkg_rows += row_count
 
             # Inspect schema cleanly
+            pq_sql_escaped = str(pq_path).replace("'", "''")
             schema_rows = con.execute(
-                f"DESCRIBE SELECT * FROM read_parquet('{str(pq_path).replace(chr(39), chr(39)*2)}')"
+                f"DESCRIBE SELECT * FROM read_parquet('{pq_sql_escaped}')"
             ).fetchall()
             col_names = {cn for cn, *_ in schema_rows}
             has_variable_col = "variable" in col_names
+            if "anio" in col_names:
+                ys = con.execute(
+                    f"SELECT DISTINCT TRY_CAST(anio AS INT) FROM read_parquet('{pq_sql_escaped}') "
+                    "WHERE TRY_CAST(anio AS INT) IS NOT NULL"
+                ).fetchall()
+                all_parquet_years.update(int(y[0]) for y in ys)
             if is_model and "departamento" in col_names and "municipio" in col_names:
                 contable_muni_parquets.append(pq_path)
+
+            serie_labels: dict[str, str] | None = None
+            if "serie" in col_names:
+                serie_tables_count += 1
+                method_map = SERIE_METHODOLOGY.get(codigo, {})
+                s_rows = con.execute(
+                    f"SELECT CAST(serie AS VARCHAR), MIN(TRY_CAST(anio AS INT)), MAX(TRY_CAST(anio AS INT)) "
+                    f"FROM read_parquet('{pq_sql_escaped}') WHERE serie IS NOT NULL "
+                    "GROUP BY serie ORDER BY serie"
+                ).fetchall()
+                serie_labels = {}
+                for s_val, y_min, y_max in s_rows:
+                    s_key = str(s_val).strip()
+                    if y_min is not None and y_max is not None:
+                        span = f"{y_min}" if y_min == y_max else f"{y_min}–{y_max}"
+                    else:
+                        span = ""
+                    method = method_map.get(s_key, "")
+                    if span and method:
+                        serie_labels[s_key] = f"Serie {s_key} ({span}, {method})"
+                    elif span:
+                        serie_labels[s_key] = f"Serie {s_key} ({span})"
+                    elif method:
+                        serie_labels[s_key] = f"Serie {s_key} ({method})"
+                    else:
+                        serie_labels[s_key] = f"Serie {s_key}"
+                if not serie_labels:
+                    raise AssertionError(f"Empty serieLabels for {codigo}/{table_id}")
 
             columnas_out = []
             for col_name, col_type, *_ in schema_rows:
@@ -816,8 +1166,12 @@ def main() -> int:
                     }
                 )
 
+            x_vars = res.get("x-variables") or []
+            identidades = res.get("x-identidades") or []
+            var_levels = compute_accounting_levels(x_vars, identidades) if is_model else {}
+
             variables_out = []
-            for var in res.get("x-variables") or []:
+            for var in x_vars:
                 v_name = str(var.get("nombre") or "").strip()
                 raw_rot = str(var.get("rotulo") or "")
                 # Source x-identidades confirm leading "() " markers represent subtracted items (c01060303)
@@ -839,30 +1193,36 @@ def main() -> int:
                 }.get(v_tipo, "Partida")
                 if v_name:
                     res_var_map[v_name] = v_rot
-                    variables_out.append(
-                        {"key": v_name, "rotulo": v_rot, "tipo": tipo_label}
-                    )
+                    var_entry: dict[str, Any] = {
+                        "key": v_name,
+                        "rotulo": v_rot,
+                        "tipo": tipo_label,
+                    }
+                    if is_model:
+                        var_entry["nivel"] = var_levels.get(v_name, 0)
+                        var_entry["esTotal"] = is_total_variable(v_tipo, v_rot)
+                    variables_out.append(var_entry)
 
-            identidades = res.get("x-identidades") or []
             diff_count = 0
             for ident in identidades:
                 nc = ident.get("no_cumple")
                 if nc:
                     diff_count += len(nc) if isinstance(nc, list) else 1
 
-            tablas_out.append(
-                {
-                    "id": table_id,
-                    "nombre": humanize_table_name(table_id, len(resources)),
-                    "archivoCsv": f"data/cuadros/{codigo}/{table_id}.csv",
-                    "archivoParquet": f"data/cuadros/{codigo}/{table_id}.parquet",
-                    "filas": row_count,
-                    "columnas": columnas_out,
-                    "variables": variables_out,
-                    "tieneDiferencias": diff_count > 0,
-                    "diferenciasCount": diff_count,
-                }
-            )
+            tabla_entry: dict[str, Any] = {
+                "id": table_id,
+                "nombre": humanize_table_name(table_id, len(resources)),
+                "archivoCsv": f"data/cuadros/{codigo}/{table_id}.csv",
+                "archivoParquet": f"data/cuadros/{codigo}/{table_id}.parquet",
+                "filas": row_count,
+                "columnas": columnas_out,
+                "variables": variables_out,
+                "tieneDiferencias": diff_count > 0,
+                "diferenciasCount": diff_count,
+            }
+            if serie_labels is not None:
+                tabla_entry["serieLabels"] = serie_labels
+            tablas_out.append(tabla_entry)
 
         expected_row_count = int(row["filas"]) if row["filas"] else pkg_rows
         if pkg_rows != expected_row_count:
@@ -886,7 +1246,7 @@ def main() -> int:
             "anioFin": a_fin,
             "periodo": format_periodo_range(a_ini, a_fin),
             "filas": pkg_rows,
-            "tipo": "Contable" if is_model else "Estándar",
+            "tieneBalance": is_model,
             "enRevision": revisar,
             "notaRevision": (
                 "Cifras marcadas para revisión de fuente. Se recomienda contrastar con la publicación oficial antes de citar."
@@ -989,7 +1349,9 @@ def main() -> int:
         if not val_str:
             continue
 
-        if col_low == "variable":
+        if re.fullmatch(r"#+", val_str):
+            val_str = "Sin especificar"
+        elif col_low == "variable":
             vmap = var_rotulo_by_pkg.get(paquete, {})
             mapped = vmap.get(val_str)
             if not mapped:
@@ -1003,6 +1365,13 @@ def main() -> int:
                 val_str = CANONICAL_DEPTOS[code_ine]
             else:
                 continue
+        elif col_low == "municipio":
+            tgts = muni_targets_by_raw.get(val_str)
+            if tgts and len(tgts) == 1:
+                only_tgt = next(iter(tgts))
+                val_str = ine_munis_full.get(only_tgt, sanitize_display_text(val_str))
+            else:
+                val_str = sanitize_display_text(val_str)
         else:
             val_str = sanitize_display_text(val_str)
 
@@ -1077,16 +1446,20 @@ def main() -> int:
         paquete = paquete_by_code[entry["slug"]]
         kw_tokens = kw_by_pkg.get(paquete, [])
         kw_str = " ".join(kw_tokens)
-        detail = f"{entry['area']} · {entry['subarea']} · {entry['periodo']} · {entry['territorio']}"
+        unit_short = compact_unit(entry["unidad"])
         if entry["subtitulo"]:
             detail = f"{entry['area']} · {entry['subarea']} · {entry['subtitulo']} · {entry['territorio']}"
+        elif unit_short and unit_short != "Unidad según serie":
+            detail = f"{entry['area']} · {entry['subarea']} · {entry['periodo']} · {unit_short} · {entry['territorio']}"
+        else:
+            detail = f"{entry['area']} · {entry['subarea']} · {entry['periodo']} · {entry['territorio']}"
         search_index.append(
             {
                 "label": entry["titulo"],
                 "detail": detail,
-                "kind": entry["tipo"],
+                "kind": entry["frecuencia"],
                 "href": f"datos/?cuadro={entry['slug']}",
-                "keywords": f"{entry['subarea']} {entry['territorio']} {entry['frecuencia']} {kw_str}".strip(),
+                "keywords": f"{entry['subarea']} {entry['territorio']} {entry['frecuencia']} {unit_short} {kw_str}".strip(),
             }
         )
 
@@ -1296,7 +1669,17 @@ def main() -> int:
         },
     }
 
-    # Helper: subarea catalog summaries per area
+    if serie_tables_count < 12:
+        raise AssertionError(f"Expected >=12 serie-column tables, got {serie_tables_count}")
+    if not all_parquet_years:
+        raise AssertionError("No integer years found across parquets")
+
+    anio_min_all = min(all_parquet_years)
+    anio_max_all = max(all_parquet_years)
+    current_year = datetime.date.today().year
+    anio_max_obs = max(y for y in all_parquet_years if y <= current_year)
+
+    # Helper: subarea catalog summaries per area (deduplicated by base title)
     def area_subareas(area_key: str) -> list[dict[str, Any]]:
         grouped: dict[str, list[dict[str, Any]]] = {}
         for item in catalog_out:
@@ -1306,6 +1689,32 @@ def main() -> int:
         for sk, items in sorted(grouped.items(), key=lambda kv: (-len(kv[1]), kv[0])):
             years_max = max((x["anioFin"] or 0) for x in items)
             years_min = min((x["anioInicio"] or 9999) for x in items if x["anioInicio"])
+            ranked = sorted(
+                items,
+                key=lambda i: (
+                    -(i["anioFin"] or 0),
+                    unit_rank(i["unidad"]),
+                    -((i["anioFin"] - i["anioInicio"]) if i["anioFin"] and i["anioInicio"] else 0),
+                    -i["filas"],
+                    i["slug"],
+                ),
+            )
+            picked: list[dict[str, Any]] = []
+            skipped: list[dict[str, Any]] = []
+            seen_base: set[str] = set()
+            for x in ranked:
+                base_key = strip_accents(re.sub(r"\s+", " ", x["titulo"].lower()).strip())
+                if base_key not in seen_base and len(picked) < 5:
+                    seen_base.add(base_key)
+                    picked.append(x)
+                else:
+                    skipped.append(x)
+            # Backfill from secondary variants ONLY when the subárea has fewer than 5 unique base titles
+            if len(picked) < 5 and len(seen_base) < 5:
+                for x in skipped:
+                    picked.append(x)
+                    if len(picked) >= 5:
+                        break
             out.append(
                 {
                     "clave": sk,
@@ -1321,112 +1730,211 @@ def main() -> int:
                             "slug": x["slug"],
                             "titulo": x["titulo"],
                             "periodo": x["periodo"],
+                            "unidad": compact_unit(x["unidad"]),
                             "territorio": x["territorio"],
-                            "tipo": x["tipo"],
                         }
-                        for x in sorted(items, key=lambda i: (-(i["anioFin"] or 0), -i["filas"]))[:5]
+                        for x in picked
                     ],
                 }
             )
         return out
 
-    # 2) Economía view
-    pib_ramas_2024 = [
-        {"rama": sanitize_display_text(r).lstrip("0123456789. ").capitalize(), "valor": round(float(v), 2)}
-        for r, v in con.execute(
-            f"SELECT rama_actividad, valor FROM read_parquet('{pq_file('c01010102')}') "
-            "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c01010102") + "')) "
-            "AND valor IS NOT NULL "
-            "AND regexp_matches(rama_actividad, '^[0-9]+\\.\\s') "
-            "ORDER BY valor DESC"
+    # 2) Economía view (4 distinct macro charts — ZERO overlap with Resumen)
+    act_latest_yr = int(
+        con.execute(
+            f"SELECT MAX(anio) FROM read_parquet('{pq_file('c01010130')}') WHERE valor IS NOT NULL"
+        ).fetchone()[0]
+    )
+    act_pib_row = con.execute(
+        f"SELECT valor FROM read_parquet('{pq_file('c01010130')}') "
+        f"WHERE anio = {act_latest_yr} AND nivel = 1 AND concepto = 'PRODUCTO INTERNO BRUTO'"
+    ).fetchone()
+    if act_pib_row is None or act_pib_row[0] is None:
+        raise AssertionError(f"Missing PIB total row in c01010130 for {act_latest_yr}")
+    act_pib_val = round(float(act_pib_row[0]), 2)
+    act_rows = [
+        {
+            "rama": ACTIVIDAD_SHORT_LABELS.get(str(c).strip(), sanitize_display_text(c)),
+            "detalle": sanitize_display_text(c),
+            "valor": round(float(v), 2),
+        }
+        for c, v in con.execute(
+            f"SELECT concepto, valor FROM read_parquet('{pq_file('c01010130')}') "
+            f"WHERE anio = {act_latest_yr} AND nivel = 2 AND valor IS NOT NULL "
+            "ORDER BY valor DESC, concepto ASC"
         ).fetchall()
     ]
-    if len(pib_ramas_2024) != 10 or len({r["rama"] for r in pib_ramas_2024}) != 10:
+    if len(act_rows) != 16:
+        raise AssertionError(f"Expected 16 nivel=2 activities in c01010130 ({act_latest_yr}), got {len(act_rows)}")
+
+    # Deuda pública externa por acreedor (c01020401) + interna del TGN (c01030901) — BOTH verified in Millones de dólares
+    deuda_recon = con.execute(
+        f"SELECT anio, "
+        "MAX(CASE WHEN variable = 'total' THEN valor END) AS tot, "
+        "SUM(CASE WHEN variable = 'multilateral' THEN valor ELSE 0 END) AS multi, "
+        "SUM(CASE WHEN variable = 'bilateral' THEN valor ELSE 0 END) AS bilat, "
+        "SUM(CASE WHEN variable IN ('privados','titulos_deuda','fmi','fmi_asignaciones','moneda_depositos') THEN valor ELSE 0 END) AS otros "
+        f"FROM read_parquet('{pq_file('c01020401', 'deuda.parquet')}') "
+        "WHERE concepto = 'saldo_final' AND valor IS NOT NULL "
+        "GROUP BY anio ORDER BY anio"
+    ).fetchall()
+    if not deuda_recon:
+        raise AssertionError("Empty deuda externa series from c01020401")
+    deuda_ext_puntos: list[dict[str, Any]] = []
+    deuda_ext_totales: list[dict[str, Any]] = []
+    for yr, tot, multi, bilat, otros in deuda_recon:
+        if tot is None:
+            raise AssertionError(f"Missing total saldo_final in c01020401 for {yr}")
+        comp_sum = float(multi) + float(bilat) + float(otros)
+        if abs(float(tot) - comp_sum) > 1.0:
+            raise AssertionError(
+                f"c01020401 saldo_final mismatch in {yr}: total={tot} vs components={comp_sum}"
+            )
+        deuda_ext_totales.append({"anio": int(yr), "valor": round(float(tot), 1)})
+        deuda_ext_puntos.append({"anio": int(yr), "categoria": "Multilateral", "valor": round(float(multi), 1)})
+        deuda_ext_puntos.append({"anio": int(yr), "categoria": "Bilateral", "valor": round(float(bilat), 1)})
+        deuda_ext_puntos.append({"anio": int(yr), "categoria": "Títulos y otros", "valor": round(float(otros), 1)})
+
+    deuda_int_series = [
+        {"anio": int(a), "valor": round(float(v), 1)}
+        for a, v in con.execute(
+            f"SELECT anio, valor FROM read_parquet('{pq_file('c01030901', 'stock.parquet')}') "
+            "WHERE variable = 'total' AND valor IS NOT NULL ORDER BY anio"
+        ).fetchall()
+    ]
+    if not deuda_int_series:
+        raise AssertionError("Empty deuda interna TGN series from c01030901")
+
+    # Recaudación de renta interna por tipo de impuesto (c01030401, miles Bs -> millones Bs)
+    trib_raw = con.execute(
+        f"SELECT anio, "
+        "MAX(CASE WHEN nivel = 1 AND concepto = 'Total' THEN valor END) AS tot, "
+        "SUM(CASE WHEN nivel = 2 AND concepto IN ('Valor Agregado (M.Int.)', 'Valor Agregado (Imp.)') THEN valor ELSE 0 END) AS iva, "
+        "SUM(CASE WHEN nivel = 2 AND concepto = 'Impuesto a las Utilidades de las Empresas' THEN valor ELSE 0 END) AS iue, "
+        "SUM(CASE WHEN nivel = 2 AND concepto = 'Transacciones' THEN valor ELSE 0 END) AS it, "
+        "SUM(CASE WHEN nivel = 2 AND concepto IN ('Impuesto Directo a los Hidrocarburos', 'Impuesto Especial a los Hidrocarburos y su Derivados') THEN valor ELSE 0 END) AS idh_iehd "
+        f"FROM read_parquet('{pq_file('c01030401')}') "
+        "WHERE valor IS NOT NULL GROUP BY anio ORDER BY anio"
+    ).fetchall()
+    if len(trib_raw) < 35:
+        raise AssertionError(f"Unexpected row count in c01030401: {len(trib_raw)}")
+    tributos_puntos: list[dict[str, Any]] = []
+    tributos_totales: list[dict[str, Any]] = []
+    for yr, tot, iva, iue, it_val, idh_iehd in trib_raw:
+        if tot is None:
+            raise AssertionError(f"Missing Total row in c01030401 for {yr}")
+        otros_val = float(tot) - (float(iva) + float(iue) + float(it_val) + float(idh_iehd))
+        if otros_val < -1.0:
+            raise AssertionError(f"Negative Otros residual in c01030401 for {yr}: {otros_val}")
+        otros_val = max(0.0, otros_val)
+        tributos_totales.append({"anio": int(yr), "valor": round(float(tot) / 1000.0, 1)})
+        tributos_puntos.append({"anio": int(yr), "categoria": "IVA", "valor": round(float(iva) / 1000.0, 1)})
+        tributos_puntos.append({"anio": int(yr), "categoria": "IUE", "valor": round(float(iue) / 1000.0, 1)})
+        tributos_puntos.append({"anio": int(yr), "categoria": "IT", "valor": round(float(it_val) / 1000.0, 1)})
+        tributos_puntos.append({"anio": int(yr), "categoria": "IDH e IEHD", "valor": round(float(idh_iehd) / 1000.0, 1)})
+        tributos_puntos.append({"anio": int(yr), "categoria": "Otros", "valor": round(otros_val / 1000.0, 1)})
+
+    # Sistema de intermediación financiera: cartera y depósitos (c01060101 / c01060102, miles Bs -> millones Bs)
+    cartera_rows = con.execute(
+        f"SELECT anio, valor FROM read_parquet('{pq_file('c01060101')}') "
+        "WHERE nivel = 1 AND concepto = 'Total' AND valor IS NOT NULL ORDER BY anio"
+    ).fetchall()
+    depositos_rows = con.execute(
+        f"SELECT anio, valor FROM read_parquet('{pq_file('c01060102')}') "
+        "WHERE nivel = 1 AND concepto = 'Total' AND valor IS NOT NULL ORDER BY anio"
+    ).fetchall()
+    if len(cartera_rows) != 15 or len(depositos_rows) != 15:
         raise AssertionError(
-            f"Expected 10 distinct top-level GDP branches from c01010102, got {len(pib_ramas_2024)}: {pib_ramas_2024!r}"
+            f"Expected 15 years in c01060101/c01060102, got {len(cartera_rows)}/{len(depositos_rows)}"
         )
-    exp_off_row = con.execute(
-        f"SELECT valor FROM read_parquet('{pq_file('c01020201')}') "
-        f"WHERE anio = {int(exp_latest_year)} AND concepto = 'TOTAL VALOR OFICIAL'"
-    ).fetchone()
-    if exp_off_row is None or exp_off_row[0] is None:
-        raise AssertionError(f"Missing TOTAL VALOR OFICIAL for c01020201 year {exp_latest_year}")
-    exp_off_val = round(float(exp_off_row[0]), 1)
-    exp_off_es = f"{exp_off_val:,.1f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    finanzas_puntos = [
+        {"anio": int(a), "categoria": "Cartera", "valor": round(float(v) / 1000.0, 1)}
+        for a, v in cartera_rows
+    ] + [
+        {"anio": int(a), "categoria": "Depósitos", "valor": round(float(v) / 1000.0, 1)}
+        for a, v in depositos_rows
+    ]
+    finanzas_puntos.sort(key=lambda r: (r["anio"], r["categoria"]))
+    cartera_latest = {"anio": int(cartera_rows[-1][0]), "valor": round(float(cartera_rows[-1][1]) / 1000.0, 1)}
+    depositos_latest = {"anio": int(depositos_rows[-1][0]), "valor": round(float(depositos_rows[-1][1]) / 1000.0, 1)}
+
     economia_view = {
         "kpis": [
-            {"label": "Cuadros", "value": sum(1 for x in catalog_out if x["areaClave"] == "macroeconomico"), "delta": "6 subáreas macroeconómicas"},
-            {"label": f"PIB {pib_latest['anio']}", "value": pib_latest["valor"], "unit": "%", "delta": "Crecimiento real anual", "tone": "accent"},
-            {"label": f"Inflación {infl_latest['fecha']}", "value": infl_latest["valor"], "unit": "%", "delta": "Variación a doce meses", "tone": "danger"},
             {
-                "label": f"Exportaciones {exp_latest_year}",
-                "value": exp_latest_total,
+                "label": "Cuadros",
+                "value": sum(1 for x in catalog_out if x["areaClave"] == "macroeconomico"),
+                "delta": "6 subáreas macroeconómicas",
+            },
+            {
+                "label": f"PIB {act_latest_yr}",
+                "value": act_pib_val,
+                "unit": "%",
+                "delta": "Variación real (base 2017)",
+                "tone": "accent",
+            },
+            {
+                "label": f"Deuda {deuda_ext_totales[-1]['anio']}",
+                "value": deuda_ext_totales[-1]["valor"],
                 "unit": "M$",
-                "delta": f"Subtotal (total oficial {exp_off_es} M)",
+                "delta": "Externa de mediano y largo plazo",
+                "tone": "danger",
+            },
+            {
+                "label": f"Tributos {tributos_totales[-1]['anio']}",
+                "value": tributos_totales[-1]["valor"],
+                "unit": "MBs",
+                "delta": "Recaudación de renta interna",
             },
         ],
         "subareas": area_subareas("macroeconomico"),
-        "pibRamas": {
-            "cuadro": "c01010102",
-            "anio": pib_latest["anio"],
-            "filas": pib_ramas_2024,
+        "actividades": {
+            "cuadro": "c01010130",
+            "titulo": "Variación real por actividad económica",
+            "unidad": "Variación porcentual anual (base 2017)",
+            "anio": act_latest_yr,
+            "ultimo": {"anio": act_latest_yr, "valor": act_pib_val},
+            "filas": act_rows,
         },
-        "pib": resumen_view["series"]["pib"],
-        "inflacion": resumen_view["series"]["inflacion"],
-        "fiscal": resumen_view["series"]["fiscal"],
-        "externo": resumen_view["series"]["externo"],
+        "deuda": {
+            "cuadro": "c01020401",
+            "cuadroInterna": "c01030901",
+            "titulo": "Deuda pública externa por acreedor e interna del Tesoro",
+            "unidad": "Millones de dólares",
+            "nota": "Saldo de cierre de gestión en millones de dólares. La línea de deuda interna muestra el total publicado del Tesoro General (cuyo desglose presenta diferencias menores en la fuente en 1998, 1999, 2005, 2006, 2011 y 2012).",
+            "ultimo": {
+                "anio": deuda_ext_totales[-1]["anio"],
+                "valor": deuda_ext_totales[-1]["valor"],
+                "interna": deuda_int_series[-1]["valor"],
+            },
+            "puntos": deuda_ext_puntos,
+            "totales": deuda_ext_totales,
+            "interna": deuda_int_series,
+        },
+        "tributos": {
+            "cuadro": "c01030401",
+            "titulo": "Recaudación de renta interna por tipo de impuesto",
+            "unidad": "Millones de bolivianos",
+            "nota": "Otros agrupa valores fiscales, consumo específico, utilidades mineras, régimen complementario y demás conceptos sin duplicar subtotales.",
+            "ultimo": tributos_totales[-1],
+            "puntos": tributos_puntos,
+            "totales": tributos_totales,
+        },
+        "finanzas": {
+            "cuadro": "c01060101",
+            "cuadroDepositos": "c01060102",
+            "titulo": "Cartera y depósitos del sistema de intermediación financiera",
+            "unidad": "Millones de bolivianos",
+            "ultimo": {
+                "anio": cartera_latest["anio"],
+                "cartera": cartera_latest["valor"],
+                "depositos": depositos_latest["valor"],
+                "valor": cartera_latest["valor"],
+            },
+            "puntos": finanzas_puntos,
+        },
     }
 
-    # 3) Sectores view
-    litio_series = [
-        {"anio": int(a), "valor": round(float(v), 1)}
-        for a, v in con.execute(
-            f"SELECT anio, valor FROM read_parquet('{pq_file('c02090101')}') "
-            "WHERE mes IS NULL AND medida ILIKE '%CARBONATO DE LITIO%' AND valor IS NOT NULL "
-            "ORDER BY anio"
-        ).fetchall()
-    ]
-    invofim_series = [
-        {"anio": int(a), "valor": round(float(v), 2)}
-        for a, v in con.execute(
-            f"SELECT anio, valor FROM read_parquet('{pq_file('c02030101')}') "
-            "WHERE concepto = 'Industria manufacturera' AND unidad = 'Base 2017' AND valor IS NOT NULL "
-            "ORDER BY anio"
-        ).fetchall()
-    ]
-    # Reconcile annual official total rows (mes IS NULL, es_agregado = true) against sum of 12 monthly rows
-    turismo_recon = con.execute(
-        f"SELECT anio, "
-        "COUNT(*) FILTER (WHERE mes IS NULL AND es_agregado = true) AS n_tot, "
-        "COUNT(*) FILTER (WHERE mes IS NOT NULL AND es_agregado = false) AS n_mes, "
-        "SUM(CASE WHEN mes IS NULL AND es_agregado = true THEN valor ELSE 0 END) AS tot_val, "
-        "SUM(CASE WHEN mes IS NOT NULL AND es_agregado = false THEN valor ELSE 0 END) AS mes_sum "
-        f"FROM read_parquet('{pq_file('c02060101')}') "
-        "WHERE valor IS NOT NULL AND anio >= 2005 GROUP BY anio ORDER BY anio"
-    ).fetchall()
-    for yr, n_tot, n_mes, tot_val, mes_sum in turismo_recon:
-        if n_tot != 1 or n_mes != 12:
-            raise AssertionError(
-                f"c02060101 unexpected row structure for {yr}: n_tot={n_tot}, n_mes={n_mes}"
-            )
-        diff = abs(float(tot_val) - float(mes_sum))
-        if (yr >= 2007 and diff > 0) or diff > 2:
-            raise AssertionError(
-                f"c02060101 annual vs monthly mismatch for {yr}: tot={tot_val}, sum_mes={mes_sum}"
-            )
-    turismo_series = [
-        {"anio": int(a), "valor": round(float(v))}
-        for a, v in con.execute(
-            f"SELECT anio, valor FROM read_parquet('{pq_file('c02060101')}') "
-            "WHERE mes IS NULL AND es_agregado = true AND valor IS NOT NULL AND anio >= 2005 "
-            "ORDER BY anio"
-        ).fetchall()
-    ]
-    turismo_by_yr = {p["anio"]: p["valor"] for p in turismo_series}
-    if turismo_by_yr.get(2025) != 1_145_165 or turismo_by_yr.get(2006) != 512_433:
-        raise AssertionError(
-            f"c02060101 annual totals failed check: 2025={turismo_by_yr.get(2025)}, 2006={turismo_by_yr.get(2006)}"
-        )
+    # 3) Sectores view (4 distinct sectoral charts, including Minería)
     regalias_series = [
         {"anio": int(a), "valor": round(float(v) / 1000.0, 1)}
         for a, v in con.execute(
@@ -1435,42 +1943,152 @@ def main() -> int:
             "ORDER BY anio"
         ).fetchall()
     ]
+
+    # CRITICAL: filter strictly trimestre IS NULL AND valor IS NOT NULL (NOT es_agregado = true!)
+    mineria_raw = con.execute(
+        f"SELECT anio, "
+        "SUM(valor) AS tot, "
+        "SUM(CASE WHEN medida = 'ORO' THEN valor ELSE 0 END) AS oro, "
+        "SUM(CASE WHEN medida = 'PLATA' THEN valor ELSE 0 END) AS plata, "
+        "SUM(CASE WHEN medida = 'ZINC' THEN valor ELSE 0 END) AS zinc, "
+        "SUM(CASE WHEN medida = 'ESTAÑO' THEN valor ELSE 0 END) AS estano, "
+        "SUM(CASE WHEN medida NOT IN ('ORO', 'PLATA', 'ZINC', 'ESTAÑO') THEN valor ELSE 0 END) AS otros "
+        f"FROM read_parquet('{pq_file('c02080107')}') "
+        "WHERE trimestre IS NULL AND valor IS NOT NULL "
+        "GROUP BY anio ORDER BY anio"
+    ).fetchall()
+    if len(mineria_raw) < 30:
+        raise AssertionError(f"Unexpected year count in c02080107: {len(mineria_raw)}")
+    mineria_puntos: list[dict[str, Any]] = []
+    mineria_totales: list[dict[str, Any]] = []
+    for yr, tot, oro, plata, zinc, estano, otros in mineria_raw:
+        if abs(float(tot) - (float(oro) + float(plata) + float(zinc) + float(estano) + float(otros))) > 0.5:
+            raise AssertionError(f"c02080107 mineral sum mismatch in {yr}")
+        mineria_totales.append({"anio": int(yr), "valor": round(float(tot) / 1000.0, 1)})
+        mineria_puntos.append({"anio": int(yr), "categoria": "Oro", "valor": round(float(oro) / 1000.0, 1)})
+        mineria_puntos.append({"anio": int(yr), "categoria": "Plata", "valor": round(float(plata) / 1000.0, 1)})
+        mineria_puntos.append({"anio": int(yr), "categoria": "Zinc", "valor": round(float(zinc) / 1000.0, 1)})
+        mineria_puntos.append({"anio": int(yr), "categoria": "Estaño", "valor": round(float(estano) / 1000.0, 1)})
+        mineria_puntos.append({"anio": int(yr), "categoria": "Otros", "valor": round(float(otros) / 1000.0, 1)})
+
+    litio_series = [
+        {"anio": int(a), "valor": round(float(v), 1)}
+        for a, v in con.execute(
+            f"SELECT anio, valor FROM read_parquet('{pq_file('c02090101')}') "
+            "WHERE mes IS NULL AND medida ILIKE '%CARBONATO DE LITIO%' AND valor IS NOT NULL "
+            "ORDER BY anio"
+        ).fetchall()
+    ]
+    agro_latest_yr = int(
+        con.execute(f"SELECT MAX(anio) FROM read_parquet('{pq_file('c02040105')}')").fetchone()[0]
+    )
     agro_top = [
         {"producto": sanitize_display_text(p), "valor": round(float(v) / 1000.0, 1)}
         for p, v in con.execute(
             f"SELECT concepto, valor FROM read_parquet('{pq_file('c02040105')}') "
-            "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c02040105") + "')) "
-            "AND nivel = 2 AND valor IS NOT NULL ORDER BY valor DESC LIMIT 10"
+            f"WHERE anio = {agro_latest_yr} AND nivel = 2 AND valor IS NOT NULL "
+            "ORDER BY valor DESC LIMIT 10"
         ).fetchall()
     ]
     sectores_view = {
         "kpis": [
-            {"label": "Cuadros", "value": sum(1 for x in catalog_out if x["areaClave"] == "sectorial"), "delta": "9 subáreas productivas"},
-            {"label": f"Litio {litio_series[-1]['anio']}", "value": litio_series[-1]["valor"], "unit": "t", "delta": "Carbonato grado técnico", "tone": "accent"},
-            {"label": f"Regalías {regalias_series[-1]['anio']}", "value": regalias_series[-1]["valor"], "unit": "M$", "delta": "Hidrocarburos (11% + 1%)"},
-            {"label": f"Visitantes {turismo_series[-1]['anio']}", "value": turismo_series[-1]["valor"], "unit": "int", "delta": "Ingreso anual extranjeros"},
+            {
+                "label": "Cuadros",
+                "value": sum(1 for x in catalog_out if x["areaClave"] == "sectorial"),
+                "delta": "9 subáreas productivas",
+            },
+            {
+                "label": f"Minería {mineria_totales[-1]['anio']}",
+                "value": mineria_totales[-1]["valor"],
+                "unit": "M$",
+                "delta": "Valor de producción mineral",
+                "tone": "accent",
+            },
+            {
+                "label": f"Litio {litio_series[-1]['anio']}",
+                "value": litio_series[-1]["valor"],
+                "unit": "t",
+                "delta": "Carbonato grado técnico",
+            },
+            {
+                "label": f"Regalías {regalias_series[-1]['anio']}",
+                "value": regalias_series[-1]["valor"],
+                "unit": "M$",
+                "delta": "Hidrocarburos (11% + 1%)",
+            },
         ],
         "subareas": area_subareas("sectorial"),
-        "litio": {"cuadro": "c02090101", "puntos": litio_series},
-        "invofim": {"cuadro": "c02030101", "puntos": invofim_series},
-        "turismo": {
-            "cuadro": "c02060101",
-            "nota": "Cifras preliminares para 2023–2025.",
-            "puntos": turismo_series,
+        "regalias": {
+            "cuadro": "c02020108",
+            "titulo": "Regalías hidrocarburíferas totales",
+            "unidad": "Millones de dólares",
+            "ultimo": regalias_series[-1],
+            "puntos": regalias_series,
         },
-        "regalias": {"cuadro": "c02020108", "puntos": regalias_series},
-        "agro": {"cuadro": "c02040105", "puntos": agro_top},
+        "mineria": {
+            "cuadro": "c02080107",
+            "titulo": "Valor de la producción nacional de minerales",
+            "unidad": "Millones de dólares",
+            "ultimo": mineria_totales[-1],
+            "puntos": mineria_puntos,
+            "totales": mineria_totales,
+        },
+        "litio": {
+            "cuadro": "c02090101",
+            "titulo": "Producción de carbonato de litio",
+            "unidad": "Toneladas métricas",
+            "ultimo": litio_series[-1],
+            "puntos": litio_series,
+        },
+        "agro": {
+            "cuadro": "c02040105",
+            "titulo": "Principales cultivos por volumen producido",
+            "unidad": "Miles de toneladas métricas",
+            "anio": agro_latest_yr,
+            "ultimo": {"anio": agro_latest_yr, "producto": agro_top[0]["producto"], "valor": agro_top[0]["valor"]},
+            "puntos": agro_top,
+        },
     }
 
-    # 4) Sociedad view
-    gini_series = [
-        {"anio": int(a), "valor": round(float(v), 3)}
-        for a, v in con.execute(
-            f"SELECT anio, valor FROM read_parquet('{pq_file('c03060101')}') "
-            "WHERE serie = '2' AND area_geografica IS NULL AND concepto = 'Índice de Gini' "
-            "AND valor IS NOT NULL ORDER BY anio"
+    # 4) Sociedad view (4 distinct social charts — ZERO overlap with Resumen or KPI #6 c03040101)
+    gini_method = SERIE_METHODOLOGY["c03060102"]
+    gini_bounds = {
+        str(s): (int(y0), int(y1))
+        for s, y0, y1 in con.execute(
+            f"SELECT CAST(serie AS VARCHAR), MIN(anio), MAX(anio) FROM read_parquet('{pq_file('c03060102')}') "
+            "WHERE area_geografica IS NULL AND concepto = 'Índice de Gini' AND valor IS NOT NULL "
+            "GROUP BY serie ORDER BY serie"
+        ).fetchall()
+    }
+    gini_series_labels = {
+        s: f"Serie {s} ({y0}–{y1}, {gini_method[s]})" if s in gini_method else f"Serie {s} ({y0}–{y1})"
+        for s, (y0, y1) in gini_bounds.items()
+    }
+    gini_puntos = [
+        {
+            "anio": int(a),
+            "serie": str(s),
+            "serieLabel": gini_series_labels[str(s)],
+            "valor": round(float(v), 3),
+        }
+        for s, a, v in con.execute(
+            f"SELECT CAST(serie AS VARCHAR), anio, valor FROM read_parquet('{pq_file('c03060102')}') "
+            "WHERE area_geografica IS NULL AND concepto = 'Índice de Gini' AND valor IS NOT NULL "
+            "ORDER BY serie, anio"
         ).fetchall()
     ]
+    gini_latest = [p for p in gini_puntos if p["serie"] == "2"][-1]
+
+    salarios_series = [
+        {"anio": int(a), "valor": round(float(v), 1)}
+        for a, v in con.execute(
+            f"SELECT anio, valor FROM read_parquet('{pq_file('c03020201')}') "
+            "WHERE valor IS NOT NULL ORDER BY anio"
+        ).fetchall()
+    ]
+    if len(salarios_series) < 30:
+        raise AssertionError(f"Unexpected row count in c03020201: {len(salarios_series)}")
+
     matricula_series = [
         {"anio": int(a), "valor": round(float(v))}
         for a, v in con.execute(
@@ -1483,22 +2101,102 @@ def main() -> int:
         raise AssertionError(
             f"Expected 26 annual total rows from c03030203, got {len(matricula_series)}"
         )
+
+    vacunacion_series = [
+        {"anio": int(a), "valor": round(float(v), 1)}
+        for a, v in con.execute(
+            f"SELECT anio, valor FROM read_parquet('{pq_file('c03040302')}') "
+            "WHERE departamento IS NULL AND municipio IS NULL AND provincia IS NULL "
+            "AND valor IS NOT NULL ORDER BY anio"
+        ).fetchall()
+    ]
+    if len(vacunacion_series) != 24:
+        raise AssertionError(
+            f"Expected 24 annual national rows from c03040302, got {len(vacunacion_series)}"
+        )
+
     sociedad_view = {
         "kpis": [
-            {"label": "Cuadros", "value": sum(1 for x in catalog_out if x["areaClave"] == "social"), "delta": "10 subáreas sociales"},
-            {"label": f"Pobreza {pob_mod_latest['anio']}", "value": pob_mod_latest["valor"], "unit": "%", "delta": "Moderada nacional", "tone": "warn"},
-            {"label": f"Gini {gini_series[-1]['anio']}", "value": gini_series[-1]["valor"], "unit": "dec", "delta": "Desigualdad de ingreso"},
-            {"label": f"Matrícula {matricula_series[-1]['anio']}", "value": matricula_series[-1]["valor"], "unit": "int", "delta": "Educación regular total", "tone": "accent"},
+            {
+                "label": "Cuadros",
+                "value": sum(1 for x in catalog_out if x["areaClave"] == "social"),
+                "delta": "10 subáreas sociales",
+            },
+            {
+                "label": f"Gini {gini_latest['anio']}",
+                "value": gini_latest["valor"],
+                "unit": "dec",
+                "delta": "Desigualdad de ingreso nacional",
+                "tone": "warn",
+            },
+            {
+                "label": f"Salario {salarios_series[-1]['anio']}",
+                "value": round(salarios_series[-1]["valor"]),
+                "unit": "Bs",
+                "delta": "Salario mínimo nacional mensual",
+            },
+            {
+                "label": f"Matrícula {matricula_series[-1]['anio']}",
+                "value": matricula_series[-1]["valor"],
+                "unit": "int",
+                "delta": "Educación regular total",
+                "tone": "accent",
+            },
         ],
         "subareas": area_subareas("social"),
-        "pobreza": resumen_view["series"]["pobreza"],
-        "gini": {"cuadro": "c03060101", "puntos": gini_series},
-        "empleo": resumen_view["series"]["empleo"],
-        "salud": resumen_view["series"]["salud"],
-        "matricula": {"cuadro": "c03030203", "puntos": matricula_series},
+        "desigualdad": {
+            "cuadro": "c03060102",
+            "titulo": "Índice de Gini nacional",
+            "unidad": "Índice (0 a 1)",
+            "nota": "Se presentan ambas series por cambio de canasta alimentaria (2016–2018 coinciden).",
+            "ultimo": {"anio": gini_latest["anio"], "valor": gini_latest["valor"], "serie": gini_latest["serieLabel"]},
+            "puntos": gini_puntos,
+        },
+        "salarios": {
+            "cuadro": "c03020201",
+            "titulo": "Salario mínimo nacional",
+            "unidad": "Bolivianos mensuales",
+            "ultimo": salarios_series[-1],
+            "puntos": salarios_series,
+        },
+        "educacion": {
+            "cuadro": "c03030203",
+            "titulo": "Estudiantes matriculados en educación regular",
+            "unidad": "Estudiantes",
+            "ultimo": matricula_series[-1],
+            "puntos": matricula_series,
+        },
+        "vacunacion": {
+            "cuadro": "c03040302",
+            "titulo": "Cobertura de vacuna pentavalente (tercera dosis)",
+            "unidad": "Porcentaje (menores de 1 año)",
+            "nota": "Cifra preliminar para 2025.",
+            "ultimo": vacunacion_series[-1],
+            "puntos": vacunacion_series,
+        },
     }
 
-    # 5) Territorio view (PR #1 corrected crosswalks, 9 canonical departments, ZERO fake dept PIB)
+    # 5) Datos view metadata (keeps catalog.json as a top-level array for compatibility)
+    datos_view = {
+        "cuadros": EXPECTED_CUADROS,
+        "registros": total_rows,
+        "subareas": len(SUBAREA_LABELS),
+        "anioMin": anio_min_all,
+        "anioMax": anio_max_all,
+        "anioMaxObservado": anio_max_obs,
+        "kpis": [
+            {"label": "Cuadros", "value": EXPECTED_CUADROS, "delta": "Catálogo completo"},
+            {"label": "Registros", "value": total_rows, "delta": "Observaciones publicadas"},
+            {"label": "Subáreas", "value": len(SUBAREA_LABELS), "delta": "3 áreas temáticas"},
+            {
+                "label": "Cobertura",
+                "value": f"{anio_min_all}–{anio_max_all}",
+                "delta": f"Observado hasta {anio_max_obs} · meta {anio_max_all}",
+            },
+        ],
+    }
+
+    # 6) Territorio view (6 ámbitos, 25 multi-year indicators, 343 municipios w/ idh2025, 10 ciudades w/ visitantes; ZERO notaPib)
     def norm_dept(raw_val: str | None) -> tuple[str, str] | None:
         if raw_val is None:
             return None
@@ -1510,7 +2208,7 @@ def main() -> int:
             return None
         return code_ine, CANONICAL_DEPTOS[code_ine]
 
-    def lookup_muni_ine(raw_d: str, canon_d: str, raw_m: str) -> str | None:
+    def lookup_muni_code(raw_d: str, canon_d: str, raw_m: str) -> str | None:
         m_clean = str(raw_m).strip()
         key = f"{raw_d}|{m_clean}"
         if key not in muni_xw:
@@ -1526,143 +2224,607 @@ def main() -> int:
             raise AssertionError(
                 f"Crosswalk target {tgt!r} for {key!r} missing from ine-dpa/municipios.csv"
             )
-        return ine_munis[tgt]
+        return tgt
 
-    def load_dept_metric(code: str, sql: str) -> dict[str, float]:
-        out: dict[str, float] = {}
-        for raw_d, val in con.execute(sql).fetchall():
-            mapped = norm_dept(raw_d)
-            if mapped is None or val is None:
+    def lookup_muni_ine(raw_d: str, canon_d: str, raw_m: str) -> str | None:
+        tgt = lookup_muni_code(raw_d, canon_d, raw_m)
+        return ine_munis[tgt] if tgt is not None else None
+
+    def _fmt_num(val: float, fmt: str) -> int | float:
+        if fmt == "int":
+            return round(val)
+        if fmt in ("dec1", "pct1"):
+            return round(val, 1)
+        if fmt == "dec2":
+            return round(val, 2)
+        if fmt == "dec3":
+            return round(val, 3)
+        raise AssertionError(f"Unknown territorio formato: {fmt!r}")
+
+    def build_indicator(
+        ind_id: str,
+        ambito: str,
+        label: str,
+        cuadro: str,
+        unidad: str,
+        formato: str,
+        escala: str,
+        dept_sql: str,
+        *,
+        parquet_name: str = "datos.parquet",
+        nacional_sql: str | None = None,
+        nacional_label: str = "Total nacional",
+        expected_depts: int = 9,
+        empty_label: str = "Sin dato",
+        nota: str | None = None,
+        titulo_override: str | None = None,
+    ) -> dict[str, Any]:
+        pq = pq_file(cuadro, parquet_name)
+        rows = con.execute(dept_sql.format(pq=pq)).fetchall()
+        by_year_dept: dict[int, dict[str, float]] = {}
+        for yr_raw, raw_d, val in rows:
+            if yr_raw is None or val is None:
                 continue
-            _, canon = mapped
-            if canon in out:
+            mapped = norm_dept(raw_d)
+            if mapped is None:
+                continue
+            code_ine, _ = mapped
+            yr = int(yr_raw)
+            ymap = by_year_dept.setdefault(yr, {})
+            if code_ine in ymap:
                 raise AssertionError(
-                    f"Duplicate canonical department {canon!r} in {code}: {out[canon]} vs {val}"
+                    f"Duplicate ({yr}, {code_ine}) in territorio indicator {ind_id} ({cuadro})"
                 )
-            out[canon] = float(val)
-        if len(out) != 9:
+            ymap[code_ine] = float(val)
+        anios = sorted(by_year_dept)
+        if not anios:
+            raise AssertionError(f"Zero years for territorio indicator {ind_id} ({cuadro})")
+        for yr in anios:
+            if len(by_year_dept[yr]) != expected_depts:
+                raise AssertionError(
+                    f"Expected {expected_depts} depts for {ind_id} ({cuadro}) year {yr}, "
+                    f"got {len(by_year_dept[yr])}: {sorted(by_year_dept[yr])}"
+                )
+
+        valores: dict[str, list[int | float | None]] = {c: [] for c in sorted(CANONICAL_DEPTOS)}
+        for yr in anios:
+            ymap = by_year_dept[yr]
+            for c in sorted(CANONICAL_DEPTOS):
+                v = ymap.get(c)
+                valores[c].append(_fmt_num(v, formato) if v is not None else None)
+
+        nacional: list[int | float | None] = []
+        if nacional_sql is not None:
+            nat_map: dict[int, float] = {}
+            for yr_raw, val in con.execute(nacional_sql.format(pq=pq)).fetchall():
+                if yr_raw is None or val is None:
+                    continue
+                yr = int(yr_raw)
+                if yr in nat_map:
+                    raise AssertionError(
+                        f"Duplicate national row for {yr} in {ind_id} ({cuadro})"
+                    )
+                nat_map[yr] = float(val)
+            for yr in anios:
+                nv = nat_map.get(yr)
+                nacional.append(_fmt_num(nv, formato) if nv is not None else None)
+        else:
+            for yr in anios:
+                nacional.append(_fmt_num(sum(by_year_dept[yr].values()), formato))
+
+        titulo = titulo_override or pkg_meta_by_paquete[paquete_by_code[cuadro]]["titulo"]
+        return {
+            "id": ind_id,
+            "ambito": ambito,
+            "label": label,
+            "titulo": titulo,
+            "unidad": unidad,
+            "formato": formato,
+            "escala": escala,
+            "emptyLabel": empty_label,
+            "cuadro": cuadro,
+            "nota": nota,
+            "anios": anios,
+            "nacional": nacional,
+            "nacionalLabel": nacional_label,
+            "valores": valores,
+        }
+
+    indicadores_territorio: list[dict[str, Any]] = [
+        # Fiscal (5)
+        build_indicator(
+            "renta",
+            "fiscal",
+            "Renta",
+            "c01030402",
+            "Miles de bolivianos",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto IS NULL AND medida IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND concepto = 'Total' AND medida = 'Total' AND valor IS NOT NULL"
+            ),
+            nota="Cifras preliminares para 2019–2025. La suma departamental excluye importaciones y recaudación sin dependencia.",
+            titulo_override="Recaudación de renta interna por departamento",
+        ),
+        build_indicator(
+            "inversion",
+            "fiscal",
+            "Inversión",
+            "c01030703",
+            "Miles de dólares",
+            "dec1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND departamento != 'Nacional sin departamento' AND valor IS NOT NULL",
+            nacional_label="Suma departamental",
+            nota="Cifras preliminares para 2020–2025. No incluye inversión nacional sin departamento asignado.",
+            titulo_override="Inversión pública ejecutada por departamento",
+        ),
+        build_indicator(
+            "coparticipacion",
+            "fiscal",
+            "Coparticipación",
+            "c01030802",
+            "Millones de bolivianos",
+            "dec1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND concepto = 'TOTAL MUNICIPIOS' AND valor IS NOT NULL"
+            ),
+            nota="Cifras preliminares para 2024–2025.",
+            titulo_override="Coparticipación tributaria a municipios por departamento",
+        ),
+        build_indicator(
+            "transferencias",
+            "fiscal",
+            "Transferencias",
+            "c01030805",
+            "Millones de bolivianos",
+            "dec2",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE variable = 'transferencia' AND departamento != 'total' AND municipio = 'total' AND valor IS NOT NULL",
+            parquet_name="transferencias_anual.parquet",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE variable = 'transferencia' AND departamento = 'total' AND municipio = 'total' AND valor IS NOT NULL"
+            ),
+            titulo_override="Transferencias IDH a gobiernos municipales por departamento",
+        ),
+        build_indicator(
+            "regalias",
+            "fiscal",
+            "Regalías",
+            "c02020108",
+            "Miles de dólares",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL "
+            "AND concepto IN ('A. TOTAL REGALÍA 11%', 'B. TOTAL REGALÍA NAL.COMPENSATORIA 1%') "
+            "AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND concepto = 'C. TOTAL REGALÍAS (11% + 1%) (A+B)' AND valor IS NOT NULL"
+            ),
+            expected_depts=6,
+            empty_label="No percibe",
+            nota="Solo 6 departamentos perciben regalías hidrocarburíferas (4 productoras al 11% y Beni y Pando al 1% compensatorio).",
+            titulo_override="Regalías hidrocarburíferas por departamento",
+        ),
+        # Demografía (4)
+        build_indicator(
+            "poblacion",
+            "demografia",
+            "Población",
+            "c03010101",
+            "Habitantes",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND medida = 'Población' AND valor IS NOT NULL",
+            nacional_label="Total nacional",
+            nota="Resultados censales de 1976, 1992, 2001, 2012 y 2024.",
+            titulo_override="Población total por departamento",
+        ),
+        build_indicator(
+            "densidad",
+            "demografia",
+            "Densidad",
+            "c03010103",
+            "Habitantes por km²",
+            "dec1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND medida = 'Densidad de la población (hab/Km2)' AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND medida = 'Densidad de la población (hab/Km2)' AND valor IS NOT NULL"
+            ),
+            nacional_label="Densidad nacional",
+            nota="Años censales 1976, 1992, 2001, 2012 y 2024.",
+            titulo_override="Densidad poblacional por departamento",
+        ),
+        build_indicator(
+            "nacimientos",
+            "demografia",
+            "Nacimientos",
+            "c03010201",
+            "Nacimientos",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND sexo IS NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2024–2025; reflejan año de inscripción en registro civil.",
+            titulo_override="Nacimientos inscritos por departamento",
+        ),
+        build_indicator(
+            "defunciones",
+            "demografia",
+            "Defunciones",
+            "c03010206",
+            "Defunciones",
+            "int",
+            "seq_danger",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2025.",
+            titulo_override="Defunciones registradas por departamento",
+        ),
+        # Educación (4)
+        build_indicator(
+            "matricula",
+            "educacion",
+            "Matrícula",
+            "c03030201",
+            "Estudiantes",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto = 'Total' AND sexo IS NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2025.",
+            titulo_override="Estudiantes matriculados en educación regular",
+        ),
+        build_indicator(
+            "abandono",
+            "educacion",
+            "Abandono",
+            "c03030204",
+            "Porcentaje",
+            "pct1",
+            "seq_danger",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto = 'Total' AND sexo IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND concepto = 'Total' AND sexo IS NULL AND valor IS NOT NULL"
+            ),
+            nacional_label="Promedio nacional",
+            nota="No se registró información en 2020 debido a la clausura del año escolar. Cifra preliminar para 2025.",
+            titulo_override="Tasa de abandono escolar en educación regular",
+        ),
+        build_indicator(
+            "unidades",
+            "educacion",
+            "Escuelas",
+            "c03030243",
+            "Unidades educativas",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto IS NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2025.",
+            titulo_override="Unidades educativas de educación regular",
+        ),
+        build_indicator(
+            "bono",
+            "educacion",
+            "Bono",
+            "c03070101",
+            "Beneficiarios",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto = 'NÚMERO DE NIÑAS, NIÑOS Y ADOLESCENTES BENEFICIARIOS' "
+            "AND valor IS NOT NULL",
+            titulo_override="Beneficiarios del Bono Juancito Pinto",
+        ),
+        # Salud (4)
+        build_indicator(
+            "partos",
+            "salud",
+            "Partos",
+            "c03040219",
+            "Porcentaje",
+            "pct1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND municipio IS NULL AND provincia IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND municipio IS NULL AND provincia IS NULL AND valor IS NOT NULL"
+            ),
+            nacional_label="Promedio nacional",
+            nota="Cifras preliminares para 2025. Valores superiores al 100% obedecen a denominadores proyectados de población.",
+            titulo_override="Cobertura de partos atendidos institucionalmente",
+        ),
+        build_indicator(
+            "vacunacion",
+            "salud",
+            "Vacunación",
+            "c03040302",
+            "Porcentaje",
+            "pct1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND municipio IS NULL AND provincia IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND municipio IS NULL AND provincia IS NULL AND valor IS NOT NULL"
+            ),
+            nacional_label="Promedio nacional",
+            nota="Cifras preliminares para 2025. Valores superiores al 100% en 2007–2011 obedecen a denominadores proyectados.",
+            titulo_override="Cobertura de vacuna pentavalente (tercera dosis)",
+        ),
+        build_indicator(
+            "prenatal",
+            "salud",
+            "Prenatal",
+            "c03040217",
+            "Porcentaje",
+            "pct1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND municipio IS NULL AND provincia IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND municipio IS NULL AND provincia IS NULL AND valor IS NOT NULL"
+            ),
+            nacional_label="Promedio nacional",
+            nota="Cifras preliminares para 2025.",
+            titulo_override="Cobertura del cuarto control prenatal",
+        ),
+        build_indicator(
+            "establecimientos",
+            "salud",
+            "Establecimientos",
+            "c03040102",
+            "Establecimientos",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto LIKE 'Total%' AND valor IS NOT NULL",
+            titulo_override="Establecimientos de salud del sistema nacional",
+        ),
+        # Vivienda (4)
+        build_indicator(
+            "carencias",
+            "vivienda",
+            "Carencias",
+            "c03060501",
+            "Porcentaje",
+            "pct1",
+            "seq_danger",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND municipio IS NULL AND area_geografica IS NULL AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND municipio IS NULL AND area_geografica IS NULL AND valor IS NOT NULL"
+            ),
+            nacional_label="Promedio nacional",
+            nota="Necesidades básicas insatisfechas en años censales 1976, 1992, 2001, 2012 y 2024.",
+            titulo_override="Población con necesidades básicas insatisfechas",
+        ),
+        build_indicator(
+            "viviendas",
+            "vivienda",
+            "Viviendas",
+            "c03050107",
+            "Viviendas",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto IS NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2025. Los primeros años presentan ceros en departamentos sin entregas registradas.",
+            titulo_override="Viviendas concluidas por departamento",
+        ),
+        build_indicator(
+            "ejecucion",
+            "vivienda",
+            "Ejecución",
+            "c03050108",
+            "Millones de bolivianos",
+            "dec1",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND concepto IS NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2025.",
+            titulo_override="Ejecución financiera en vivienda por departamento",
+        ),
+        build_indicator(
+            "desarrollo",
+            "vivienda",
+            "Desarrollo",
+            "c03060502",
+            "Índice (0 a 1)",
+            "dec3",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND seccion = 'ÍNDICE DE DESARROLLO HUMANO SEGÚN DEPARTAMENTO' "
+            "AND valor IS NOT NULL",
+            nacional_sql=(
+                "SELECT anio, valor FROM read_parquet('{pq}') "
+                "WHERE departamento IS NULL AND seccion = 'ÍNDICE DE DESARROLLO HUMANO SEGÚN DEPARTAMENTO' "
+                "AND valor IS NOT NULL"
+            ),
+            nacional_label="Índice nacional",
+            titulo_override="Índice de desarrollo humano por departamento",
+        ),
+        # Conectividad (4)
+        build_indicator(
+            "internet",
+            "conectividad",
+            "Internet",
+            "c02050106",
+            "Conexiones",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2023–2025.",
+            titulo_override="Conexiones a internet por departamento",
+        ),
+        build_indicator(
+            "lineas",
+            "conectividad",
+            "Móviles",
+            "c02050104",
+            "Líneas",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND valor IS NOT NULL",
+            nota="Cifras preliminares para 2023–2025.",
+            titulo_override="Líneas móviles activas por departamento",
+        ),
+        build_indicator(
+            "empresas",
+            "conectividad",
+            "Empresas",
+            "c02030103",
+            "Empresas",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND valor IS NOT NULL",
+            titulo_override="Base empresarial vigente por departamento",
+        ),
+        build_indicator(
+            "nuevas",
+            "conectividad",
+            "Nuevas",
+            "c03020301",
+            "Empresas",
+            "int",
+            "seq_blue",
+            "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
+            "WHERE departamento IS NOT NULL AND valor IS NOT NULL",
+            titulo_override="Nuevas empresas registradas por departamento",
+        ),
+    ]
+
+    if len(indicadores_territorio) != 25:
+        raise AssertionError(f"Expected 25 territorio indicators, got {len(indicadores_territorio)}")
+
+    ambitos_territorio = [
+        {"id": "fiscal", "label": "Fiscal", "defaultIndicador": "renta"},
+        {"id": "demografia", "label": "Demografía", "defaultIndicador": "poblacion"},
+        {"id": "educacion", "label": "Educación", "defaultIndicador": "matricula"},
+        {"id": "salud", "label": "Salud", "defaultIndicador": "partos"},
+        {"id": "vivienda", "label": "Vivienda", "defaultIndicador": "carencias"},
+        {"id": "conectividad", "label": "Conectividad", "defaultIndicador": "internet"},
+    ]
+    # Validate every indicator ambito & single-word label
+    single_word_re = re.compile(r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$")
+    ambito_ids = {a["id"] for a in ambitos_territorio}
+    for amb in ambitos_territorio:
+        if not single_word_re.fullmatch(amb["label"]):
+            raise AssertionError(f"Ambito label is not a single word: {amb['label']!r}")
+    for ind in indicadores_territorio:
+        if ind["ambito"] not in ambito_ids:
+            raise AssertionError(f"Unknown ambito {ind['ambito']!r} in indicator {ind['id']}")
+        if not single_word_re.fullmatch(ind["label"]):
+            raise AssertionError(f"Indicator label is not a single word: {ind['label']!r}")
+
+    # Municipal table: 343 municipalities joining Censo 2024 + Censo 2012 (c03010104) + ALL 336 IDH 2025 (c01030805)
+    pob2012_by_code: dict[str, int] = {}
+    for raw_d, raw_m, val in con.execute(
+        f"SELECT departamento, municipio, valor FROM read_parquet('{pq_file('c03010104')}') "
+        "WHERE anio = 2012 AND area_geografica IS NULL AND municipio IS NOT NULL AND valor IS NOT NULL"
+    ).fetchall():
+        mapped_d = norm_dept(raw_d)
+        if mapped_d is None:
+            continue
+        _, canon_d = mapped_d
+        code_m = lookup_muni_code(str(raw_d).strip(), canon_d, str(raw_m))
+        if code_m is None:
+            raise AssertionError(f"Unexpected 1:0 municipality in c03010104 (2012): ({raw_d!r}, {raw_m!r})")
+        pob2012_by_code[code_m] = round(float(val))
+
+    idh_muni_latest = int(
+        con.execute(
+            f"SELECT MAX(anio) FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}')"
+        ).fetchone()[0]
+    )
+    idh_by_code: dict[str, float] = {}
+    for raw_d, raw_m, val in con.execute(
+        f"SELECT departamento, municipio, valor FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}') "
+        f"WHERE anio = {idh_muni_latest} AND variable = 'transferencia' "
+        "AND valor IS NOT NULL AND municipio != 'total' AND departamento != 'total'"
+    ).fetchall():
+        mapped_d = norm_dept(raw_d)
+        if mapped_d is None:
+            continue
+        _, canon_d = mapped_d
+        code_m = lookup_muni_code(str(raw_d).strip(), canon_d, str(raw_m))
+        if code_m is None:
             raise AssertionError(
-                f"Expected 9 canonical departments for {code}, got {len(out)}: {sorted(out)}"
+                f"Unexpected 1:0 municipality in c01030805 ({idh_muni_latest}): ({raw_d!r}, {raw_m!r})"
             )
-        return out
+        if code_m in idh_by_code:
+            raise AssertionError(f"Duplicate municipal IDH transfer code {code_m}")
+        idh_by_code[code_m] = round(float(val), 2)
 
-    pob_dept = load_dept_metric(
-        "c03010101",
-        f"SELECT departamento, valor FROM read_parquet('{pq_file('c03010101')}') "
-        "WHERE anio = 2024 AND medida = 'Población' AND departamento IS NOT NULL",
-    )
-    idh_dept = load_dept_metric(
-        "c03060502",
-        f"SELECT departamento, valor FROM read_parquet('{pq_file('c03060502')}') "
-        "WHERE anio = 2025 AND seccion = 'ÍNDICE DE DESARROLLO HUMANO SEGÚN DEPARTAMENTO' "
-        "AND departamento IS NOT NULL",
-    )
-    emp_dept = load_dept_metric(
-        "c02030103",
-        f"SELECT departamento, valor FROM read_parquet('{pq_file('c02030103')}') "
-        "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c02030103") + "')) "
-        "AND departamento IS NOT NULL",
-    )
-    net_dept = load_dept_metric(
-        "c02050106",
-        f"SELECT departamento, valor FROM read_parquet('{pq_file('c02050106')}') "
-        "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c02050106") + "')) "
-        "AND departamento IS NOT NULL",
-    )
-    mov_dept = load_dept_metric(
-        "c02050104",
-        f"SELECT departamento, valor FROM read_parquet('{pq_file('c02050104')}') "
-        "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c02050104") + "')) "
-        "AND departamento IS NOT NULL",
-    )
-    bono_dept = load_dept_metric(
-        "c03070101",
-        f"SELECT departamento, valor FROM read_parquet('{pq_file('c03070101')}') "
-        "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c03070101") + "')) "
-        "AND concepto ILIKE '%BENEFICIARIOS%' AND departamento IS NOT NULL",
-    )
-
-    departamentos_tabla = []
-    for code_ine, canon in sorted(CANONICAL_DEPTOS.items()):
-        departamentos_tabla.append(
-            {
-                "codigo": code_ine,
-                "departamento": canon,
-                "poblacion": round(pob_dept[canon]),
-                "idh": round(idh_dept[canon], 3),
-                "empresas": round(emp_dept[canon]),
-                "internet": round(net_dept[canon]),
-                "lineas": round(mov_dept[canon]),
-                "bono": round(bono_dept[canon]),
-            }
-        )
-
-    # Municipal table combining Censo 2024 population (c03010104) joined via PR #1 crosswalk + INE DPA
     muni_rows = con.execute(
         f"SELECT departamento, municipio, valor FROM read_parquet('{pq_file('c03010104')}') "
         "WHERE anio = 2024 AND area_geografica IS NULL "
         "AND municipio IS NOT NULL AND valor IS NOT NULL "
         "ORDER BY valor DESC, departamento ASC, municipio ASC"
     ).fetchall()
-    municipios_out = []
+    municipios_out: list[dict[str, Any]] = []
+    seen_muni_codes: set[str] = set()
     for raw_d, raw_m, val in muni_rows:
         mapped_d = norm_dept(raw_d)
         if mapped_d is None:
             continue
-        _, canon_d = mapped_d
-        canon_m = lookup_muni_ine(str(raw_d).strip(), canon_d, str(raw_m))
-        if canon_m is None:
+        code_d, canon_d = mapped_d
+        code_m = lookup_muni_code(str(raw_d).strip(), canon_d, str(raw_m))
+        if code_m is None:
             raise AssertionError(
-                f"Unexpected 1:0 aggregate municipality in c03010104: ({raw_d!r}, {raw_m!r})"
+                f"Unexpected 1:0 aggregate municipality in c03010104 (2024): ({raw_d!r}, {raw_m!r})"
             )
+        if code_m[:2] != code_d:
+            raise AssertionError(f"Muni code {code_m} does not match dept {code_d}")
+        if code_m in seen_muni_codes:
+            raise AssertionError(f"Duplicate municipio code in c03010104 (2024): {code_m}")
+        seen_muni_codes.add(code_m)
         municipios_out.append(
             {
-                "municipio": canon_m,
+                "codigo": code_m,
+                "municipio": ine_munis[code_m],
+                "deptoCodigo": code_d,
                 "departamento": canon_d,
                 "poblacion": round(float(val)),
+                "pob2012": pob2012_by_code.get(code_m),
+                "idh2025": idh_by_code.get(code_m),
             }
         )
     if len(municipios_out) != 343:
         raise AssertionError(
             f"Expected 343 municipal total rows from c03010104 (2024), got {len(municipios_out)}"
         )
-
-    # Annual IDH transfers by municipality (c01030805/transferencias_anual.parquet) via INE DPA crosswalk
-    idh_muni_latest = con.execute(
-        f"SELECT MAX(anio) FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}')"
-    ).fetchone()[0]
-    idh_muni_count_2025 = con.execute(
-        f"SELECT COUNT(DISTINCT (departamento, municipio)) FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}') "
-        f"WHERE anio = {int(idh_muni_latest)} AND variable = 'transferencia' "
-        "AND valor IS NOT NULL AND municipio != 'total' AND departamento != 'total'"
-    ).fetchone()[0]
-    idh_muni_rows = con.execute(
-        f"SELECT departamento, municipio, valor FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}') "
-        f"WHERE anio = {int(idh_muni_latest)} AND variable = 'transferencia' "
-        "AND valor IS NOT NULL AND municipio != 'total' AND departamento != 'total' "
-        "ORDER BY valor DESC, departamento ASC, municipio ASC LIMIT 65"
-    ).fetchall()
-    transferencias_muni = []
-    for raw_d, raw_m, val in idh_muni_rows:
-        mapped_d = norm_dept(raw_d)
-        if mapped_d is None:
-            continue
-        _, canon_d = mapped_d
-        canon_m = lookup_muni_ine(str(raw_d).strip(), canon_d, str(raw_m))
-        if canon_m is None:
-            raise AssertionError(
-                f"Unexpected 1:0 aggregate municipality in c01030805 top transfers: ({raw_d!r}, {raw_m!r})"
-            )
-        transferencias_muni.append(
-            {
-                "municipio": canon_m,
-                "departamento": canon_d,
-                "monto": round(float(val), 2),
-                "anio": int(idh_muni_latest),
-            }
-        )
-        if len(transferencias_muni) >= 60:
-            break
+    unmatched_idh = set(idh_by_code) - seen_muni_codes
+    if unmatched_idh:
+        raise AssertionError(f"IDH transfer municipal codes missing from Censo 2024: {sorted(unmatched_idh)}")
+    idh_non_null = sum(1 for m in municipios_out if m["idh2025"] is not None)
+    if idh_non_null != 336:
+        raise AssertionError(f"Expected 336 non-null idh2025 municipalities, got {idh_non_null}")
 
     # Build municipios-map.json covering ALL Contable (departamento, municipio) pairs
     municipios_map: dict[str, str] = {}
@@ -1702,11 +2864,61 @@ def main() -> int:
             f"Expected 360 distinct Contable (departamento, municipio) pairs, got {len(municipios_map)}"
         )
 
-    # Capital cities poverty lines (c03060401/por_ciudad.parquet — kept distinct from por_departamento!)
+    # Capital cities + El Alto: poverty lines (c03060401/por_ciudad.parquet) + hotel visitors (c02060106)
+    ciudad_depto_code = {
+        "Sucre": "01",
+        "La Paz": "02",
+        "El Alto": "02",
+        "Cochabamba": "03",
+        "Oruro": "04",
+        "Potosí": "05",
+        "Tarija": "06",
+        "Santa Cruz": "07",
+        "Trinidad": "08",
+        "Cobija": "09",
+    }
+    ciudades_anio = int(
+        con.execute(
+            f"SELECT MAX(anio) FROM read_parquet('{pq_file('c03060401', 'por_ciudad.parquet')}')"
+        ).fetchone()[0]
+    )
+    vis_concept_map = {
+        "COBIJA": "Cobija",
+        "EL ALTO": "El Alto",
+        "SANTA CRUZ DE LA SIERRA": "Santa Cruz",
+        "SUCRE": "Sucre",
+        "TRINIDAD": "Trinidad",
+    }
+    vis_by_city: dict[str, int] = {}
+    vis_tot_row = con.execute(
+        f"SELECT valor FROM read_parquet('{pq_file('c02060106')}') "
+        f"WHERE anio = {ciudades_anio} AND departamento IS NULL AND concepto = 'Total'"
+    ).fetchone()
+    if vis_tot_row is None or vis_tot_row[0] is None:
+        raise AssertionError(f"Missing published Total in c02060106 for {ciudades_anio}")
+    for dep_v, con_v, val in con.execute(
+        f"SELECT departamento, concepto, valor FROM read_parquet('{pq_file('c02060106')}') "
+        f"WHERE anio = {ciudades_anio} AND valor IS NOT NULL "
+        "AND ((departamento IS NOT NULL AND concepto IS NULL) OR (departamento IS NULL AND nivel = 1))"
+    ).fetchall():
+        if dep_v is not None:
+            mapped_d = norm_dept(dep_v)
+            if mapped_d is None:
+                continue
+            cname = mapped_d[1]
+            if cname in ciudad_depto_code:
+                vis_by_city[cname] = round(float(val))
+        elif con_v in vis_concept_map:
+            vis_by_city[vis_concept_map[con_v]] = round(float(val))
+    if len(vis_by_city) != 10 or sum(vis_by_city.values()) != round(float(vis_tot_row[0])):
+        raise AssertionError(
+            f"c02060106 city sum mismatch for {ciudades_anio}: count={len(vis_by_city)}, "
+            f"sum={sum(vis_by_city.values())} vs total={vis_tot_row[0]}"
+        )
+
     city_rows = con.execute(
         f"SELECT lugar, variable, valor FROM read_parquet('{pq_file('c03060401', 'por_ciudad.parquet')}') "
-        "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c03060401", "por_ciudad.parquet") + "')) "
-        "AND valor IS NOT NULL ORDER BY lugar, variable"
+        f"WHERE anio = {ciudades_anio} AND valor IS NOT NULL ORDER BY lugar, variable"
     ).fetchall()
     ciudades_map: dict[str, dict[str, Any]] = {}
     for raw_l, var, val in city_rows:
@@ -1717,42 +2929,51 @@ def main() -> int:
         if not tgt or card == "1:0":
             continue
         city_name = CANONICAL_CIUDADES.get(raw_l) or city_xw.get(raw_l, (None, None))[0]
-        if not city_name or city_name not in CANONICAL_CIUDADES.values():
+        if not city_name or city_name not in ciudad_depto_code:
             continue
-        rec = ciudades_map.setdefault(city_name, {"ciudad": city_name, "moderada": None, "extrema": None})
+        depto_c = ciudad_depto_code[city_name]
+        rec = ciudades_map.setdefault(
+            city_name,
+            {
+                "ciudad": city_name,
+                "deptoCodigo": depto_c,
+                "departamento": CANONICAL_DEPTOS[depto_c],
+                "moderada": None,
+                "extrema": None,
+                "visitantes": vis_by_city.get(city_name),
+            },
+        )
         if var == "linea_pobreza":
             rec["moderada"] = round(float(val), 1)
         elif var == "linea_pobreza_extrema":
             rec["extrema"] = round(float(val), 1)
     ciudades_out = sorted(ciudades_map.values(), key=lambda r: -(r["moderada"] or 0))
+    if len(ciudades_out) != 10:
+        raise AssertionError(f"Expected 10 ciudades, got {len(ciudades_out)}")
 
-    omitted_idh = len(municipios_out) - int(idh_muni_count_2025)
+    omitted_idh = len(municipios_out) - idh_non_null
     territorio_view = {
         "kpis": [
             {"label": "Departamentos", "value": 9, "delta": "212 cuadros departamentales"},
+            {"label": "Indicadores", "value": len(indicadores_territorio), "delta": "6 ámbitos · series históricas"},
             {"label": "Municipios", "value": len(municipios_out), "delta": "57 cuadros municipales"},
-            {"label": "Ciudades", "value": len(ciudades_out), "delta": "72 cuadros urbanos"},
-            {"label": "Población 2024", "value": sum(d["poblacion"] for d in departamentos_tabla), "delta": "Suma nacional Censo 2024", "tone": "accent"},
+            {"label": "Ciudades", "value": len(ciudades_out), "delta": "Capitales y El Alto"},
         ],
-        "metricas": [
-            {"clave": "poblacion", "label": "Población", "unidad": "Habitantes (2024)", "formato": "int", "cuadro": "c03010101"},
-            {"clave": "idh", "label": "Desarrollo", "unidad": "Índice (2025)", "formato": "dec3", "cuadro": "c03060502"},
-            {"clave": "empresas", "label": "Empresas", "unidad": "Unidades vigentes (2025)", "formato": "int", "cuadro": "c02030103"},
-            {"clave": "internet", "label": "Internet", "unidad": "Conexiones (2025)", "formato": "int", "cuadro": "c02050106"},
-            {"clave": "lineas", "label": "Móviles", "unidad": "Líneas activas (2025)", "formato": "int", "cuadro": "c02050104"},
-            {"clave": "bono", "label": "Bono", "unidad": "Beneficiarios escolares (2025)", "formato": "int", "cuadro": "c03070101"},
+        "departamentos": [
+            {"codigo": code_ine, "departamento": canon}
+            for code_ine, canon in sorted(CANONICAL_DEPTOS.items())
         ],
-        "departamentos": departamentos_tabla,
+        "ambitos": ambitos_territorio,
+        "indicadores": indicadores_territorio,
         "municipios": municipios_out,
-        "transferencias": transferencias_muni,
         "notaTransferencias": (
-            f"Principales 60 de {int(idh_muni_count_2025)} municipios con registro en {int(idh_muni_latest)} "
+            f"{idh_non_null} de {len(municipios_out)} municipios con registro de transferencias IDH en {idh_muni_latest} "
             f"({omitted_idh} autonomías indígenas no figuran desagregadas en la fuente)."
             if omitted_idh > 0
-            else f"Principales 60 de {int(idh_muni_count_2025)} municipios con registro en {int(idh_muni_latest)}."
+            else f"{idh_non_null} de {len(municipios_out)} municipios con registro de transferencias IDH en {idh_muni_latest}."
         ),
         "ciudades": ciudades_out,
-        "notaPib": "El Dossier de UDAPE no publica producto interno bruto por departamento. Esta vista compara indicadores demográficos, sociales y de conectividad efectivamente disponibles.",
+        "ciudadesAnio": ciudades_anio,
     }
 
     # Strict leak scan over all visible JSON payloads (ignoring internal URL/shard keys)
@@ -1766,8 +2987,14 @@ def main() -> int:
         "areaClave",
         "subareaClave",
         "cuadro",
+        "cuadroInterna",
+        "cuadroDepositos",
         "clave",
         "codigo",
+        "deptoCodigo",
+        "defaultIndicador",
+        "escala",
+        "formato",
     }
     assert_clean_structure(catalog_out, "catalog", ignore_keys)
     assert_clean_structure(search_index, "search_index", ignore_keys)
@@ -1775,6 +3002,7 @@ def main() -> int:
     assert_clean_structure(economia_view, "economia", ignore_keys)
     assert_clean_structure(sectores_view, "sectores", ignore_keys)
     assert_clean_structure(sociedad_view, "sociedad", ignore_keys)
+    assert_clean_structure(datos_view, "datos", ignore_keys)
     assert_clean_structure(territorio_view, "territorio", ignore_keys)
     assert_clean_structure(list(municipios_map.values()), "municipios_map", set())
 
@@ -1782,18 +3010,21 @@ def main() -> int:
     b_idx = write_json(OUT_DIR / "search-index.json", search_index)
     b_muni = write_json(OUT_DIR / "municipios-map.json", dict(sorted(municipios_map.items())))
     write_json(OUT_DIR / "views" / "resumen.json", resumen_view)
-    write_json(OUT_DIR / "views" / "economia.json", economia_view)
-    write_json(OUT_DIR / "views" / "sectores.json", sectores_view)
-    write_json(OUT_DIR / "views" / "sociedad.json", sociedad_view)
-    write_json(OUT_DIR / "views" / "territorio.json", territorio_view)
+    b_eco = write_json(OUT_DIR / "views" / "economia.json", economia_view)
+    b_sec = write_json(OUT_DIR / "views" / "sectores.json", sectores_view)
+    b_soc = write_json(OUT_DIR / "views" / "sociedad.json", sociedad_view)
+    write_json(OUT_DIR / "views" / "datos.json", datos_view)
+    b_ter = write_json(OUT_DIR / "views" / "territorio.json", territorio_view)
 
     csv_bytes = sum(p.stat().st_size for p in (OUT_DIR / "cuadros").rglob("*.csv"))
     pq_bytes = sum(p.stat().st_size for p in (OUT_DIR / "cuadros").rglob("*.parquet"))
     print(
-        f"Sync OK: {len(catalog_out)} cuadros, {total_parquets} parquets, {total_rows:,} filas | "
+        f"Sync OK: {len(catalog_out)} cuadros, {total_parquets} parquets, {total_rows:,} filas, "
+        f"{serie_tables_count} tablas con serie, cobertura {anio_min_all}–{anio_max_all} (obs. {anio_max_obs}) | "
         f"CSV={csv_bytes/1048576:.2f} MB, Parquet={pq_bytes/1048576:.2f} MB, "
         f"catalog={b_cat/1024:.1f} KB, search-index={b_idx/1024:.1f} KB, "
-        f"municipios-map={b_muni/1024:.1f} KB ({len(municipios_map)} pares)"
+        f"economia={b_eco/1024:.1f} KB, sectores={b_sec/1024:.1f} KB, sociedad={b_soc/1024:.1f} KB, "
+        f"territorio={b_ter/1024:.1f} KB, municipios-map={b_muni/1024:.1f} KB ({len(municipios_map)} pares)"
     )
     return 0
 
