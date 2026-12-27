@@ -20,33 +20,63 @@ import KpiStrip from '../../components/KpiStrip.astro';
     cols={4}
     items={[
       { label: 'Departamentos', value: '9', delta: '212 cuadros departamentales', id: 'kpi-ter-deptos' },
-      { label: 'Municipios', value: '—', delta: '57 cuadros municipales', id: 'kpi-ter-munis' },
-      { label: 'Ciudades', value: '—', delta: '72 cuadros urbanos', id: 'kpi-ter-ciudades' },
-      { label: 'Población', value: '—', delta: 'Censo 2024', tone: 'accent', id: 'kpi-ter-pob' },
+      { label: 'Indicadores', value: '25', delta: '6 ámbitos · series históricas', tone: 'accent', id: 'kpi-ter-indicadores' },
+      { label: 'Municipios', value: '343', delta: '57 cuadros municipales', id: 'kpi-ter-munis' },
+      { label: 'Ciudades', value: '10', delta: 'Capitales y El Alto', id: 'kpi-ter-ciudades' },
     ]}
   />
 
-  <div class="callout callout-subtle" id="ter-nota-pib" style="margin-bottom: 16px;">
-    El Dossier de UDAPE no publica producto interno bruto por departamento. Esta vista compara indicadores demográficos, sociales y de conectividad disponibles.
-  </div>
+  <section class="atlas-controls" aria-label="Controles del atlas territorial">
+    <div class="atlas-control-row">
+      <span class="atlas-control-label">Ámbito</span>
+      <div class="tablist" role="tablist" aria-label="Ámbito territorial" id="ter-ambito-tabs"></div>
+    </div>
 
-  <section class="control-bar" aria-label="Selector de indicador territorial">
-    <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
-      <span style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted);">Indicador</span>
-      <div id="ter-metric-chips" class="chip-row"></div>
+    <div class="atlas-control-row">
+      <span class="atlas-control-label">Indicador</span>
+      <div id="ter-metric-chips" class="chip-row chip-row--scroll" role="group" aria-label="Indicador del ámbito"></div>
+    </div>
+
+    <div class="atlas-control-row">
+      <label class="atlas-control-label" for="ter-year-slider">Año</label>
+      <div class="year-control">
+        <div class="year-step-group">
+          <button type="button" class="year-step-btn" id="ter-year-prev" aria-label="Año anterior">←</button>
+          <output id="ter-year-output" class="year-output" for="ter-year-slider">—</output>
+          <button type="button" class="year-step-btn" id="ter-year-next" aria-label="Año siguiente">→</button>
+        </div>
+        <div class="year-slider-wrap">
+          <span class="year-bound" id="ter-year-min">—</span>
+          <input
+            id="ter-year-slider"
+            class="year-slider"
+            type="range"
+            min="0"
+            max="0"
+            step="1"
+            value="0"
+            aria-label="Año"
+          />
+          <span class="year-bound" id="ter-year-max">—</span>
+        </div>
+        <button type="button" class="btn" id="ter-year-play" aria-pressed="false">Reproducir</button>
+      </div>
     </div>
   </section>
 
-  <section class="grid-12" aria-label="Mapa y barras departamentales">
+  <section class="grid-12" aria-label="Mapa, clasificación y evolución territorial">
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
           <h2 class="card-title">Mapa</h2>
-          <p class="card-desc">Seleccione un departamento para filtrar los municipios.</p>
+          <p class="card-desc" id="ter-map-desc">Seleccione un departamento para explorar su evolución y filtrar municipios.</p>
         </div>
         <a id="ter-map-source-link" class="card-meta" href="#">Abrir cuadro →</a>
       </div>
-      <div id="ter-selected-info" class="callout" hidden></div>
+      <div id="ter-selected-bar" class="atlas-selection-bar" hidden>
+        <span id="ter-selected-info"></span>
+        <button type="button" class="btn" id="ter-reset-depto">Nacional</button>
+      </div>
       <div id="ter-map"><div class="loading-state">Cargando mapa...</div></div>
     </article>
 
@@ -54,11 +84,28 @@ import KpiStrip from '../../components/KpiStrip.astro';
       <div class="card-header">
         <div class="card-heading">
           <h2 class="card-title">Clasificación</h2>
-          <p class="card-desc">Comparación ordenada entre los nueve departamentos.</p>
+          <p class="card-desc" id="ter-bar-desc">Comparación ordenada entre departamentos.</p>
         </div>
         <span class="card-meta" id="ter-bar-meta">—</span>
       </div>
       <div id="ter-bar-chart" class="chart-host"><div class="loading-state">Cargando gráfico...</div></div>
+      <p class="card-footer-note" id="ter-bar-note" hidden></p>
+    </article>
+
+    <article class="card span-12">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Evolución</h2>
+          <p class="card-desc" id="ter-trend-desc">Serie histórica disponible para el indicador seleccionado.</p>
+        </div>
+        <div class="card-header-actions">
+          <span class="card-meta" id="ter-trend-meta">—</span>
+          <button type="button" class="btn" id="ter-trend-reset" hidden>Nacional</button>
+        </div>
+      </div>
+      <div id="ter-trend-legend"></div>
+      <div id="ter-trend-chart" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note" id="ter-trend-note" hidden></p>
     </article>
   </section>
 
@@ -96,8 +143,8 @@ import KpiStrip from '../../components/KpiStrip.astro';
 
     <div role="tabpanel" aria-labelledby="ter-tab-transf" hidden>
       <div class="tab-panel-inner">
+        <p class="card-footer-note" id="ter-transf-note" style="border-top:0; padding-top:0; margin-bottom:10px;"></p>
         <div id="ter-transf-table"></div>
-        <p class="card-footer-note" id="ter-transf-note"></p>
       </div>
     </div>
 
