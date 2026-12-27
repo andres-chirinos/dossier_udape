@@ -1,0 +1,156 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import KpiStrip from '../../components/KpiStrip.astro';
+---
+
+<EditorialLayout
+  title="Datos"
+  description="Catálogo completo y visor interactivo para los 705 cuadros del Dossier de UDAPE con descarga CSV y Parquet."
+  activeRoute="/datos/"
+>
+  <PageHeader
+    eyebrow="Catálogo abierto"
+    title="Datos"
+    subtitle="Explore los 705 cuadros oficiales, visualice cada serie bajo demanda y descargue archivos limpios."
+    source="UDAPE"
+  />
+
+  <div id="datos-catalog-view">
+    <KpiStrip
+      cols={4}
+      items={[
+        { label: 'Cuadros', value: '705', delta: 'Coincidencias actuales', tone: 'accent', id: 'kpi-dat-filtrados' },
+        { label: 'Registros', value: '—', delta: 'Suma de filas filtradas', id: 'kpi-dat-filas' },
+        { label: 'Estándar', value: '622', delta: 'Tablas jerárquicas', id: 'kpi-dat-std' },
+        { label: 'Contable', value: '83', delta: 'Estados con balance', id: 'kpi-dat-mod' },
+      ]}
+    />
+
+    <section class="control-bar" aria-label="Filtros del catálogo">
+      <div class="field field-wide">
+        <label for="filter-query">Palabra</label>
+        <input id="filter-query" type="search" placeholder="Buscar por título, tema o unidad..." />
+      </div>
+      <div class="field">
+        <label for="filter-area">Área</label>
+        <select id="filter-area"><option value="">Todas</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-subarea">Subárea</label>
+        <select id="filter-subarea"><option value="">Todas</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-territorio">Territorio</label>
+        <select id="filter-territorio"><option value="">Todos</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-frecuencia">Frecuencia</label>
+        <select id="filter-frecuencia"><option value="">Todas</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-tipo">Tipo</label>
+        <select id="filter-tipo"><option value="">Todos</option></select>
+      </div>
+      <button type="button" id="filter-reset" class="btn">Limpiar</button>
+    </section>
+
+    <section class="card" aria-label="Lista de cuadros">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Catálogo</h2>
+          <p class="card-desc">Seleccione cualquier fila para abrir su gráfico, tabla interactiva y descargas.</p>
+        </div>
+      </div>
+      <div id="datos-catalog-table"><div class="loading-state">Cargando catálogo...</div></div>
+      <div id="datos-catalog-pagination" class="pagination-bar"></div>
+    </section>
+  </div>
+
+  <div id="datos-viewer-view" hidden>
+    <div class="viewer-back-row">
+      <a href="#" id="viewer-back-btn" class="btn">← Catálogo</a>
+      <div class="viewer-actions">
+        <a id="viewer-dl-csv" class="btn btn-primary" href="#" download>CSV limpio (UTF-8)</a>
+        <a id="viewer-dl-parquet" class="btn" href="#" download>Parquet original</a>
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Visor</h2>
+          <p id="viewer-title" class="viewer-cuadro-title"></p>
+        </div>
+      </div>
+      <div id="viewer-meta-row" class="viewer-meta-row"></div>
+      <div id="viewer-revision-callout" class="callout callout-warn" hidden></div>
+      <div id="viewer-diff-callout" class="callout callout-subtle" hidden></div>
+    </section>
+
+    <section class="control-bar" aria-label="Controles de visualización">
+      <div class="field field-wide" id="viewer-table-select-wrap" hidden>
+        <label for="viewer-table-select">Tabla</label>
+        <select id="viewer-table-select"></select>
+      </div>
+      <div class="field" id="viewer-dim-wrap" hidden>
+        <label for="viewer-dim-select" id="viewer-dim-label">Categoría</label>
+        <select id="viewer-dim-select"></select>
+      </div>
+      <div class="field field-wide">
+        <label for="viewer-row-search">Filtrar</label>
+        <input id="viewer-row-search" type="search" placeholder="Filtrar registros visibles..." />
+      </div>
+      <label id="viewer-totales-wrap" style="display:inline-flex; align-items:center; gap:6px; min-block-size:36px; font-size:0.84rem; color:var(--ink-muted); cursor:pointer;" hidden>
+        <input type="checkbox" id="viewer-show-totals" checked />
+        <span>Mostrar totales</span>
+      </label>
+      <label id="viewer-ocultas-wrap" style="display:inline-flex; align-items:center; gap:6px; min-block-size:36px; font-size:0.84rem; color:var(--ink-muted); cursor:pointer;" hidden>
+        <input type="checkbox" id="viewer-show-hidden" />
+        <span>Incluir registros ocultos en fuente</span>
+      </label>
+    </section>
+
+    <section class="card" id="viewer-tabs">
+      <div class="tablist" role="tablist" aria-label="Vistas del cuadro">
+        <button type="button" role="tab" id="tab-grafico" class="tab-btn" aria-selected="true" tabindex="0">Gráfico</button>
+        <button type="button" role="tab" id="tab-balance" class="tab-btn" aria-selected="false" tabindex="-1" hidden>Balance</button>
+        <button type="button" role="tab" id="tab-tabla" class="tab-btn" aria-selected="false" tabindex="-1">Tabla</button>
+        <button type="button" role="tab" id="tab-notas" class="tab-btn" aria-selected="false" tabindex="-1">Notas</button>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-grafico" tabindex="0">
+        <div class="tab-panel-inner">
+          <div id="viewer-chart-host" class="chart-host"><div class="loading-state">Cargando gráfico...</div></div>
+          <p id="viewer-chart-note" class="card-footer-note"></p>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-balance" id="panel-balance" hidden>
+        <div class="tab-panel-inner">
+          <div id="viewer-balance-host"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-tabla" hidden>
+        <div class="tab-panel-inner">
+          <div id="viewer-table-host"></div>
+          <div id="viewer-table-pagination" class="pagination-bar"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-notas" hidden>
+        <div class="tab-panel-inner">
+          <h3 class="card-title" style="margin-bottom:8px;">Contexto</h3>
+          <p id="viewer-resumen-text" style="margin:0 0 10px; color:var(--ink-muted); max-width:74ch;"></p>
+          <p id="viewer-unidad-text" style="margin:0; font-size:0.875rem; color:var(--ink); font-weight:500;"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { mountDatos } from '../../ojs/datos.ojs.js';
+    mountDatos();
+  </script>
+</EditorialLayout>
