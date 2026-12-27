@@ -6,10 +6,12 @@ import argparse
 import datetime as dt
 import json
 import pathlib
+import re
 import shutil
 import sys
 from typing import Any
 
+import duckdb
 import yaml
 
 import odkn
@@ -20,6 +22,7 @@ from scripts.odkn.contracts import (
     load_and_verify_datos,
     load_and_verify_ine_dpa_refs,
     sha256_bytes,
+    sql_quote_path,
     write_clean_csv,
     write_parquet_mirror_from_csv,
 )
@@ -37,6 +40,10 @@ BASE_URI = "https://www.andreschirinos.com/dossier_udape/knowledge/"
 BOLIVIA_BBOX = [-69.64, -22.9, -57.45, -9.67]
 DEFAULT_MAX_FILES = 2000
 DEFAULT_MAX_BYTES = 50 * 1024 * 1024
+MAX_CONTROL_FILE_BYTES = 4 * 1024 * 1024
+MAX_ASSET_FILE_BYTES = 10 * 1024 * 1024
+CONTROL_PLANE_SUFFIXES = frozenset({".md", ".yaml", ".yml", ".json"})
+CONCEPT_ID_RE = re.compile(r"[a-z0-9][a-z0-9/_-]*")
 
 PREFIXES = {
     "dct": "http://purl.org/dc/terms/",
@@ -186,12 +193,9 @@ FRICTIONLESS_TYPES = {
 
 
 def write_text_lf(path: pathlib.Path, content: str) -> tuple[str, int]:
-    """Write BOM-free LF UTF-8 text and assert cleanliness."""
-    norm = content.replace("\r\n", "\n").replace("\r", "\n")
-    if not norm.endswith("\n"):
-        norm += "\n"
-    raw = norm.encode("utf-8")
-    assert_clean_bytes(raw, str(path), forbid_html_comments=True)
+    """Write BOM-free LF UTF-8 text and fail fast on CR bytes, IPI, or missing trailing LF."""
+    raw = content.encode("utf-8")
+    assert_clean_bytes(raw, str(path), forbid_html_comments=True, require_trailing_lf=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(raw)
     return sha256_bytes(raw), len(raw)
@@ -245,7 +249,30 @@ def base_frontmatter(
 
 
 def normalize_field_spec(field: dict[str, Any]) -> dict[str, Any]:
-    ftype = str(field.get("type", "string")).lower()
+    if not isinstance(field, dict):
+        raise FailFastError(
+            code="INVALID_FIELD_SPEC",
+            file="normalize_field_spec",
+            expected="dict with non-empty 'name' and 'type'",
+            observed=field,
+        )
+    fname = field.get("name")
+    if not isinstance(fname, str) or not fname.strip():
+        raise FailFastError(
+            code="INVALID_FIELD_SPEC",
+            file="normalize_field_spec",
+            expected="non-empty string 'name'",
+            observed=field,
+        )
+    raw_type = field.get("type")
+    if not isinstance(raw_type, str) or not raw_type.strip():
+        raise FailFastError(
+            code="INVALID_FIELD_SPEC",
+            file="normalize_field_spec",
+            expected="non-empty string 'type'",
+            observed=field,
+        )
+    ftype = raw_type.lower()
     if ftype not in FRICTIONLESS_TYPES:
         raise FailFastError(
             code="UNKNOWN_FIELD_TYPE",
@@ -253,7 +280,7 @@ def normalize_field_spec(field: dict[str, Any]) -> dict[str, Any]:
             expected=str(sorted(FRICTIONLESS_TYPES)),
             observed=field,
         )
-    out: dict[str, Any] = {"name": str(field["name"]), "type": ftype}
+    out: dict[str, Any] = {"name": fname, "type": ftype}
     desc = field.get("description")
     if isinstance(desc, str) and desc.strip():
         out["description"] = desc.strip()
@@ -314,7 +341,35 @@ def write_policy_sidecar(knowledge_dir: pathlib.Path, concept_id: str) -> None:
     write_json_lf(knowledge_dir / ".odkn" / "policy" / f"{concept_id}.policy.json", doc)
 
 
-def pick_accrual(freqs: set[str]) -> str:
+def _cuadro_word(count: int) -> str:
+    return "cuadro" if count == 1 else "cuadros"
+
+
+def _package_disambiguator(row: dict[str, str]) -> str:
+    name = pathlib.PurePosixPath(row["paquete"]).name
+    if "__" in name:
+        return name.split("__", 1)[1]
+    if row["anio_inicial"] and row["anio_final"]:
+        return f"{row['anio_inicial']}-{row['anio_final']}"
+    return row["codigo"]
+
+
+def pick_accrual(freqs: set[str], subarea_label: str) -> str:
+    if not freqs:
+        raise FailFastError(
+            code="SUBAREA_MISSING_FRECUENCIA",
+            file=f"datasets/{subarea_label}",
+            expected="at least one non-empty frecuencia",
+            observed=sorted(freqs),
+        )
+    unknown = sorted(f for f in freqs if f not in FREQ_TO_ISO)
+    if unknown:
+        raise FailFastError(
+            code="UNKNOWN_FRECUENCIA",
+            file=f"datasets/{subarea_label}",
+            expected=str(sorted(FREQ_TO_ISO.keys())),
+            observed=unknown,
+        )
     if "mensual" in freqs:
         return "P1M"
     if "por periodos de dos semanas" in freqs:
@@ -358,6 +413,89 @@ def build_bundle(
     datos = load_and_verify_datos(repo_root, strict_counts=strict_counts)
     crosswalks = build_all_crosswalks(repo_root, datos, ine_refs)
 
+    # Derive live corpus statistics strictly from verified datos/ (no hardcoded prose counts).
+    area_counts = {
+        a: sum(1 for c in datos.cuadros if c.row["area"] == a)
+        for a in ("macroeconomico", "sectorial", "social")
+    }
+    area_subarea_counts = {
+        a: sum(1 for da, _ in datos.subareas if da == a)
+        for a in ("macroeconomico", "sectorial", "social")
+    }
+    global_starts = [int(c.row["anio_inicial"]) for c in datos.cuadros if c.row["anio_inicial"].isdigit()]
+    global_ends = [int(c.row["anio_final"]) for c in datos.cuadros if c.row["anio_final"].isdigit()]
+    if not global_starts or not global_ends:
+        raise FailFastError(
+            code="CATALOGO_MISSING_YEARS",
+            file="datos/catalogo.csv",
+            expected="numeric anio_inicial and anio_final across catalog",
+            observed={"starts": len(global_starts), "ends": len(global_ends)},
+        )
+    global_start_year = min(global_starts)
+    global_end_year = max(global_ends)
+    sin_anio_pkgs = sorted(
+        c.row["codigo"] for c in datos.cuadros if not c.row["anio_inicial"] and not c.row["anio_final"]
+    )
+    sin_frec_pkgs = sorted(c.row["codigo"] for c in datos.cuadros if not c.row["frecuencia"])
+    dept_res_count = sum(
+        1 for c in datos.cuadros for res in c.resources if any(col == "departamento" for col, _ in res.duckdb_columns)
+    )
+    mun_std_pkgs = sorted(
+        c.row["codigo"]
+        for c in datos.cuadros
+        if not c.is_model and any(any(col == "municipio" for col, _ in r.duckdb_columns) for r in c.resources)
+    )
+    mun_mod_pkgs = sorted(
+        c.row["codigo"]
+        for c in datos.cuadros
+        if c.is_model and any(any(col == "municipio" for col, _ in r.duckdb_columns) for r in c.resources)
+    )
+    mun_res_count = sum(
+        1 for c in datos.cuadros for res in c.resources if any(col == "municipio" for col, _ in res.duckdb_columns)
+    )
+    terr_mun_pkgs = sorted(c.row["codigo"] for c in datos.cuadros if c.row["territorio"] == "municipio")
+    mun_col_set = set(mun_std_pkgs) | set(mun_mod_pkgs)
+    mun_only_in_terr = sorted(set(terr_mun_pkgs) - mun_col_set)
+    prov_pkg_count = sum(
+        1 for c in datos.cuadros if any(any(col == "provincia" for col, _ in r.duckdb_columns) for r in c.resources)
+    )
+    city_pkg_count = sum(
+        1 for c in datos.cuadros if any(any(col == "ciudad" for col, _ in r.duckdb_columns) for r in c.resources)
+    )
+    pais_col_pkgs = sorted(
+        c.row["codigo"]
+        for c in datos.cuadros
+        if any(any(col == "pais" for col, _ in r.duckdb_columns) for r in c.resources)
+    )
+    pais_terr_pkgs = sorted(c.row["codigo"] for c in datos.cuadros if c.row["territorio"] == "país")
+    pais_only_in_terr = sorted(set(pais_terr_pkgs) - set(pais_col_pkgs))
+    lugar_pkgs = sorted(
+        c.row["codigo"]
+        for c in datos.cuadros
+        if any(any(col == "lugar" for col, _ in r.duckdb_columns) for r in c.resources)
+    )
+    lugar_resources_count = sum(
+        1 for c in datos.cuadros for res in c.resources if any(col == "lugar" for col, _ in res.duckdb_columns)
+    )
+
+    # Query c03060101 serie breakdown dynamically if present in datos
+    c03060101_serie_stats: dict[str, tuple[int, int, int, int | None, int | None]] = {}
+    for c in datos.cuadros:
+        if c.row["codigo"] == "c03060101":
+            pq_sql = sql_quote_path(repo_root / c.resources[0].rel_path)
+            with duckdb.connect() as con:
+                for s_val, total_n, non_null_n, null_n, min_y, max_y in con.execute(
+                    f"SELECT serie, COUNT(*), COUNT(anio), SUM(CASE WHEN anio IS NULL THEN 1 ELSE 0 END), "
+                    f"MIN(anio), MAX(anio) FROM '{pq_sql}' GROUP BY 1 ORDER BY 1"
+                ).fetchall():
+                    c03060101_serie_stats[str(s_val)] = (
+                        int(total_n),
+                        int(non_null_n),
+                        int(null_n),
+                        int(min_y) if min_y is not None else None,
+                        int(max_y) if max_y is not None else None,
+                    )
+
     _clean_generated_dirs(knowledge_dir)
     all_concept_ids: list[str] = []
     # Track contract resources to assert every Variable resource: binding resolves
@@ -371,7 +509,7 @@ def build_bundle(
                 expected="unique lowercase concept_id",
                 observed=concept_id,
             )
-        if not concept_id or concept_id != concept_id.lower() or ".." in concept_id or "." in concept_id:
+        if not CONCEPT_ID_RE.fullmatch(concept_id):
             raise FailFastError(
                 code="INVALID_CONCEPT_ID",
                 file=concept_id,
@@ -418,12 +556,13 @@ def build_bundle(
                 [SOURCE_INE_DPA],
                 generated_at,
                 x_odkn={
+                    "distributions": ref_dists,
                     "relations": [
                         {
                             "predicate": "dct:conformsTo",
                             "ref": "https://datos.bo/bundles/ine-dpa/departamentos",
                         }
-                    ]
+                    ],
                 },
             ),
             f"""# Instantáneas de referencia `datos-bo/ine-dpa`
@@ -478,6 +617,15 @@ Documentación de instantáneas externas fijadas por hash SHA-256.
     for c in datos.cuadros:
         r = c.row
         xc = c.datapackage["x-cuadro"]
+        for req_xc in ("actualizado_en_fuente", "sha256_htm"):
+            if req_xc not in xc or not isinstance(xc[req_xc], str):
+                raise FailFastError(
+                    code="DATAPACKAGE_MISSING_KEY",
+                    file=f"{r['paquete']}/datapackage.json",
+                    sha256=c.dp_sha256,
+                    expected=f"x-cuadro.{req_xc} string",
+                    observed=xc.get(req_xc),
+                )
         dim_rows.append(
             {
                 "codigo": r["codigo"],
@@ -496,8 +644,8 @@ Documentación de instantáneas externas fijadas por hash SHA-256.
                 "revisar": r["revisar"],
                 "tipo_paquete": "modelo" if c.is_model else "estandar",
                 "num_recursos_parquet": str(len(c.resources)),
-                "actualizado_en_fuente": str(xc.get("actualizado_en_fuente", "")),
-                "sha256_htm": str(xc.get("sha256_htm", "")),
+                "actualizado_en_fuente": xc["actualizado_en_fuente"],
+                "sha256_htm": xc["sha256_htm"],
             }
         )
     dim_csv_path = knowledge_dir / "datasets" / "dim_cuadros.csv"
@@ -510,24 +658,24 @@ Documentación de instantáneas externas fijadas por hash SHA-256.
         {"name": "paquete", "type": "string", "description": "Ruta relativa del paquete en datos/."},
         {"name": "titulo", "type": "string", "description": "Título descriptivo del cuadro."},
         {"name": "area", "type": "string", "description": "Área temática: macroeconomico, sectorial o social."},
-        {"name": "subarea", "type": "string", "description": "Subárea temática (25 categorías)."},
+        {"name": "subarea", "type": "string", "description": f"Subárea temática ({len(datos.subareas)} categorías)."},
         {"name": "actividad", "type": "string", "description": "Subclasificación o actividad de la fuente UDAPE."},
         {"name": "unidad", "type": "string", "description": "Unidad de medida declarada en el catálogo (vacío si es mixta)."},
         {"name": "anio_inicial", "type": "string", "description": "Primer año con datos (texto para preservar vacíos)."},
         {"name": "anio_final", "type": "string", "description": "Último año con datos (texto para preservar vacíos)."},
-        {"name": "frecuencia", "type": "string", "description": "Periodicidad de la serie (vacío en 5 cuadros)."},
+        {"name": "frecuencia", "type": "string", "description": f"Periodicidad de la serie (vacío en {len(sin_frec_pkgs)} cuadros)."},
         {"name": "territorio", "type": "string", "description": "Nivel territorial declarado en el catálogo."},
         {"name": "desglose", "type": "string", "description": "Dimensiones principales de desagregación."},
         {"name": "filas", "type": "string", "description": "Cantidad exacta de filas en los Parquet del cuadro."},
         {"name": "revisar", "type": "string", "description": "Bandera de revisión de calidad: si o no."},
-        {"name": "tipo_paquete", "type": "string", "description": "estandar (622) o modelo (83)."},
+        {"name": "tipo_paquete", "type": "string", "description": f"estandar ({datos.std_count}) o modelo ({datos.model_count})."},
         {"name": "num_recursos_parquet", "type": "string", "description": "Cantidad de archivos Parquet del cuadro."},
         {"name": "actualizado_en_fuente", "type": "string", "description": "Fecha de actualización reportada por UDAPE."},
         {"name": "sha256_htm", "type": "string", "description": "SHA-256 del HTML original descargado de UDAPE."},
     ]
     dim_dp = make_table_datapackage(
         "dim_cuadros",
-        "Catálogo maestro de los 705 cuadros del Dossier UDAPE",
+        f"Catálogo maestro de los {len(datos.cuadros)} cuadros del Dossier UDAPE",
         "dim_cuadros.csv",
         dim_fields,
         primary_key=["codigo"],
@@ -543,7 +691,7 @@ Documentación de instantáneas externas fijadas por hash SHA-256.
             base_frontmatter(
                 "Dataset",
                 "Catálogo maestro de cuadros (dim_cuadros)",
-                "Índice maestro de los 705 cuadros del Dossier UDAPE (622 jerárquicos estándar y 83 con modelo contable) con 1,543,766 filas verificadas y metadatos de trazabilidad.",
+                f"Índice maestro de los {len(datos.cuadros)} cuadros del Dossier UDAPE ({datos.std_count} jerárquicos estándar y {datos.model_count} con modelo contable) con {datos.total_rows:,} filas verificadas y metadatos de trazabilidad.",
                 ["catalogo", "udape", "bolivia", "metadatos"],
                 [SOURCE_UDAPE, SOURCE_MAUFORONDA],
                 generated_at,
@@ -585,8 +733,8 @@ Documentación de instantáneas externas fijadas por hash SHA-256.
                     "coverage": {
                         "spatial_bbox": BOLIVIA_BBOX,
                         "temporal": {
-                            "start": "1957-01-01",
-                            "end": "2030-12-31",
+                            "start": f"{global_start_year:04d}-01-01",
+                            "end": f"{global_end_year:04d}-12-31",
                             "accrual_periodicity": "P1Y",
                         },
                     },
@@ -610,7 +758,7 @@ Reúne los **{len(datos.cuadros)} cuadros** ({datos.std_count} estándar y {dato
 - Cuadro con revisión obligatoria: [c01060802 (`revisar=si`)](../rules/c01060802_revisar.md)
 
 [^udape_dossier]: Unidad de Análisis de Políticas Sociales y Económicas (UDAPE), Dossier de Estadísticas Sociales y Económicas.
-[^mauforonda_dossier]: Repositorio base `mauforonda/dossier_udape` (extracción MIT de los 705 cuadros en formato Parquet).
+[^mauforonda_dossier]: Repositorio base `mauforonda/dossier_udape` (extracción MIT de los {len(datos.cuadros)} cuadros en formato Parquet).
 """,
         ),
     )
@@ -652,7 +800,7 @@ Reúne los **{len(datos.cuadros)} cuadros** ({datos.std_count} estándar y {dato
         by_subarea.setdefault((c.row["area"], c.row["subarea"]), []).append(c)
 
     dataset_index_lines = [
-        "* [Catálogo maestro de cuadros (dim_cuadros)](dim_cuadros.md) — 705 cuadros, 1,543,766 filas y contratos locales CSV/Parquet."
+        f"* [Catálogo maestro de cuadros (dim_cuadros)](dim_cuadros.md) — {len(datos.cuadros)} cuadros, {datos.total_rows:,} filas y contratos locales CSV/Parquet."
     ]
 
     for area, subarea in datos.subareas:
@@ -737,9 +885,16 @@ Reúne los **{len(datos.cuadros)} cuadros** ({datos.std_count} estándar y {dato
         dp_sha, dp_bytes = write_yaml_lf(knowledge_dir / dp_rel_no_slash, sub_dp)
         register_contract(dp_rel_no_slash, sub_dp)
 
-        start_year = min(years_start) if years_start else 1957
-        end_year = max(years_end) if years_end else 2025
-        accrual = pick_accrual(freqs)
+        if not years_start or not years_end:
+            raise FailFastError(
+                code="SUBAREA_MISSING_YEARS",
+                file=concept_id,
+                expected="at least one numeric anio_inicial and anio_final in subarea",
+                observed={"years_start": years_start, "years_end": years_end},
+            )
+        start_year = min(years_start)
+        end_year = max(years_end)
+        accrual = pick_accrual(freqs, concept_slug)
 
         relations = [
             {"predicate": "dct:spatial", "ref": "https://www.wikidata.org/wiki/Q750"},
@@ -752,17 +907,24 @@ Reúne los **{len(datos.cuadros)} cuadros** ({datos.std_count} estándar y {dato
             if sub_revisar
             else ""
         )
-        cuadro_bullets = [
-            f"- `{c.row['codigo']}` — {c.row['titulo']} ({'modelo' if c.is_model else 'estándar'}, {int(c.row['filas']):,} filas, {c.row['territorio']})"
-            for c in cuadros
-        ]
+        title_counts: dict[str, int] = {}
+        for c in cuadros:
+            title_counts[c.row["titulo"]] = title_counts.get(c.row["titulo"], 0) + 1
+        cuadro_bullets = []
+        for c in cuadros:
+            display_title = c.row["titulo"]
+            if title_counts[display_title] > 1:
+                display_title = f"{display_title} [{_package_disambiguator(c.row)}]"
+            cuadro_bullets.append(
+                f"- `{c.row['codigo']}` — {display_title} ({'modelo' if c.is_model else 'estándar'}, {int(c.row['filas']):,} filas, {c.row['territorio']})"
+            )
         write_text_lf(
             knowledge_dir / "datasets" / f"{concept_slug}.md",
             render_md(
                 base_frontmatter(
                     "Dataset",
                     f"{SUBAREA_TITLES[(area, subarea)]} ({area})",
-                    f"Conjunto de {len(cuadros)} cuadros UDAPE de la subárea {subarea} ({area}): {sub_std} estándar y {sub_model} con modelo contable, sumando {sub_rows:,} filas en {len(dists)} archivos Parquet.",
+                    f"Conjunto de {len(cuadros)} {_cuadro_word(len(cuadros))} UDAPE de la subárea {subarea} ({area}): {sub_std} estándar y {sub_model} con modelo contable, sumando {sub_rows:,} filas en {len(dists)} archivos Parquet.",
                     ["udape", area, subarea, "bolivia"],
                     [SOURCE_UDAPE, SOURCE_MAUFORONDA],
                     generated_at,
@@ -792,7 +954,7 @@ Reúne los **{len(datos.cuadros)} cuadros** ({datos.std_count} estándar y {dato
                 ),
                 f"""# {SUBAREA_TITLES[(area, subarea)]} (`{area}/{subarea}`)
 
-Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **{sub_std}** cuadros jerárquicos estándar y **{sub_model}** cuadros con modelo contable, con **{sub_rows:,} filas** en **{len(dists)} archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
+Agrupa **{len(cuadros)} {_cuadro_word(len(cuadros))}** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **{sub_std}** {_cuadro_word(sub_std)} jerárquicos estándar y **{sub_model}** {_cuadro_word(sub_model)} con modelo contable, con **{sub_rows:,} filas** en **{len(dists)} archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
 
 - Contrato Plane 0 (esquemas de todos los recursos): [{dp_filename}]({dp_filename})
 - Catálogo maestro: [dim_cuadros](dim_cuadros.md)
@@ -810,12 +972,12 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
         register_concept(concept_id)
         write_access_sidecar(knowledge_dir, concept_id, access_resources)
         dataset_index_lines.append(
-            f"* [{SUBAREA_TITLES[(area, subarea)]} (`{area}/{subarea}`)]({concept_slug}.md) — {len(cuadros)} cuadros, {sub_rows:,} filas."
+            f"* [{SUBAREA_TITLES[(area, subarea)]} (`{area}/{subarea}`)]({concept_slug}.md) — {len(cuadros)} {_cuadro_word(len(cuadros))}, {sub_rows:,} filas."
         )
 
     write_text_lf(
         knowledge_dir / "datasets" / "index.md",
-        "# Datasets\n\nCatálogo maestro y 25 datasets por subárea temática del Dossier UDAPE.\n\n"
+        f"# Datasets\n\nCatálogo maestro y {len(datos.subareas)} datasets por subárea temática del Dossier UDAPE.\n\n"
         + "\n".join(dataset_index_lines)
         + "\n",
     )
@@ -868,21 +1030,29 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
     for c in datos.cuadros:
         fk = c.row["frecuencia"] if c.row["frecuencia"] else "sin_frecuencia"
         freq_counts[fk] = freq_counts.get(fk, 0) + 1
-    freq_rows = [
-        {
-            "code": "sin_frecuencia" if fk == "sin_frecuencia" else fk.replace(" ", "_"),
-            "label": "Sin frecuencia declarada" if fk == "sin_frecuencia" else fk,
-            "iso_duration": "" if fk == "sin_frecuencia" else FREQ_TO_ISO[fk],
-            "cuadros": str(cnt),
-            "valid_from": VALID_FROM,
-            "valid_to": "",
-        }
-        for fk, cnt in sorted(freq_counts.items())
-    ]
+    freq_rows = []
+    for fk, cnt in sorted(freq_counts.items()):
+        if fk != "sin_frecuencia" and fk not in FREQ_TO_ISO:
+            raise FailFastError(
+                code="UNKNOWN_FRECUENCIA",
+                file="datos/catalogo.csv",
+                expected=str(sorted(FREQ_TO_ISO.keys())),
+                observed=fk,
+            )
+        freq_rows.append(
+            {
+                "code": "sin_frecuencia" if fk == "sin_frecuencia" else fk.replace(" ", "_"),
+                "label": "Sin frecuencia declarada" if fk == "sin_frecuencia" else fk,
+                "iso_duration": "" if fk == "sin_frecuencia" else FREQ_TO_ISO[fk],
+                "cuadros": str(cnt),
+                "valid_from": VALID_FROM,
+                "valid_to": "",
+            }
+        )
     cls_defs.append({
         "name": "frecuencias",
         "title": "Frecuencias temporales",
-        "description": "Periodicidades presentes en catalogo.csv (incluyendo sin_frecuencia para los 5 cuadros atemporales o de corte único).",
+        "description": f"Periodicidades presentes en catalogo.csv (incluyendo sin_frecuencia para los {len(sin_frec_pkgs)} cuadros sin frecuencia declarada). Normaliza '' → sin_frecuencia y espacios a '_' ('anual y trimestral' → anual_y_trimestral, 'por periodos de dos semanas' → por_periodos_de_dos_semanas).",
         "columns": ["code", "label", "iso_duration", "cuadros", "valid_from", "valid_to"],
         "pk": ["code"],
         "rows": freq_rows,
@@ -901,20 +1071,28 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
         "municipio": "municipio",
         "país": "pais",
     }
-    terr_rows = [
-        {
-            "code": terr_code_map[t],
-            "label": t,
-            "cuadros": str(cnt),
-            "valid_from": VALID_FROM,
-            "valid_to": "",
-        }
-        for t, cnt in sorted(terr_counts.items())
-    ]
+    terr_rows = []
+    for t, cnt in sorted(terr_counts.items()):
+        if t not in terr_code_map:
+            raise FailFastError(
+                code="UNKNOWN_TERRITORIO",
+                file="datos/catalogo.csv",
+                expected=str(sorted(terr_code_map.keys())),
+                observed=t,
+            )
+        terr_rows.append(
+            {
+                "code": terr_code_map[t],
+                "label": t,
+                "cuadros": str(cnt),
+                "valid_from": VALID_FROM,
+                "valid_to": "",
+            }
+        )
     cls_defs.append({
         "name": "territorios",
         "title": "Niveles territoriales del catálogo",
-        "description": "Los 5 niveles de granularidad territorial declarados en datos/catalogo.csv.",
+        "description": f"Los {len(terr_rows)} niveles de granularidad territorial declarados en datos/catalogo.csv (normaliza la etiqueta bruta 'país' → pais).",
         "columns": ["code", "label", "cuadros", "valid_from", "valid_to"],
         "pk": ["code"],
         "rows": terr_rows,
@@ -1081,40 +1259,49 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
     # ------------------------------------------------------------------
     # 4. Crosswalks (6 XKOS CSV + Parquet + datapackage.yaml)
     # ------------------------------------------------------------------
+    cw_prestats = {name: crosswalk_stats(rows) for name, rows in crosswalks.items()}
+    mun_raw_labels = len({r["source_code"].split("|", 1)[1] for r in crosswalks["municipios_a_ine"]})
+    prov_raw_labels = len({r["source_code"].split("|", 1)[1] for r in crosswalks["provincias_a_ine"]})
+    dept_1a0 = cw_prestats["departamentos_a_ine"]["by_cardinality"].get("1:0", 0)
+    mun_1a0 = cw_prestats["municipios_a_ine"]["by_cardinality"].get("1:0", 0)
+    city_1a0 = cw_prestats["ciudades_a_ine"]["by_cardinality"].get("1:0", 0)
+    pais_1a0 = cw_prestats["paises_estandar"]["by_cardinality"].get("1:0", 0)
+    lugar_1a0 = cw_prestats["lugares_a_ine"]["by_cardinality"].get("1:0", 0)
+
     cw_meta = {
         "departamentos_a_ine": {
             "title": "Crosswalk de departamentos UDAPE a INE-DPA",
-            "description": "Correspondencia exhaustiva de los 24 valores distintos de la columna departamento (9 Title Case, 9 snake_case y 6 agregados/residuales 1:0) hacia códigos INE de 2 dígitos.",
+            "description": f"Correspondencia exhaustiva de los {cw_prestats['departamentos_a_ine']['total']} valores distintos de la columna departamento ({cw_prestats['departamentos_a_ine']['distinct_targets']} departamentos en Title Case y snake_case, y {dept_1a0} agregados/residuales 1:0) hacia códigos INE de 2 dígitos.",
             "lineage": [
                 {"relation": "prov:used", "path": "/classifications/ine_dpa_departamentos.md"},
                 {"relation": "prov:used", "path": "/datasets/dim_cuadros.md"},
             ],
             "sources": [SOURCE_UDAPE, SOURCE_MAUFORONDA, SOURCE_INE_DPA],
-            "note": "Incluye las 9 formas snake_case de los modelos contables y preserva explícitamente `1:0` para `bidepartamental`, `multidepartamental`, `nacional`, `Nacional sin departamento`, `Otros` y `total`.",
+            "note": "Incluye las 9 formas `snake_case` de los modelos contables y preserva explícitamente `1:0` para `bidepartamental`, `multidepartamental`, `nacional`, `Nacional sin departamento`, `Otros` y `total`.",
         },
         "municipios_a_ine": {
             "title": "Crosswalk de municipios UDAPE a INE-DPA",
-            "description": "Correspondencia exhaustiva de los 914 pares (departamento, municipio) —881 etiquetas brutas únicas— hacia los 343 códigos INE de 6 dígitos mediante llave compuesta sin ambigüedad homónima.",
+            "description": f"Correspondencia exhaustiva de los {cw_prestats['municipios_a_ine']['total']} pares (departamento, municipio) —{mun_raw_labels} etiquetas brutas únicas— hacia los {cw_prestats['municipios_a_ine']['distinct_targets']} códigos INE de 6 dígitos mediante llave compuesta sin ambigüedad homónima.",
             "lineage": [
                 {"relation": "prov:used", "path": "/classifications/ine_dpa_municipios.md"},
                 {"relation": "prov:used", "path": "/datasets/dim_cuadros.md"},
             ],
             "sources": [SOURCE_UDAPE, SOURCE_MAUFORONDA, SOURCE_INE_DPA],
-            "note": "Usa llave compuesta `<departamento>|<municipio>` para resolver los 9 municipios homónimos de Bolivia (`El Puente`, `Entre Ríos`, `San Ignacio`, `San Javier`, `San Lorenzo`, `San Pedro`, `San Ramón`, `Santa Rosa`, `Totora`) con precisión exacta. Preserva `1:0` para los totales `total` y las 4 filas de `c03030521` con `departamento` nulo (`|Cochabamba`, `|Oruro`, `|Potosí`, `|Tarija`).",
+            "note": "Usa llave compuesta `<departamento>|<municipio>` para resolver los 9 municipios homónimos de Bolivia (`El Puente`, `Entre Ríos`, `San Ignacio`, `San Javier`, `San Lorenzo`, `San Pedro`, `San Ramón`, `Santa Rosa`, `Totora`) con precisión exacta. Los mapeos normalizados (AIOC/TIOC, erratas y variantes históricas) referencian [normalizacion_municipal](../rules/normalizacion_municipal.md). Preserva `1:0` para los totales `total` autorizados y las 4 filas de `c03030521` con `departamento` nulo y `es_agregado=true` (`|Cochabamba`, `|Oruro`, `|Potosí`, `|Tarija`).",
         },
         "provincias_a_ine": {
             "title": "Crosswalk de provincias UDAPE a INE-DPA",
-            "description": "Correspondencia exhaustiva de los 151 pares (departamento, provincia) —148 nombres brutos únicos— hacia las 113 provincias oficiales INE de 4 dígitos.",
+            "description": f"Correspondencia exhaustiva de los {cw_prestats['provincias_a_ine']['total']} pares (departamento, provincia) —{prov_raw_labels} nombres brutos únicos— hacia las {cw_prestats['provincias_a_ine']['distinct_targets']} provincias oficiales INE de 4 dígitos.",
             "lineage": [
                 {"relation": "prov:used", "path": "/classifications/ine_dpa_provincias.md"},
                 {"relation": "prov:used", "path": "/datasets/dim_cuadros.md"},
             ],
             "sources": [SOURCE_UDAPE, SOURCE_MAUFORONDA, SOURCE_INE_DPA],
-            "note": "Usa llave compuesta `<departamento>|<provincia>` para desambiguar provincias homónimas como `Cercado` (Cochabamba, Oruro, Tarija y Beni) y abreviaciones de fuente (`B. Boeto`, `TIM`, `Burnet O´Connor`).",
+            "note": "Usa llave compuesta `<departamento>|<provincia>` para desambiguar provincias homónimas como `Cercado` (Cochabamba, Oruro, Tarija y Beni) y abreviaciones de fuente (`B. Boeto`, `J.A. de Padilla` → `0102` Azurduy, `TIM`, `Burnet O´Connor`).",
         },
         "ciudades_a_ine": {
             "title": "Crosswalk de ciudades UDAPE a INE-DPA",
-            "description": "Correspondencia exhaustiva de los 13 valores de la columna ciudad (9 capitales + El Alto en 1:1 y 3 etiquetas de conurbación en 1:0).",
+            "description": f"Correspondencia exhaustiva de los {cw_prestats['ciudades_a_ine']['total']} valores de la columna ciudad ({cw_prestats['ciudades_a_ine']['distinct_targets']} ciudades en 1:1 y {city_1a0} etiquetas de conurbación en 1:0).",
             "lineage": [
                 {"relation": "prov:used", "path": "/classifications/ine_dpa_municipios.md"},
                 {"relation": "prov:used", "path": "/datasets/dim_cuadros.md"},
@@ -1124,22 +1311,22 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
         },
         "paises_estandar": {
             "title": "Crosswalk de países UDAPE a ISO 3166-1 alpha-3",
-            "description": "Correspondencia exhaustiva de los 44 valores de la columna pais (incluyendo errata 'Paíaes Bajos (Holanda)' y 13 bloques comerciales/residuales/totales como 1:0).",
+            "description": f"Correspondencia exhaustiva de los {cw_prestats['paises_estandar']['total']} valores de la columna pais (incluyendo errata 'Paíaes Bajos (Holanda)' y {pais_1a0} bloques comerciales/residuales/totales como 1:0).",
             "lineage": [
                 {"relation": "prov:used", "path": "/datasets/dim_cuadros.md"},
             ],
             "sources": [SOURCE_UDAPE, SOURCE_MAUFORONDA],
-            "note": "Documenta la normalización de variantes históricas y la errata de origen `Paíaes Bajos (Holanda)` junto con la preservación `1:0` de bloques comerciales, reexportaciones, restos y totales.",
+            "note": "Documenta la normalización de variantes históricas y la errata de origen `Paíaes Bajos (Holanda)` junto con la preservación `1:0` de bloques comerciales, reexportaciones, restos y totales. `Bolivia (Reimportaciones)` → `BOL` se clasifica `1:1` por ser la única etiqueta mapeada a `BOL` en la tabla.",
         },
         "lugares_a_ine": {
             "title": "Crosswalk de columna lugar (modelos) a INE-DPA",
-            "description": "Correspondencia exhaustiva de los 31 pares (codigo, lugar) de los cuadros con modelo c03040203, c03060401 y c03090105 hacia departamentos/ciudades INE o 1:0.",
+            "description": f"Correspondencia exhaustiva de los {cw_prestats['lugares_a_ine']['total']} pares (<codigo>/<recurso>|<lugar>) en {lugar_resources_count} recursos de los cuadros {', '.join(lugar_pkgs)} hacia departamentos (2 dígitos), ciudades capitales/El Alto (6 dígitos) o 1:0 ({lugar_1a0} filas).",
             "lineage": [
                 {"relation": "prov:used", "path": "/classifications/ine_dpa_departamentos.md"},
                 {"relation": "prov:used", "path": "/classifications/ine_dpa_municipios.md"},
             ],
             "sources": [SOURCE_UDAPE, SOURCE_MAUFORONDA, SOURCE_INE_DPA],
-            "note": "Usa llave compuesta `<codigo>|<lugar>`. Mapea departamentos `snake_case` a códigos de 2 dígitos, `cobija`/`el_alto`/`sucre`/`trinidad` a códigos de 6 dígitos y preserva `1:0` para `consultorio`, `domicilio`, `total`, `resto_urbano`, `rural`, `urbana`, `bolivia` y `exterior`.",
+            "note": "Usa llave compuesta `<codigo>/<recurso>|<lugar>` para evitar colisiones entre `c03060401/por_departamento` (departamentos de 2 dígitos + `el_alto` → `020105`) y `c03060401/por_ciudad` (10 ciudades de 6 dígitos: `cobija` `090101`, `cochabamba` `030101`, `el_alto` `020105`, `la_paz` `020101`, `oruro` `040101`, `potosi` `050101`, `santa_cruz` `070101`, `sucre` `010101`, `tarija` `060101`, `trinidad` `080101`). Preserva `1:0` para `consultorio`, `domicilio`, `total`, `resto_urbano`, `rural`, `urbana`, `bolivia` y `exterior`.",
         },
     }
 
@@ -1258,27 +1445,28 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
     # ------------------------------------------------------------------
     # 5. Concepts (6)
     # ------------------------------------------------------------------
+    model_tables_count = datos.resource_count - datos.std_count
     concept_defs = [
         (
             "udape_dossier",
             "Dossier de Estadísticas de UDAPE",
-            "Colección oficial de 705 cuadros estadísticos sociales y económicos de Bolivia publicados por UDAPE y estructurados en Parquet.",
-            f"El Dossier de UDAPE[^udape_dossier] reúne series históricas desde 1957 hasta proyecciones 2030. Esta capa semántica indexa los {len(datos.cuadros)} cuadros y {datos.total_rows:,} filas sin duplicar los datos fuente[^mauforonda_dossier].",
+            f"Colección oficial de {len(datos.cuadros)} cuadros estadísticos sociales y económicos de Bolivia publicados por UDAPE y estructurados en Parquet.",
+            f"El Dossier de UDAPE[^udape_dossier] reúne series históricas desde {global_start_year} hasta proyecciones {global_end_year}. Esta capa semántica indexa los {len(datos.cuadros)} cuadros y {datos.total_rows:,} filas sin duplicar los datos fuente[^mauforonda_dossier].",
             [SOURCE_UDAPE, SOURCE_MAUFORONDA],
             [{"predicate": "dct:spatial", "ref": "https://www.wikidata.org/wiki/Q750"}],
         ),
         (
             "modelo_contable",
             "Cuadro con modelo contable (x-variables / x-identidades)",
-            "Estructura de 83 cuadros complejos (146 tablas Parquet) cuyas relaciones aritméticas y saldos se documentan mediante x-variables y x-identidades.",
-            f"Los {datos.model_count} cuadros con modelo contable ({datos.resource_count - datos.std_count} tablas Parquet) no usan `es_agregado` sino tablas largas por `variable` con `{datos.identidades_total}` identidades declaradas[^mauforonda_dossier]. Consulte la regla [identidades contables](../rules/identidades_contables.md).",
+            f"Estructura de {datos.model_count} cuadros complejos ({model_tables_count} tablas Parquet) cuyas relaciones aritméticas y saldos se documentan mediante x-variables y x-identidades.",
+            f"Los {datos.model_count} cuadros con modelo contable ({model_tables_count} tablas Parquet) no usan `es_agregado` sino tablas largas por `variable` con `{datos.identidades_total}` identidades declaradas[^mauforonda_dossier]. Consulte la regla [identidades contables](../rules/identidades_contables.md).",
             [SOURCE_MAUFORONDA],
             [],
         ),
         (
             "cuadro_jerarquico",
             "Cuadro jerárquico estándar",
-            "Estructura de 622 cuadros con archivo único datos.parquet, columna valor y jerarquía expresada mediante *_ruta, nivel y es_agregado.",
+            f"Estructura de {datos.std_count} cuadros con archivo único datos.parquet, columna valor y jerarquía expresada mediante *_ruta, nivel y es_agregado.",
             f"Los {datos.std_count} cuadros estándar usan un único archivo `datos.parquet`. Cuando existe `es_agregado` ({len(datos.es_agregado_pkgs)} cuadros), debe filtrarse `es_agregado = false` antes de sumar[^mauforonda_dossier].",
             [SOURCE_MAUFORONDA],
             [],
@@ -1286,7 +1474,7 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
         (
             "area_macroeconomico",
             "Área Macroeconómica",
-            "Eje temático con 284 cuadros en 6 subáreas: real, externo, fiscal, monetario, precios y financiero.",
+            f"Eje temático con {area_counts['macroeconomico']} cuadros en {area_subarea_counts['macroeconomico']} subáreas: real, externo, fiscal, monetario, precios y financiero.",
             "Cubre cuentas nacionales (PIB), balanza de pagos, deuda pública, finanzas del SPNF/TGN, agregados monetarios, IPC y sistema financiero[^udape_dossier].",
             [SOURCE_UDAPE],
             [{"predicate": "skos:broader", "path": "/concepts/udape_dossier.md"}],
@@ -1294,7 +1482,7 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
         (
             "area_sectorial",
             "Área Sectorial",
-            "Eje temático con 69 cuadros en 9 subáreas productivas y de infraestructura.",
+            f"Eje temático con {area_counts['sectorial']} cuadros en {area_subarea_counts['sectorial']} subáreas productivas y de infraestructura.",
             "Cubre electricidad, hidrocarburos, industria, agropecuario y forestal, telecomunicaciones, turismo, transporte, minería y recursos evaporíticos[^udape_dossier].",
             [SOURCE_UDAPE],
             [{"predicate": "skos:broader", "path": "/concepts/udape_dossier.md"}],
@@ -1302,7 +1490,7 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
         (
             "area_social",
             "Área Social",
-            "Eje temático con 352 cuadros en 10 subáreas demográficas y de bienestar.",
+            f"Eje temático con {area_counts['social']} cuadros en {area_subarea_counts['social']} subáreas demográficas y de bienestar.",
             "Cubre demografía, empleo y salarios, educación, salud, vivienda, pobreza y desigualdad, protección social, justicia y seguridad, ciudadanía y gasto social[^udape_dossier].",
             [SOURCE_UDAPE],
             [{"predicate": "skos:broader", "path": "/concepts/udape_dossier.md"}],
@@ -1327,10 +1515,23 @@ Agrupa **{len(cuadros)} cuadros** del Dossier UDAPE[^udape_dossier] normalizados
     )
 
     # ------------------------------------------------------------------
-    # 6. Rules (8 grounded in exact verified facts)
+    # 6. Rules (9 grounded in exact verified facts)
     # ------------------------------------------------------------------
     oculta_detail = ", ".join(
         f"`{k}` ({t} filas `true` / {f} `false`)" for k, (t, f) in sorted(datos.oculta_std_counts.items())
+    )
+    if "1" in c03060101_serie_stats and "2" in c03060101_serie_stats:
+        s1_tot, s1_nn, s1_null, s1_min, s1_max = c03060101_serie_stats["1"]
+        s2_tot, _s2_nn, s2_null, s2_min, s2_max = c03060101_serie_stats["2"]
+        s1_line = f"`serie = '1'`: años `{s1_min}–{s1_max}` (`{s1_nn}` filas con `anio` no nulo + `{s1_null}` con `anio IS NULL` = `{s1_tot}` filas, canasta básica anterior)."
+        s2_line = f"`serie = '2'`: años `{s2_min}–{s2_max}` (`{s2_tot}` filas, `{s2_null}` nulos, canasta básica 2015–2016)."
+    else:
+        s1_line = "`serie = '1'`: canasta básica anterior (verifique filas con `anio IS NULL`)."
+        s2_line = "`serie = '2'`: canasta básica posterior."
+    pais_missing_note = (
+        f" (nota: {', '.join(f'`{p}`' for p in pais_only_in_terr)} declaran `territorio=país` en `catalogo.csv` pero omiten columna `pais`)"
+        if pais_only_in_terr
+        else ""
     )
     rule_defs = [
         (
@@ -1352,7 +1553,7 @@ Antes de citar cifras críticas de este cuadro, contrástelas con el HTML origin
         (
             "es_agregado",
             "Filtrado obligatorio de es_agregado",
-            "Regla para evitar doble conteo en los 499 cuadros jerárquicos estándar que incluyen columna es_agregado.",
+            f"Regla para evitar doble conteo en los {len(datos.es_agregado_pkgs)} cuadros jerárquicos estándar que incluyen columna es_agregado.",
             f"""En **{len(datos.es_agregado_pkgs)}** de los {datos.std_count} cuadros estándar existe la columna booleana `es_agregado`[^mauforonda_dossier].
 
 - `es_agregado = true`: totales, subtotales, resultados intermedios o desgloses parciales («del cual»).
@@ -1364,10 +1565,10 @@ Antes de citar cifras críticas de este cuadro, contrástelas con el HTML origin
         (
             "oculta_en_fuente",
             "Filas y variables ocultas en fuente (oculta_en_fuente)",
-            "Documenta las filas ocultas en Excel/HTML en 3 cuadros estándar y 42 variables ocultas en cuadros con modelo.",
+            f"Documenta las filas ocultas en Excel/HTML en {len(datos.oculta_std_counts)} cuadros estándar y {datos.oculta_model_vars} variables ocultas en cuadros con modelo.",
             f"""La bandera `oculta_en_fuente` señala información presente en el archivo HTML pero ocultada visualmente en la web[^mauforonda_dossier]:
 
-- **3 cuadros estándar** con columna `oculta_en_fuente`: {oculta_detail}.
+- **{len(datos.oculta_std_counts)} cuadros estándar** con columna `oculta_en_fuente`: {oculta_detail}.
 - **Modelos contables**: `{datos.oculta_model_vars}` variables marcadas con `oculta_en_fuente: true` en `x-variables`.
 
 **Regla**: inspeccione explícitamente el significado contable de estas filas o variables antes de incluirlas en agregaciones o visualizaciones.""",
@@ -1376,7 +1577,7 @@ Antes de citar cifras críticas de este cuadro, contrástelas con el HTML origin
         (
             "identidades_contables",
             "Discrepancias en identidades contables (x-identidades)",
-            "Documenta las 152 identidades contables con no_cumple no vacío repartidas en 49 de los 83 cuadros con modelo.",
+            f"Documenta las {datos.identidades_fail_count} identidades contables con no_cumple no vacío repartidas en {len(datos.identidades_fail_pkgs)} de los {datos.model_count} cuadros con modelo.",
             f"""De los {datos.model_count} cuadros con modelo contable, se declaran **{datos.identidades_total}** identidades en `x-identidades`. **{datos.identidades_fail_count}** de ellas presentan listas `no_cumple` no vacías en **{len(datos.identidades_fail_pkgs)}** paquetes[^mauforonda_dossier].
 
 Ejemplos verificados:
@@ -1391,12 +1592,12 @@ Ejemplos verificados:
         (
             "series_metodologicas",
             "Quiebres metodológicos en columna serie",
-            "Regla de selección única cuando un cuadro contiene múltiples series superpuestas (12 cuadros estándar, p. ej. c03060101).",
+            f"Regla de selección única cuando un cuadro contiene múltiples series superpuestas ({len(datos.serie_pkgs)} cuadros estándar, p. ej. c03060101).",
             f"""Existen **{len(datos.serie_pkgs)}** cuadros estándar con columna `serie`: `{', '.join(datos.serie_pkgs)}`[^mauforonda_dossier].
 
 Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
-- `serie = '1'`: años `1996–2018` (`340` filas, canasta básica anterior).
-- `serie = '2'`: años `2016–2025` (`170` filas, canasta básica 2015–2016).
+- {s1_line}
+- {s2_line}
 
 **Regla**: elija siempre una única `serie` o grafique ambas por separado; nunca concatene ni promedie series superpuestas.""",
             [SOURCE_MAUFORONDA],
@@ -1415,22 +1616,35 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
         (
             "territorio_no_mapeable_1a0",
             "Preservación explícita 1:0 y llaves compuestas territoriales",
-            "Regla de los crosswalks XKOS para preservar agregados, conurbaciones, erratas y homónimos sin descarte silencioso ni pesos inventados.",
-            """Los crosswalks hacia `ine-dpa`[^datos_bo_ine_dpa] aplican tres principios estrictos[^mauforonda_dossier]:
+            "Regla de los crosswalks XKOS para preservar agregados, conurbaciones, totales y homónimos sin descarte silencioso ni pesos inventados.",
+            """Los crosswalks hacia `ine-dpa`[^datos_bo_ine_dpa] aplican principios estrictos de preservación y desambiguación[^mauforonda_dossier]:
 
-1. **Preservación `1:0`**: todo agregado, total, conurbación o residual (`nacional`, `bidepartamental`, `multidepartamental`, `Nacional sin departamento`, `Otros`, `total`, `Conurbación La Paz (1)`, `Conurbación La Paz(1)`, `Conurbación Santa Cruz (1)`, `consultorio`, `domicilio`, `resto_urbano`, `rural`, `urbana`, `bolivia`, `exterior` y las 4 filas `|Cochabamba`, `|Oruro`, `|Potosí`, `|Tarija` de `c03030521`) mantiene `target_code=""` y `cardinality="1:0"`. Use siempre `LEFT JOIN` para conservar estas filas.
-2. **Llaves compuestas contra homonimia**: `municipios_a_ine.csv` y `provincias_a_ine.csv` usan `<departamento>|<nombre>` para resolver sin ambigüedad los 9 municipios homónimos y provincias homónimas (`Cercado`). `lugares_a_ine.csv` usa `<codigo>|<lugar>`.
-3. **Variantes AIOC/TIOC y erratas conocidas**: se normalizan explícitamente variantes como `AIOC Kereimba Iyaambae)` (paréntesis sobrante), `San Perdro de Macha`, `Santibáñez` (`030702`), `Tiawanacu` (`020803`) y denominaciones históricas con capital entre paréntesis. Ningún código desconocido se auto-cuarentena: el generador aborta con error estructurado.""",
+1. **Preservación `1:0`**: todo agregado, total, conurbación o residual (`nacional`, `bidepartamental`, `multidepartamental`, `Nacional sin departamento`, `Otros`, `total`, `Conurbación La Paz (1)`, `Conurbación La Paz(1)`, `Conurbación Santa Cruz (1)`, `consultorio`, `domicilio`, `resto_urbano`, `rural`, `urbana`, `bolivia`, `exterior`, los `total` autorizados de `c01030804`/`c01030805` y las 4 filas `|Cochabamba`, `|Oruro`, `|Potosí`, `|Tarija` exclusivamente en `c03030521` con `es_agregado=true`) mantiene `target_code=""` y `cardinality="1:0"`. Use siempre `LEFT JOIN` para conservar estas filas.
+2. **Llaves compuestas contra homonimia y colisión de tablas**: `municipios_a_ine.csv` y `provincias_a_ine.csv` usan `<departamento>|<nombre>` para resolver sin ambigüedad los 9 municipios homónimos y provincias homónimas (`Cercado`). `lugares_a_ine.csv` usa `<codigo>/<recurso>|<lugar>` para separar `c03060401/por_departamento` (departamentos de 2 dígitos) de `c03060401/por_ciudad` (ciudades capitales y El Alto de 6 dígitos).
+3. **Política *fail-fast***: ningún código desconocido, espacio en blanco externo o fila `|Cochabamba` fuera de `c03030521` con `es_agregado=true` se auto-cuarentena; el generador aborta con error estructurado. Las variantes municipales mapeadas (AIOC/TIOC, erratas y nombres históricos) se documentan aparte en [normalizacion_municipal](normalizacion_municipal.md).""",
+            [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
+        ),
+        (
+            "normalizacion_municipal",
+            "Normalización municipal (AIOC/TIOC, erratas y variantes históricas)",
+            "Regla para correspondencias mapeadas en municipios_a_ine.csv que normalizan denominaciones AIOC/TIOC, erratas de origen y nombres históricos.",
+            """Todas las entradas auditadas en `MUNICIPIO_OVERRIDES` dentro de `scripts/odkn/crosswalks.py` referencian esta regla[^mauforonda_dossier][^datos_bo_ine_dpa]:
+
+- **Denominaciones AIOC/TIOC**: `AIOC Territorio Indígena Multiétnico` y `TIOC Territorio Indígena Multiétnico` → `080901`; `AIOC Huacaya`, `Guaraní Chaqueño de Huacaya`, `TIOC Huacaya (Villa de Huacaya)` y `Villa Huacaya` → `011002`; `AIOC Raqaypampa` y `TIOC Raqaypampa` → `031304`; `AIOC Salinas` y `TIOC Salinas` → `040801`; `AIOC Uru Chipaya` y `TIOC Uru Chipaya` → `040903`; `AIOC Jatun Ayllu Yura` y `TIOC Jatun Ayllu Yura` → `051204`; `AIOC Charagua Iyambae` y `Charagua - TIOC Iyambae` → `070702`; `AIOC Kereimba Iyaambae`, `AIOC Kereimba Iyaambae)` (paréntesis sobrante) y `Gutierrez - TIOC Kereimba Iyaambae` → `070705`.
+- **Erratas y variantes ortográficas**: `Tiawanacu` → `020803`, `Huaracaje` → `080803`, `Acacio` → `051302`, `Ascención de Guarayos` / `ascencion_guarayos` / `ascension_guarayos` → `071501`, `San Perdro de Macha` → `050405`, `Santibáñez` → `030702`, `Villamojocoya` → `010303`.
+- **Nombres históricos compuestos y abreviaturas**: variantes `Villa ...`, `C.` y nombres abreviados (ej. `Alto Paz` → `020105`, `Camataqui (C. Villa Abecia)` → `010901`, `Colcha "K" (Villa Martín)` → `050901`).
+
+**Regla**: esta regla cubre únicamente correspondencias válidas hacia códigos INE de 6 dígitos (`1:1` o `N:1`). Los valores no mapeables (`1:0`) se rigen por [territorio_no_mapeable_1a0](territorio_no_mapeable_1a0.md).""",
             [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
         ),
         (
             "normalizacion_paises",
             "Normalización de nombres de países y bloques comerciales",
-            "Regla de correspondencia ISO 3166-1 alpha-3 para la columna pais, incluyendo erratas de origen y 13 agregados 1:0.",
-            """El crosswalk `paises_estandar.csv` cubre los 44 valores distintos presentes en `c01020203`, `c01020204` y `c01020205`[^mauforonda_dossier]:
+            f"Regla de correspondencia ISO 3166-1 alpha-3 para la columna pais, incluyendo erratas de origen y {pais_1a0} agregados 1:0.",
+            f"""El crosswalk `paises_estandar.csv` cubre los {cw_prestats['paises_estandar']['total']} valores distintos presentes en {', '.join(f'`{p}`' for p in pais_col_pkgs)}[^mauforonda_dossier]{pais_missing_note}:
 
 - Errata de origen: `Paíaes Bajos (Holanda)` se mapea a `NLD` (`N:1`) junto con `Holanda`, `Países Bajos` y `Países Bajos (Holanda)`.
-- Entidades subnacionales/compuestas: `Inglaterra` y `Reino Unido` → `GBR` (`N:1`); `Corea (Sur), República de` y `Corea del Sur` → `KOR` (`N:1`); `Bolivia (Reimportaciones)` → `BOL` (`N:1`).
+- Entidades subnacionales/compuestas: `Inglaterra` y `Reino Unido` → `GBR` (`N:1`); `Corea (Sur), República de` y `Corea del Sur` → `KOR` (`N:1`); `Bolivia (Reimportaciones)` → `BOL` (`1:1`, único origen que apunta a `BOL` en esta tabla).
 - Bloques comerciales, restos y totales (`COMUNIDAD ANDINA`, `MERCOSUR`, `NAFTA`, `UNIÓN EUROPEA`, `RESTO DEL MUNDO`, `Resto`, `Resto de Países`, `Resto de los países`, `EFECTOS PERSONALES`, `REEXPORTACIONES`, `SUB-TOTAL`, `TOTAL VALOR OFICIAL`, `Total`) se preservan explícitamente como `1:0`.""",
             [SOURCE_MAUFORONDA],
         ),
@@ -1457,44 +1671,51 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
     # ------------------------------------------------------------------
     # 7. Selective Variables (Contract-First, bound via #resource/field)
     # ------------------------------------------------------------------
+    mun_total_pkgs = len(mun_std_pkgs) + len(mun_mod_pkgs)
+    mun_mod_detail = ", ".join(f"`{p}`" for p in mun_mod_pkgs)
+    mun_omit_detail = (
+        f"; `{', '.join(mun_only_in_terr)}` omite la columna `municipio` pese a declarar `territorio=municipio`"
+        if mun_only_in_terr
+        else ""
+    )
     var_defs = [
         (
             "anio",
             "Año",
             "Año calendario o de referencia de la observación.",
-            "/datasets/dim_cuadros.datapackage.yaml#dim_cuadros/anio_inicial",
-            [{"predicate": "dct:conformsTo", "path": "/classifications/frecuencias.md"}],
-            "En `dim_cuadros`, `anio_inicial` y `anio_final` se almacenan como texto para preservar los 5 cuadros sin periodo declarado (`c01040301`, `c03060207`, `c03070107`, `c03070108`, `c03070109`). En las tablas de hechos, `anio` es `SMALLINT`[^mauforonda_dossier].",
+            "/datasets/macroeconomico_fiscal.datapackage.yaml#c01030801/anio",
+            [],
+            f"En las tablas de hechos, `anio` es un entero (`SMALLINT`). En `dim_cuadros`, `anio_inicial` y `anio_final` se almacenan como texto para preservar los {len(sin_anio_pkgs)} cuadros sin periodo declarado ({', '.join(f'`{p}`' for p in sin_anio_pkgs)})[^mauforonda_dossier].",
             [SOURCE_MAUFORONDA],
         ),
         (
             "departamento",
             "Departamento",
-            "Nombre del departamento de Bolivia (o etiqueta agregada) presente en 270 recursos Parquet.",
+            f"Nombre del departamento de Bolivia (o etiqueta agregada) presente en {dept_res_count} recursos Parquet.",
             "/datasets/macroeconomico_fiscal.datapackage.yaml#c01030801/departamento",
             [
                 {"predicate": "skos:closeMatch", "path": "/classifications/ine_dpa_departamentos.md"},
                 {"predicate": "skos:relatedMatch", "path": "/crosswalks/departamentos_a_ine.md"},
             ],
-            "Contiene 24 valores no nulos distintos (9 Title Case, 9 `snake_case` y 6 agregados `1:0`) además de nulos que representan total nacional cuando `es_agregado = true`. Use `crosswalks/departamentos_a_ine.csv` con `LEFT JOIN`[^datos_bo_ine_dpa][^mauforonda_dossier].",
+            f"Contiene {cw_prestats['departamentos_a_ine']['total']} valores no nulos distintos (9 Title Case, 9 `snake_case` y {dept_1a0} agregados `1:0`) además de nulos que representan total nacional cuando `es_agregado = true`. Use `crosswalks/departamentos_a_ine.csv` con `LEFT JOIN`[^datos_bo_ine_dpa][^mauforonda_dossier].",
             [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
         ),
         (
             "municipio",
             "Municipio / AIOC",
-            "Nombre del municipio o autonomía indígena originario campesina presente en 54 paquetes.",
+            f"Nombre del municipio o autonomía indígena originario campesina presente en {mun_total_pkgs} paquetes ({len(mun_std_pkgs)} estándar y {len(mun_mod_pkgs)} con modelo contable: {', '.join(mun_mod_pkgs)}; {mun_res_count} recursos Parquet).",
             "/datasets/macroeconomico_fiscal.datapackage.yaml#c01030801/municipio",
             [
                 {"predicate": "skos:closeMatch", "path": "/classifications/ine_dpa_municipios.md"},
                 {"predicate": "skos:relatedMatch", "path": "/crosswalks/municipios_a_ine.md"},
             ],
-            "Requiere llave compuesta `<departamento>|<municipio>` vía `crosswalks/municipios_a_ine.csv` para evitar colisiones homónimas y preservar las 4 filas departamentales de `c03030521` como `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].",
+            f"Presente en **{mun_total_pkgs} paquetes** (**{len(mun_std_pkgs)}** estándar y **{len(mun_mod_pkgs)}** con modelo contable: {mun_mod_detail}), sumando **{mun_res_count} recursos Parquet** (`catalogo.csv` registra {len(terr_mun_pkgs)} filas con `territorio=municipio`{mun_omit_detail}). Requiere llave compuesta `<departamento>|<municipio>` vía `crosswalks/municipios_a_ine.csv` para evitar colisiones homónimas y preservar las 4 filas departamentales de `c03030521` (`es_agregado=true`) como `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].",
             [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
         ),
         (
             "provincia",
             "Provincia",
-            "Nombre de la provincia presente en 51 cuadros municipales.",
+            f"Nombre de la provincia presente en {prov_pkg_count} cuadros municipales.",
             "/datasets/social_educacion.datapackage.yaml#c03030203/provincia",
             [
                 {"predicate": "skos:closeMatch", "path": "/classifications/ine_dpa_provincias.md"},
@@ -1506,37 +1727,37 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
         (
             "ciudad",
             "Ciudad",
-            "Ciudad capital, El Alto o conurbación presente en 49 cuadros (principalmente IPC y finanzas municipales).",
+            f"Ciudad capital, El Alto o conurbación presente en {city_pkg_count} cuadros (principalmente IPC y finanzas municipales).",
             "/datasets/macroeconomico_precios.datapackage.yaml#c01050308/ciudad",
             [
                 {"predicate": "skos:closeMatch", "path": "/classifications/ine_dpa_municipios.md"},
                 {"predicate": "skos:relatedMatch", "path": "/crosswalks/ciudades_a_ine.md"},
             ],
-            "Mapea 10 ciudades a código INE de 6 dígitos (incluyendo `El Alto` → `020105`) y preserva 3 conurbaciones como `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].",
+            f"Mapea {cw_prestats['ciudades_a_ine']['distinct_targets']} ciudades a código INE de 6 dígitos (incluyendo `El Alto` → `020105`) y preserva {city_1a0} conurbaciones como `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].",
             [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
         ),
         (
             "pais",
             "País socio / bloque comercial",
-            "País de origen o destino comercial, o bloque agregado, presente en c01020203, c01020204 y c01020205.",
+            f"País de origen o destino comercial, o bloque agregado, presente en {', '.join(pais_col_pkgs)}.",
             "/datasets/macroeconomico_externo.datapackage.yaml#c01020205/pais",
             [
                 {"predicate": "skos:relatedMatch", "path": "/crosswalks/paises_estandar.md"},
                 {"predicate": "dct:conformsTo", "path": "/rules/normalizacion_paises.md"},
             ],
-            "Normalice vía `crosswalks/paises_estandar.csv` hacia ISO 3166-1 alpha-3 respetando la regla [normalizacion_paises](../rules/normalizacion_paises.md)[^mauforonda_dossier].",
+            f"Presente en {', '.join(f'`{p}`' for p in pais_col_pkgs)}{pais_missing_note}. Normalice vía `crosswalks/paises_estandar.csv` hacia ISO 3166-1 alpha-3 respetando la regla [normalizacion_paises](../rules/normalizacion_paises.md)[^mauforonda_dossier].",
             [SOURCE_MAUFORONDA],
         ),
         (
             "lugar",
             "Lugar (cuadros con modelo)",
-            "Columna heterogénea presente en c03040203, c03060401 y c03090105 que mezcla lugares de atención, departamentos y ciudades.",
+            f"Columna heterogénea presente en {', '.join(lugar_pkgs)} ({lugar_resources_count} recursos) que mezcla lugares de atención, departamentos y ciudades.",
             "/datasets/social_ciudadania.datapackage.yaml#c03090105/lugar",
             [
                 {"predicate": "skos:relatedMatch", "path": "/crosswalks/lugares_a_ine.md"},
                 {"predicate": "dct:conformsTo", "path": "/rules/territorio_no_mapeable_1a0.md"},
             ],
-            "Use llave compuesta `<codigo>|<lugar>` vía `crosswalks/lugares_a_ine.csv` para separar códigos geográficos INE de categorías no geográficas `1:0`[^mauforonda_dossier].",
+            "Use llave compuesta `<codigo>/<recurso>|<lugar>` vía `crosswalks/lugares_a_ine.csv` para separar `c03060401/por_departamento` (2 dígitos) de `c03060401/por_ciudad` (6 dígitos) y aislar las categorías no geográficas `1:0`[^mauforonda_dossier].",
             [SOURCE_MAUFORONDA],
         ),
         (
@@ -1551,7 +1772,7 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
         (
             "variable",
             "Variable de modelo contable",
-            "Identificador snake_case de cada partida o indicador en los 83 cuadros con modelo contable.",
+            f"Identificador snake_case de cada partida o indicador en los {datos.model_count} cuadros con modelo contable.",
             "/datasets/macroeconomico_real.datapackage.yaml#c01010101/variable",
             [{"predicate": "dct:conformsTo", "path": "/concepts/modelo_contable.md"}],
             "Su etiqueta legible (`rotulo`), tipo (`basica`, `compuesta`, `parcial`, `indicador`) y eventual `oculta_en_fuente` residen en `x-variables` de `datapackage.json`[^mauforonda_dossier].",
@@ -1560,7 +1781,7 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
         (
             "es_agregado",
             "Indicador de fila agregada",
-            "Booleano presente en 499 cuadros estándar que distingue totales/subtotales (true) de filas sumables (false).",
+            f"Booleano presente en {len(datos.es_agregado_pkgs)} cuadros estándar que distingue totales/subtotales (true) de filas sumables (false).",
             "/datasets/macroeconomico_fiscal.datapackage.yaml#c01030801/es_agregado",
             [{"predicate": "dct:conformsTo", "path": "/rules/es_agregado.md"}],
             "Consulte la regla [es_agregado](../rules/es_agregado.md) antes de agregar datos[^mauforonda_dossier].",
@@ -1572,7 +1793,7 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
             "Booleano que identifica filas presentes en el archivo HTML pero ocultas en la visualización web.",
             "/datasets/macroeconomico_fiscal.datapackage.yaml#c01030502/oculta_en_fuente",
             [{"predicate": "dct:conformsTo", "path": "/rules/oculta_en_fuente.md"}],
-            "Presente en 3 cuadros estándar (`c01020215`, `c01030502`, `c01060807`) y como propiedad en 42 variables de modelos[^mauforonda_dossier].",
+            f"Presente en {len(datos.oculta_std_counts)} cuadros estándar ({', '.join(f'`{k}`' for k in sorted(datos.oculta_std_counts))}) y como propiedad en {datos.oculta_model_vars} variables de modelos[^mauforonda_dossier].",
             [SOURCE_MAUFORONDA],
         ),
         (
@@ -1587,7 +1808,7 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
         (
             "serie",
             "Identificador de serie metodológica",
-            "Diferencia series con cifras distintas para periodos superpuestos en 12 cuadros estándar.",
+            f"Diferencia series con cifras distintas para periodos superpuestos en {len(datos.serie_pkgs)} cuadros estándar.",
             "/datasets/social_pobreza_y_desigualdad.datapackage.yaml#c03060101/serie",
             [{"predicate": "dct:conformsTo", "path": "/rules/series_metodologicas.md"}],
             "Consulte la regla [series_metodologicas](../rules/series_metodologicas.md) antes de graficar o comparar periodos[^mauforonda_dossier].",
@@ -1636,7 +1857,7 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
         register_concept(f"variables/{slug}")
 
     # ------------------------------------------------------------------
-    # 8. Attested Computations (3 DuckDB SQL, single fenced block, no attester)
+    # 8. Attested Computations (3 DuckDB SQL, named $parameters, single fenced block, no attester)
     # ------------------------------------------------------------------
     comp_defs = [
         (
@@ -1652,10 +1873,10 @@ Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
   COUNT(*) AS cuadros,
   SUM(CAST(filas AS BIGINT)) AS filas_totales,
   SUM(CASE WHEN revisar = 'si' THEN 1 ELSE 0 END) AS cuadros_revisar
-FROM read_csv('datasets/dim_cuadros.csv', header=true, all_varchar=true)
+FROM read_csv($dim_cuadros_csv, header=true, all_varchar=true)
 GROUP BY area, subarea
 ORDER BY area, subarea;""",
-            "Lee `datasets/dim_cuadros.csv` en modo texto (`all_varchar=true`) para preservar códigos y vacíos antes de agregar[^mauforonda_dossier].",
+            "Ejecutar con DuckDB desde `knowledge/` enlazando `$dim_cuadros_csv = 'datasets/dim_cuadros.csv'` en modo texto (`all_varchar=true`) para preservar códigos y vacíos antes de agregar[^mauforonda_dossier].",
             [SOURCE_MAUFORONDA],
         ),
         (
@@ -1668,11 +1889,11 @@ ORDER BY area, subarea;""",
             ],
             """WITH cw AS (
   SELECT source_code, target_code, cardinality
-  FROM read_csv('crosswalks/departamentos_a_ine.csv', header=true, all_varchar=true)
+  FROM read_csv($crosswalk_csv, header=true, all_varchar=true)
 ),
 dpa AS (
   SELECT codigo_ine, departamento, sigla, poblacion_2024
-  FROM read_csv('classifications/ine_dpa_departamentos.csv', header=true, all_varchar=true)
+  FROM read_csv($ine_dept_csv, header=true, all_varchar=true)
 )
 SELECT
   cw.source_code,
@@ -1683,7 +1904,7 @@ SELECT
 FROM cw
 LEFT JOIN dpa ON cw.target_code = dpa.codigo_ine
 ORDER BY cw.cardinality, cw.target_code, cw.source_code;""",
-            "Emplea `all_varchar=true` para conservar ceros iniciales (`01`–`09`) y `LEFT JOIN` para no descartar las 6 filas `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].",
+            f"Ejecutar con DuckDB desde `knowledge/` enlazando `$crosswalk_csv = 'crosswalks/departamentos_a_ine.csv'` y `$ine_dept_csv = 'classifications/ine_dpa_departamentos.csv'`. Emplea `all_varchar=true` para conservar ceros iniciales (`01`–`09`) y `LEFT JOIN` para no descartar las {dept_1a0} filas `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].",
             [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
         ),
         (
@@ -1696,11 +1917,11 @@ ORDER BY cw.cardinality, cw.target_code, cw.source_code;""",
             ],
             """WITH cw AS (
   SELECT source_code, target_code, cardinality
-  FROM read_csv('crosswalks/municipios_a_ine.csv', header=true, all_varchar=true)
+  FROM read_csv($crosswalk_csv, header=true, all_varchar=true)
 ),
 dpa AS (
   SELECT codigo_ine, municipio, provincia, departamento
-  FROM read_csv('classifications/ine_dpa_municipios.csv', header=true, all_varchar=true)
+  FROM read_csv($ine_mun_csv, header=true, all_varchar=true)
 )
 SELECT
   cw.source_code,
@@ -1711,7 +1932,7 @@ SELECT
 FROM cw
 LEFT JOIN dpa ON cw.target_code = dpa.codigo_ine
 ORDER BY cw.cardinality, cw.target_code, cw.source_code;""",
-            "Usa `all_varchar=true` para preservar códigos de 6 dígitos (`010101`–`090503`), resuelve los 9 homónimos mediante llave compuesta y conserva las 14 filas `1:0` con `LEFT JOIN`[^datos_bo_ine_dpa][^mauforonda_dossier].",
+            f"Ejecutar con DuckDB desde `knowledge/` enlazando `$crosswalk_csv = 'crosswalks/municipios_a_ine.csv'` y `$ine_mun_csv = 'classifications/ine_dpa_municipios.csv'`. Usa `all_varchar=true` para preservar códigos de 6 dígitos (`010101`–`090503`), resuelve los 9 homónimos mediante llave compuesta y conserva las {mun_1a0} filas `1:0` con `LEFT JOIN`[^datos_bo_ine_dpa][^mauforonda_dossier].",
             [SOURCE_MAUFORONDA, SOURCE_INE_DPA],
         ),
     ]
@@ -1755,7 +1976,7 @@ ORDER BY cw.cardinality, cw.target_code, cw.source_code;""",
         cp_index_lines.append(f"* [{title}]({slug}.md) — {desc}")
     write_text_lf(
         knowledge_dir / "computations" / "index.md",
-        "# Cómputos\n\nConsultas DuckDB de referencia (`all_varchar=true` y `LEFT JOIN` preservando `1:0`). Sin `attester` hasta revisión humana.\n\n"
+        "# Cómputos\n\nConsultas DuckDB de referencia con parámetros nombrados (`$param`, `all_varchar=true` y `LEFT JOIN` preservando `1:0`). Rutas relativas al directorio `knowledge/`. Sin `attester` hasta revisión humana.\n\n"
         + "\n".join(cp_index_lines)
         + "\n",
     )
@@ -1769,7 +1990,7 @@ ORDER BY cw.cardinality, cw.target_code, cw.source_code;""",
             {
                 "okf_version": "0.3",
                 "title": "Dossier de Estadísticas de UDAPE (Bolivia)",
-                "description": "Paquete de conocimiento ODKN v0.4 / OKF v0.3 sobre los 705 cuadros, 25 subáreas y 1,543,766 filas del Dossier de UDAPE con crosswalks XKOS hacia INE-DPA.",
+                "description": f"Paquete de conocimiento ODKN v0.4 / OKF v0.3 sobre los {len(datos.cuadros)} cuadros, {len(datos.subareas)} subáreas y {datos.total_rows:,} filas del Dossier de UDAPE con crosswalks XKOS hacia INE-DPA.",
                 "license": "MIT",
                 "x-odkn": {
                     "base_uri": BASE_URI,
@@ -1790,25 +2011,25 @@ Estado de confianza Plane 2: `status: draft`, `tlp_ceiling: TLP:CLEAR`, `trust_p
 
 ```mermaid
 graph LR
-  DIM["datasets/dim_cuadros"] --> SUB["25 datasets por subárea"]
+  DIM["datasets/dim_cuadros"] --> SUB["{len(datos.subareas)} datasets por subárea"]
   SUB --> PARQ["datos/*.parquet (ref + sha256)"]
-  SUB --> VAR["14 variables Contract-First"]
-  VAR --> CL["7 clasificaciones (CSV/Parquet)"]
-  VAR --> CW["6 crosswalks XKOS (1:0)"]
+  SUB --> VAR["{len(var_defs)} variables Contract-First"]
+  VAR --> CL["{len(cls_defs)} clasificaciones (CSV/Parquet)"]
+  VAR --> CW["{len(crosswalks)} crosswalks XKOS (1:0)"]
   CW --> REF["references/ine-dpa (commit 8830db2)"]
-  SUB --> R["8 reglas de calidad"]
-  CL --> CP["3 cómputos DuckDB"]
+  SUB --> R["{len(rule_defs)} reglas de calidad"]
+  CL --> CP["{len(comp_defs)} cómputos DuckDB"]
 ```
 
 ## Navegación
 
-- [Datasets](datasets/index.md) — Catálogo maestro `dim_cuadros` y 25 datasets por subárea.
-- [Clasificaciones](classifications/index.md) — 7 tablas controladas (`areas`, `subareas`, `frecuencias`, `territorios`, `ine_dpa_*`).
-- [Crosswalks XKOS](crosswalks/index.md) — 6 tablas de correspondencia con cobertura 100 % y preservación `1:0`.
-- [Variables Contract-First](variables/index.md) — 14 variables enlazadas a contratos Plane 0 (`#recurso/campo`).
-- [Conceptos](concepts/index.md) — 6 definiciones de dominio.
-- [Reglas de calidad](rules/index.md) — 8 reglas explícitas (`c01060802`, `es_agregado`, `oculta_en_fuente`, `x-identidades`, `serie`, duplicados, `1:0`, países).
-- [Cómputos DuckDB](computations/index.md) — 3 consultas de referencia (`all_varchar=true`, `LEFT JOIN`).
+- [Datasets](datasets/index.md) — Catálogo maestro `dim_cuadros` y {len(datos.subareas)} datasets por subárea.
+- [Clasificaciones](classifications/index.md) — {len(cls_defs)} tablas controladas (`areas`, `subareas`, `frecuencias`, `territorios`, `ine_dpa_*`).
+- [Crosswalks XKOS](crosswalks/index.md) — {len(crosswalks)} tablas de correspondencia con cobertura 100 % y preservación `1:0`.
+- [Variables Contract-First](variables/index.md) — {len(var_defs)} variables enlazadas a contratos Plane 0 (`#recurso/campo`).
+- [Conceptos](concepts/index.md) — {len(concept_defs)} definiciones de dominio.
+- [Reglas de calidad](rules/index.md) — {len(rule_defs)} reglas explícitas (`c01060802`, `es_agregado`, `oculta_en_fuente`, `x-identidades`, `serie`, duplicados, `1:0`, normalización municipal, países).
+- [Cómputos DuckDB](computations/index.md) — {len(comp_defs)} consultas de referencia (`all_varchar=true`, `LEFT JOIN`).
 - [Referencias](references/index.md) — Instantáneas fijadas de `datos-bo/ine-dpa` normalizadas a LF.
 - [Bitácora](log.md) — Registro cronológico del paquete.
 """,
@@ -1821,11 +2042,12 @@ graph LR
 
 ## {generated_at[:10]}
 
-- Generación inicial del paquete ODKN v0.4 / OKF v0.3 (`status: draft`, cero `verified[]`) mediante `scripts/odkn/build.py`.
+- Generación determinista del paquete ODKN v0.4 / OKF v0.3 (`status: draft`, cero `verified[]`) mediante `scripts/odkn/build.py`.
 - {len(datos.cuadros)} cuadros ({datos.std_count} estándar, {datos.model_count} con modelo), {len(datos.subareas)} subáreas, {datos.resource_count} recursos Parquet y {datos.total_rows:,} filas verificadas contra `datos/catalogo.csv`.
-- Instantáneas `datos-bo/ine-dpa` fijadas al commit `8830db25da58e3a85af8944520c7d6cb309581a2` con normalización explícita CRLF→LF.
-- Crosswalks XKOS 100 % verificados: `departamentos_a_ine` ({cw_stats_summary['departamentos_a_ine']['total']}), `municipios_a_ine` ({cw_stats_summary['municipios_a_ine']['total']}), `provincias_a_ine` ({cw_stats_summary['provincias_a_ine']['total']}), `ciudades_a_ine` ({cw_stats_summary['ciudades_a_ine']['total']}), `paises_estandar` ({cw_stats_summary['paises_estandar']['total']}), `lugares_a_ine` ({cw_stats_summary['lugares_a_ine']['total']}).
-- Reglas explícitas generadas para `c01060802` (`revisar=si`), `es_agregado` ({len(datos.es_agregado_pkgs)} cuadros), `oculta_en_fuente` (3 cuadros estándar y {datos.oculta_model_vars} variables de modelo), `{datos.identidades_fail_count}` discrepancias en `x-identidades` y `1:0`.
+- Instantáneas `datos-bo/ine-dpa` fijadas al commit `8830db25da58e3a85af8944520c7d6cb309581a2` con normalización explícita CRLF→LF y enlazadas en `references/ine_dpa.md` (`x-odkn.distributions`).
+- Crosswalks XKOS 100 % verificados: `departamentos_a_ine` ({cw_stats_summary['departamentos_a_ine']['total']}), `municipios_a_ine` ({cw_stats_summary['municipios_a_ine']['total']}), `provincias_a_ine` ({cw_stats_summary['provincias_a_ine']['total']}), `ciudades_a_ine` ({cw_stats_summary['ciudades_a_ine']['total']}), `paises_estandar` ({cw_stats_summary['paises_estandar']['total']}), `lugares_a_ine` ({cw_stats_summary['lugares_a_ine']['total']}, llave `<codigo>/<recurso>|<lugar>`).
+- Remediación M1 Iteración 2: `Chuquisaca|J.A. de Padilla` → `0102` (`Azurduy`), desambiguación `<codigo>/<recurso>|<lugar>` en `lugares_a_ine.csv`, `Bolivia (Reimportaciones)` → `1:1`, regla `normalizacion_municipal.md` para overrides mapeados, parámetros DuckDB nombrados (`$param`) y endurecimiento *fail-fast* (`PATH_TRAVERSAL`, tipos Parquet, `x-filas`, `x-cuadro.codigo`, `oculta_en_fuente`, espacios en blanco, IPI y LF).
+- {len(rule_defs)} reglas explícitas generadas para `c01060802` (`revisar=si`), `es_agregado` ({len(datos.es_agregado_pkgs)} cuadros), `oculta_en_fuente` ({len(datos.oculta_std_counts)} cuadros estándar y {datos.oculta_model_vars} variables de modelo), `{datos.identidades_fail_count}` discrepancias en `x-identidades`, `serie`, duplicados, `1:0`, normalización municipal y países.
 """,
     )
 
@@ -1865,8 +2087,29 @@ graph LR
         file_count += 1
         sz = fpath.stat().st_size
         total_bytes += sz
+        rel_str = str(fpath.relative_to(repo_root))
+        if fpath.suffix.lower() in CONTROL_PLANE_SUFFIXES:
+            if sz >= MAX_CONTROL_FILE_BYTES:
+                raise FailFastError(
+                    code="BUNDLE_CONTROL_FILE_LIMIT",
+                    file=rel_str,
+                    expected=f"< {MAX_CONTROL_FILE_BYTES} bytes",
+                    observed=sz,
+                )
+        elif sz >= MAX_ASSET_FILE_BYTES:
+            raise FailFastError(
+                code="BUNDLE_ASSET_FILE_LIMIT",
+                file=rel_str,
+                expected=f"< {MAX_ASSET_FILE_BYTES} bytes",
+                observed=sz,
+            )
         if fpath.suffix.lower() in (".md", ".csv", ".yaml", ".yml", ".json"):
-            assert_clean_bytes(fpath.read_bytes(), str(fpath.relative_to(repo_root)), forbid_html_comments=True)
+            assert_clean_bytes(
+                fpath.read_bytes(),
+                rel_str,
+                forbid_html_comments=True,
+                require_trailing_lf=True,
+            )
 
     if file_count >= DEFAULT_MAX_FILES:
         raise FailFastError(
