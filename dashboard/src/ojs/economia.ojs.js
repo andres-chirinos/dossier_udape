@@ -9,6 +9,7 @@ import {
   fmtDec,
   fmtInt,
   fmtPct,
+  fmtYearMonthEs,
   getBaseUrl,
   renderLegend,
 } from './runtime.js';
@@ -70,7 +71,7 @@ export async function mountEconomia() {
     const de = document.getElementById(`${kpiIds[i]}-delta`);
     if (el) {
       if (k.unit === '%') el.textContent = fmtPct(k.value, 1);
-      else if (k.unit === 'M$') el.textContent = `${fmtInt(k.value)} M`;
+      else if (k.unit === 'M$') el.textContent = `US$ ${fmtInt(k.value)} M`;
       else el.textContent = fmtInt(k.value);
     }
     if (de) de.textContent = k.delta || '';
@@ -81,6 +82,24 @@ export async function mountEconomia() {
   const { main } = createOjsModule();
   defineResponsiveWidth(main, document.getElementById('eco-chart-ramas'), 280, 540);
 
+  function shortRamaLabel(rama) {
+    const s = String(rama || '');
+    const rules = [
+      [/servicios comunales/i, 'Servicios comunales y pers.'],
+      [/establecimientos financieros/i, 'Financieros e inmobiliarios'],
+      [/transporte,\s*almacenamiento/i, 'Transporte y comunic.'],
+      [/agricultura,\s*silvicultura/i, 'Agricultura y pesca'],
+      [/extracci[oó]n de minas/i, 'Minas y canteras'],
+      [/industrias manufactureras/i, 'Manufactura'],
+      [/electricidad,\s*gas/i, 'Electricidad, gas y agua'],
+      [/restaurantes y hoteles/i, 'Restaurantes y hoteles'],
+    ];
+    for (const [re, label] of rules) {
+      if (re.test(s)) return label;
+    }
+    return s.length > 28 ? `${s.slice(0, 27)}…` : s;
+  }
+
   defineChart(
     main,
     'ramasChart',
@@ -88,12 +107,13 @@ export async function mountEconomia() {
     (width) =>
       Plot.plot({
         width,
-        height: 290,
-        marginLeft: Math.min(200, Math.round(width * 0.44)),
+        height: 360,
+        marginLeft: Math.min(188, Math.round(width * 0.42)),
         marginRight: 36,
+        marginBottom: 44,
         style: PLOT_STYLE,
-        x: { grid: true, label: '% anual', tickFormat: (d) => `${d}%` },
-        y: { label: null },
+        x: { grid: true, label: '% anual', ticks: [-3, -2, -1, 0, 1, 2, 3, 4, 5], tickFormat: (d) => `${d}%`, tickPadding: 6 },
+        y: { label: null, tickFormat: shortRamaLabel },
         marks: [
           Plot.ruleX([0], { stroke: PALETTE.inkMuted }),
           Plot.barX(data.pibRamas.filas, {
@@ -101,12 +121,19 @@ export async function mountEconomia() {
             x: 'valor',
             sort: { y: '-x' },
             fill: (d) => (d.valor >= 0 ? PALETTE.accent : PALETTE.danger),
-            tip: { format: { x: (d) => `${fmtDec(d, 2)}%` } },
+            channels: { Actividad: 'rama' },
+            tip: { format: { y: false, Actividad: true, x: (d) => `${fmtDec(d, 2)}%` } },
           }),
         ],
       }),
     ['width'],
   );
+
+  const fiscalVals = data.fiscal.puntos.map((d) => d.valor);
+  const fiscalMin = Math.floor(Math.min(...fiscalVals, -50000) / 50000) * 50000;
+  const fiscalMax = Math.max(...fiscalVals, 150000);
+  const fiscalTicks = [];
+  for (let t = fiscalMin; t <= fiscalMax; t += 50000) fiscalTicks.push(t);
 
   const fLegend = document.getElementById('eco-legend-fiscal');
   if (fLegend) {
@@ -126,12 +153,19 @@ export async function mountEconomia() {
     (width) =>
       Plot.plot({
         width,
-        height: 290,
+        height: 360,
         marginLeft: 56,
-        marginBottom: 32,
+        marginBottom: 36,
+        marginTop: 22,
         style: PLOT_STYLE,
-        y: { grid: true, label: 'Millones de bolivianos', tickFormat: (d) => `${Math.round(d / 1000)}k` },
-        x: { label: null, tickFormat: 'd' },
+        y: {
+          grid: true,
+          domain: [fiscalMin, Math.ceil(fiscalMax / 10000) * 10000],
+          ticks: fiscalTicks,
+          label: 'Millones de bolivianos',
+          tickFormat: (d) => (d === 0 ? '0' : `${Math.round(d / 1000)}k`),
+        },
+        x: { label: null, tickFormat: 'd', tickPadding: 6 },
         color: {
           domain: ['Ingresos', 'Egresos', 'Saldo global'],
           range: [PALETTE.accent, PALETTE.warn, PALETTE.danger],
@@ -164,6 +198,7 @@ export async function mountEconomia() {
         height: 250,
         marginLeft: 42,
         marginBottom: 32,
+        marginTop: 20,
         style: PLOT_STYLE,
         y: { grid: true, label: '% 12 meses', tickFormat: (d) => `${d}%` },
         x: { label: null },
@@ -174,7 +209,12 @@ export async function mountEconomia() {
             y: 'valor',
             stroke: PALETTE.danger,
             strokeWidth: 2,
-            tip: { format: { y: (d) => `${fmtDec(d, 2)}%` } },
+            tip: {
+              format: {
+                x: (d) => fmtYearMonthEs(d.getFullYear(), d.getMonth() + 1),
+                y: (d) => `${fmtDec(d, 2)}%`,
+              },
+            },
           }),
         ],
       });
@@ -188,7 +228,7 @@ export async function mountEconomia() {
     eLegend.appendChild(
       renderLegend([
         { label: 'Tradicionales', color: PALETTE.accent },
-        { label: 'No tradicionales', color: PALETTE.green },
+        { label: 'No tradicionales', color: PALETTE.warn },
       ]),
     );
   }
@@ -200,14 +240,26 @@ export async function mountEconomia() {
       Plot.plot({
         width,
         height: 250,
-        marginLeft: 52,
-        marginBottom: 32,
+        marginLeft: 56,
+        marginBottom: 38,
+        marginTop: 26,
         style: PLOT_STYLE,
-        y: { grid: true, label: 'Millones de dólares', tickFormat: (d) => `${Math.round(d / 1000)}k` },
-        x: { label: null, tickFormat: 'd' },
+        y: {
+          grid: true,
+          nice: true,
+          label: 'Millones de dólares',
+          tickFormat: (d) => (d === 0 ? '0' : `${Math.round(d / 1000)}k`),
+        },
+        x: {
+          label: null,
+          domain: [1978.5, 2025.5],
+          ticks: [1980, 1990, 2000, 2010, 2020, 2025],
+          tickFormat: 'd',
+          tickPadding: 6,
+        },
         color: {
           domain: ['Tradicionales', 'No tradicionales'],
-          range: [PALETTE.accent, PALETTE.green],
+          range: [PALETTE.accent, PALETTE.warn],
         },
         marks: [
           Plot.areaY(
@@ -216,7 +268,7 @@ export async function mountEconomia() {
               x: 'anio',
               y: 'valor',
               fill: 'categoria',
-              fillOpacity: 0.85,
+              fillOpacity: 0.9,
               tip: { format: { x: 'd', y: (d) => `${fmtInt(d)} M` } },
             }),
           ),

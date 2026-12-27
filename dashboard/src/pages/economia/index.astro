@@ -99,6 +99,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
   <script>
     import { mountEconomia } from '../../ojs/economia.ojs.js';
-    mountEconomia();
+    import { mountWithErrorBoundary } from '../../ojs/runtime.js';
+    mountWithErrorBoundary(mountEconomia);
   </script>
 </EditorialLayout>

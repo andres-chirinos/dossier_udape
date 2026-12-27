@@ -35,12 +35,14 @@ export function initSearchDialog() {
 
   let indexData = null;
   let loadPromise = null;
+  let loadError = null;
   let activeIndex = -1;
   let visibleItems = [];
 
   async function loadIndex() {
     if (indexData) return indexData;
     if (!loadPromise) {
+      loadError = null;
       const url = `${getBaseUrl()}data/search-index.json`;
       loadPromise = fetch(url)
         .then((res) => {
@@ -48,23 +50,49 @@ export function initSearchDialog() {
           return res.json();
         })
         .then((items) => {
-          indexData = Array.isArray(items)
-            ? items.map((item) => ({
-                ...item,
-                _label: normalizeQuery(item.label),
-                _detail: normalizeQuery(item.detail),
-                _kind: normalizeQuery(item.kind),
-                _keywords: normalizeQuery(item.keywords || ''),
-              }))
-            : [];
+          if (!Array.isArray(items)) {
+            throw new Error('Formato inesperado en el índice de búsqueda.');
+          }
+          indexData = items.map((item) => ({
+            ...item,
+            _label: normalizeQuery(item.label),
+            _detail: normalizeQuery(item.detail),
+            _kind: normalizeQuery(item.kind),
+            _keywords: normalizeQuery(item.keywords || ''),
+          }));
           return indexData;
         })
-        .catch(() => {
-          indexData = [];
-          return indexData;
+        .catch((err) => {
+          loadError = err instanceof Error ? err.message : 'Error al cargar el índice';
+          indexData = null;
+          loadPromise = null;
+          return null;
         });
     }
     return loadPromise;
+  }
+
+  function findKeywordSnippet(entry, query) {
+    const norm = normalizeQuery(query);
+    if (!norm) return '';
+    const tokens = norm.split(/\s+/).filter(Boolean);
+    if (!tokens.length) return '';
+    const labelDetail = `${entry._label} ${entry._detail}`;
+    if (tokens.every((t) => labelDetail.includes(t))) return '';
+    const rawKw = String(entry.keywords || '').trim();
+    if (!rawKw) return '';
+    const words = rawKw.split(/\s+/);
+    const matchIdx = words.findIndex((w) => {
+      const nw = normalizeQuery(w);
+      return tokens.some((t) => nw.includes(t));
+    });
+    if (matchIdx < 0) return '';
+    const start = Math.max(0, matchIdx - 2);
+    const end = Math.min(words.length, matchIdx + 4);
+    const snippet = words.slice(start, end).join(' ');
+    const prefix = start > 0 ? '…' : '';
+    const suffix = end < words.length ? '…' : '';
+    return `${prefix}${snippet}${suffix}`;
   }
 
   function scoreEntry(entry, tokens, fullQuery) {
@@ -108,14 +136,17 @@ export function initSearchDialog() {
     const links = resultsEl.querySelectorAll('.search-result-link');
     if (links.length === 0) {
       activeIndex = -1;
+      input?.removeAttribute('aria-activedescendant');
       return;
     }
     activeIndex = Math.max(0, Math.min(links.length - 1, nextIdx));
     links.forEach((el, i) => {
       const isCurrent = i === activeIndex;
       el.classList.toggle('is-active', isCurrent);
-      el.parentElement?.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      const li = el.parentElement;
+      li?.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
       if (isCurrent) {
+        if (li?.id) input?.setAttribute('aria-activedescendant', li.id);
         el.scrollIntoView({ block: 'nearest' });
       }
     });
@@ -125,9 +156,32 @@ export function initSearchDialog() {
     visibleItems = filterEntries(query);
     resultsEl.innerHTML = '';
     activeIndex = -1;
+    input?.removeAttribute('aria-activedescendant');
 
     if (!indexData) {
+      if (loadError) {
+        const li = document.createElement('li');
+        li.className = 'search-empty';
+        li.setAttribute('role', 'presentation');
+        const msg = document.createElement('span');
+        msg.textContent = 'No se pudo cargar el índice de búsqueda. ';
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn';
+        retryBtn.textContent = 'Reintentar';
+        retryBtn.addEventListener('click', async () => {
+          statusEl.textContent = 'Cargando índice...';
+          await loadIndex();
+          renderResults(input ? input.value : query);
+        });
+        li.append(msg, retryBtn);
+        resultsEl.appendChild(li);
+        statusEl.textContent = 'Error al cargar el índice';
+        input?.setAttribute('aria-expanded', 'false');
+        return;
+      }
       statusEl.textContent = 'Cargando índice...';
+      input?.setAttribute('aria-expanded', 'false');
       return;
     }
 
@@ -138,12 +192,14 @@ export function initSearchDialog() {
       li.textContent = 'Sin coincidencias para esa búsqueda.';
       resultsEl.appendChild(li);
       statusEl.textContent = '0 resultados';
+      input?.setAttribute('aria-expanded', 'true');
       return;
     }
 
     const fragment = document.createDocumentFragment();
     visibleItems.forEach((entry, i) => {
       const li = document.createElement('li');
+      li.id = `search-opt-${i}`;
       li.className = 'search-result-item';
       li.setAttribute('role', 'option');
       li.setAttribute('aria-selected', 'false');
@@ -165,7 +221,8 @@ export function initSearchDialog() {
 
       const detailEl = document.createElement('span');
       detailEl.className = 'search-result-detail';
-      detailEl.textContent = entry.detail;
+      const kwSnippet = findKeywordSnippet(entry, query);
+      detailEl.textContent = kwSnippet ? `${entry.detail} · Coincide: ${kwSnippet}` : entry.detail;
 
       copy.append(labelEl, detailEl);
 
@@ -179,6 +236,7 @@ export function initSearchDialog() {
     });
 
     resultsEl.appendChild(fragment);
+    input?.setAttribute('aria-expanded', 'true');
     setActiveIndex(0);
 
     const hasQuery = normalizeQuery(query).length > 0;
@@ -195,11 +253,15 @@ export function initSearchDialog() {
       input.focus();
       input.select();
     }
+    if (!indexData && loadError) {
+      statusEl.textContent = 'Cargando índice...';
+    }
     await loadIndex();
     renderResults(input ? input.value : '');
   }
 
   function closeDialog() {
+    input?.setAttribute('aria-expanded', 'false');
     if (dialog.open) {
       dialog.close();
     }
@@ -233,6 +295,11 @@ export function initSearchDialog() {
 
   if (input) {
     input.addEventListener('input', () => {
+      if (!indexData && !loadPromise) {
+        statusEl.textContent = 'Cargando índice...';
+        loadIndex().then(() => renderResults(input.value));
+        return;
+      }
       renderResults(input.value);
     });
 

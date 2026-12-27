@@ -6,6 +6,7 @@ import {
   createOjsModule,
   defineChart,
   defineResponsiveWidth,
+  esCollator,
   fetchJson,
   fmtDec,
   fmtInt,
@@ -15,6 +16,8 @@ import {
   renderBoliviaChoropleth,
   renderEditorialTable,
 } from './runtime.js';
+
+const MUNI_PAGE_SIZE = 50;
 
 export async function mountTerritorio() {
   const data = await fetchJson('data/views/territorio.json');
@@ -31,6 +34,9 @@ export async function mountTerritorio() {
   const notaPib = document.getElementById('ter-nota-pib');
   if (notaPib) notaPib.textContent = data.notaPib;
 
+  const transfNote = document.getElementById('ter-transf-note');
+  if (transfNote && data.notaTransferencias) transfNote.textContent = data.notaTransferencias;
+
   const urlParams = new URLSearchParams(window.location.search);
   const initialDeptoCode = urlParams.get('depto');
   const matchedInit = data.departamentos.find((d) => d.codigo === initialDeptoCode);
@@ -39,6 +45,9 @@ export async function mountTerritorio() {
   let selectedDepto = matchedInit ? matchedInit.departamento : null;
   let muniQuery = '';
   let muniDeptoFilter = selectedDepto || '';
+  let muniPage = 1;
+  let muniSortKey = 'poblacion';
+  let muniSortDir = 'descending';
 
   const chipHost = document.getElementById('ter-metric-chips');
   const mapSourceLink = document.getElementById('ter-map-source-link');
@@ -93,6 +102,7 @@ export async function mountTerritorio() {
       onSelect: (depto) => {
         selectedDepto = selectedDepto === depto ? null : depto;
         muniDeptoFilter = selectedDepto || '';
+        muniPage = 1;
         const sel = document.getElementById('ter-muni-depto');
         if (sel) sel.value = muniDeptoFilter;
         renderMapAndBars();
@@ -161,10 +171,13 @@ export async function mountTerritorio() {
       caption: 'Comparativa departamental con cifras disponibles (9 departamentos)',
       initialSortKey: activeMetric.clave,
       initialSortDir: 'descending',
+      stickyFirstCol: true,
+      tableClassName: 'is-sticky-compact',
       highlightRow: (row) => selectedDepto && row.departamento === selectedDepto,
       onRowClick: (row) => {
         selectedDepto = selectedDepto === row.departamento ? null : row.departamento;
         muniDeptoFilter = selectedDepto || '';
+        muniPage = 1;
         const sel = document.getElementById('ter-muni-depto');
         if (sel) sel.value = muniDeptoFilter;
         renderMapAndBars();
@@ -193,21 +206,93 @@ export async function mountTerritorio() {
         normalizeText(row.departamento).includes(q)
       );
     });
+
+    const factor = muniSortDir === 'ascending' ? 1 : -1;
+    const sorted = [...filtered].sort((a, b) => {
+      if (muniSortKey === 'poblacion') {
+        const na = a.poblacion ?? null;
+        const nb = b.poblacion ?? null;
+        if (na === null && nb === null) return 0;
+        if (na === null) return 1;
+        if (nb === null) return -1;
+        const diff = na - nb;
+        if (diff !== 0) return factor * diff;
+      } else {
+        const diff = esCollator.compare(String(a[muniSortKey] || ''), String(b[muniSortKey] || ''));
+        if (diff !== 0) return factor * diff;
+      }
+      return (
+        esCollator.compare(String(a.departamento || ''), String(b.departamento || '')) ||
+        esCollator.compare(String(a.municipio || ''), String(b.municipio || ''))
+      );
+    });
+
+    const totalPages = Math.max(1, Math.ceil(sorted.length / MUNI_PAGE_SIZE));
+    if (muniPage > totalPages) muniPage = totalPages;
+    const start = (muniPage - 1) * MUNI_PAGE_SIZE;
+    const slice = sorted.slice(start, start + MUNI_PAGE_SIZE);
+
+    const noun = sorted.length === 1 ? 'municipio' : 'municipios';
     const countEl = document.getElementById('ter-muni-count');
     if (countEl) {
-      countEl.textContent = `${fmtInt(filtered.length)} municipios`;
+      countEl.textContent = `${fmtInt(sorted.length)} ${noun}`;
     }
+
     renderEditorialTable('#ter-muni-table', {
-      caption: 'Población por municipio (Censo 2024)',
-      initialSortKey: 'poblacion',
-      initialSortDir: 'descending',
+      caption: sorted.length
+        ? `Mostrando ${fmtInt(start + 1)}–${fmtInt(start + slice.length)} de ${fmtInt(sorted.length)} ${noun} (Censo 2024)`
+        : 'Población por municipio (Censo 2024)',
+      sortKey: muniSortKey,
+      sortDir: muniSortDir,
+      onSortChange: (key, dir) => {
+        muniSortKey = key;
+        muniSortDir = dir;
+        muniPage = 1;
+        renderMuniTable();
+        document.querySelector('#ter-muni-table th[aria-sort] .sort-btn')?.focus();
+      },
       columns: [
         { key: 'municipio', label: 'Municipio' },
         { key: 'departamento', label: 'Departamento' },
         { key: 'poblacion', label: 'Población', numeric: true, format: fmtInt },
       ],
-      rows: filtered.slice(0, 100),
+      rows: slice,
     });
+
+    const pagEl = document.getElementById('ter-muni-pagination');
+    if (pagEl) {
+      pagEl.innerHTML = '';
+      if (sorted.length > 0) {
+        const info = document.createElement('span');
+        info.textContent = `Página ${muniPage} de ${totalPages} · ${fmtInt(sorted.length)} ${noun}`;
+        const acts = document.createElement('div');
+        acts.className = 'pagination-actions';
+        const prev = document.createElement('button');
+        prev.type = 'button';
+        prev.className = 'btn';
+        prev.textContent = 'Anterior';
+        prev.disabled = muniPage <= 1;
+        prev.addEventListener('click', () => {
+          if (muniPage > 1) {
+            muniPage -= 1;
+            renderMuniTable();
+          }
+        });
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'btn';
+        next.textContent = 'Siguiente';
+        next.disabled = muniPage >= totalPages;
+        next.addEventListener('click', () => {
+          if (muniPage < totalPages) {
+            muniPage += 1;
+            renderMuniTable();
+          }
+        });
+        acts.append(prev, next);
+        pagEl.append(info, acts);
+      }
+    }
   }
 
   function renderTransferenciasTable() {
@@ -249,6 +334,7 @@ export async function mountTerritorio() {
     deptoSelect.value = muniDeptoFilter;
     deptoSelect.addEventListener('change', () => {
       muniDeptoFilter = deptoSelect.value;
+      muniPage = 1;
       renderMuniTable();
     });
   }
@@ -257,6 +343,7 @@ export async function mountTerritorio() {
   if (muniInput) {
     muniInput.addEventListener('input', () => {
       muniQuery = muniInput.value;
+      muniPage = 1;
       renderMuniTable();
     });
   }

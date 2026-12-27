@@ -9,6 +9,7 @@ import {
   fmtDec,
   fmtInt,
   fmtPct,
+  fmtYearMonthEs,
   renderLegend,
 } from './runtime.js';
 
@@ -43,25 +44,29 @@ export async function mountResumen() {
 
   const { s } = { s: data.series };
   populateMeta('meta-pib', `${fmtPct(s.pib.ultimo.valor, 2)} en ${s.pib.ultimo.anio}`);
-  populateMeta('meta-inflacion', `${fmtPct(s.inflacion.ultimo.valor, 1)} en ${s.inflacion.ultimo.fecha}`);
+  populateMeta('meta-inflacion', `${fmtPct(s.inflacion.ultimo.valor, 1)} en ${fmtYearMonthEs(s.inflacion.ultimo.fecha)}`);
   populateMeta('meta-fiscal', `${fmtInt(s.fiscal.ultimo.valor)} millones (${s.fiscal.ultimo.anio})`);
   populateMeta('meta-externo', `${fmtInt(s.externo.ultimo.valor)} millones (${s.externo.ultimo.anio})`);
   populateMeta('meta-pobreza', `${fmtPct(s.pobreza.ultimo.valor, 1)} en ${s.pobreza.ultimo.anio}`);
   populateMeta('meta-empleo', `${fmtPct(s.empleo.ultimo.valor, 1)} en ${s.empleo.ultimo.periodo}`);
+  if (s.empleo.nota) populateMeta('note-empleo', s.empleo.nota);
 
   const { main } = createOjsModule();
   const refHost = document.getElementById('chart-pib');
   defineResponsiveWidth(main, refHost, 280, 540);
 
   const pibYears = s.pib.puntos.map((d) => d.anio);
-  const pibTicks = pibYears.filter((y, i) => y % 5 === 0 || i === pibYears.length - 1);
 
   defineChart(
     main,
     'pibChart',
     '#chart-pib',
-    (width) =>
-      Plot.plot({
+    (width) => {
+      const pibTicks =
+        width < 380
+          ? pibYears.filter((y, i) => y % 10 === 0 || i === pibYears.length - 1)
+          : pibYears.filter((y, i) => y % 5 === 0 || i === pibYears.length - 1);
+      return Plot.plot({
         width,
         height: 250,
         marginLeft: 42,
@@ -79,7 +84,8 @@ export async function mountResumen() {
             tip: { format: { x: 'd', y: (d) => `${fmtDec(d, 2)}%` } },
           }),
         ],
-      }),
+      });
+    },
     ['width'],
   );
 
@@ -113,13 +119,24 @@ export async function mountResumen() {
             y: 'valor',
             stroke: PALETTE.danger,
             strokeWidth: 2,
-            tip: { format: { y: (d) => `${fmtDec(d, 2)}%` } },
+            tip: {
+              format: {
+                x: (d) => fmtYearMonthEs(d.getFullYear(), d.getMonth() + 1),
+                y: (d) => `${fmtDec(d, 2)}%`,
+              },
+            },
           }),
         ],
       });
     },
     ['width'],
   );
+
+  const fiscalVals = s.fiscal.puntos.map((d) => d.valor);
+  const fiscalMin = Math.floor(Math.min(...fiscalVals, -50000) / 50000) * 50000;
+  const fiscalMax = Math.max(...fiscalVals, 150000);
+  const fiscalTicks = [];
+  for (let t = fiscalMin; t <= fiscalMax; t += 50000) fiscalTicks.push(t);
 
   const fiscalLegend = document.getElementById('legend-fiscal');
   if (fiscalLegend) {
@@ -141,11 +158,17 @@ export async function mountResumen() {
         width,
         height: 250,
         marginLeft: 56,
-        marginBottom: 32,
-        marginTop: 14,
+        marginBottom: 36,
+        marginTop: 22,
         style: PLOT_STYLE,
-        y: { grid: true, label: 'Millones de bolivianos', tickFormat: (d) => `${Math.round(d / 1000)}k` },
-        x: { label: null, tickFormat: 'd' },
+        y: {
+          grid: true,
+          domain: [fiscalMin, Math.ceil(fiscalMax / 10000) * 10000],
+          ticks: fiscalTicks,
+          label: 'Millones de bolivianos',
+          tickFormat: (d) => (d === 0 ? '0' : `${Math.round(d / 1000)}k`),
+        },
+        x: { label: null, tickFormat: 'd', tickPadding: 6 },
         color: {
           domain: ['Ingresos', 'Egresos', 'Saldo global'],
           range: [PALETTE.accent, PALETTE.warn, PALETTE.danger],
@@ -170,7 +193,7 @@ export async function mountResumen() {
     externoLegend.appendChild(
       renderLegend([
         { label: 'Tradicionales', color: PALETTE.accent },
-        { label: 'No tradicionales', color: PALETTE.green },
+        { label: 'No tradicionales', color: PALETTE.warn },
       ]),
     );
   }
@@ -182,15 +205,26 @@ export async function mountResumen() {
       Plot.plot({
         width,
         height: 250,
-        marginLeft: 52,
-        marginBottom: 32,
-        marginTop: 14,
+        marginLeft: 56,
+        marginBottom: 38,
+        marginTop: 26,
         style: PLOT_STYLE,
-        y: { grid: true, label: 'Millones de dólares', tickFormat: (d) => `${Math.round(d / 1000)}k` },
-        x: { label: null, tickFormat: 'd' },
+        y: {
+          grid: true,
+          nice: true,
+          label: 'Millones de dólares',
+          tickFormat: (d) => (d === 0 ? '0' : `${Math.round(d / 1000)}k`),
+        },
+        x: {
+          label: null,
+          domain: [1978.5, 2025.5],
+          ticks: [1980, 1990, 2000, 2010, 2020, 2025],
+          tickFormat: 'd',
+          tickPadding: 6,
+        },
         color: {
           domain: ['Tradicionales', 'No tradicionales'],
-          range: [PALETTE.accent, PALETTE.green],
+          range: [PALETTE.accent, PALETTE.warn],
         },
         marks: [
           Plot.areaY(
@@ -199,7 +233,7 @@ export async function mountResumen() {
               x: 'anio',
               y: 'valor',
               fill: 'categoria',
-              fillOpacity: 0.85,
+              fillOpacity: 0.9,
               tip: { format: { x: 'd', y: (d) => `${fmtInt(d)} M` } },
             }),
           ),

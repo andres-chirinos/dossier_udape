@@ -30,7 +30,7 @@ import KpiStrip from '../../components/KpiStrip.astro';
     <section class="control-bar" aria-label="Filtros del catálogo">
       <div class="field field-wide">
         <label for="filter-query">Palabra</label>
-        <input id="filter-query" type="search" placeholder="Buscar por título, tema o unidad..." />
+        <input id="filter-query" type="search" placeholder="Título o tema..." />
       </div>
       <div class="field">
         <label for="filter-area">Área</label>
@@ -93,10 +93,11 @@ import KpiStrip from '../../components/KpiStrip.astro';
         <label for="viewer-table-select">Tabla</label>
         <select id="viewer-table-select"></select>
       </div>
-      <div class="field" id="viewer-dim-wrap" hidden>
-        <label for="viewer-dim-select" id="viewer-dim-label">Categoría</label>
-        <select id="viewer-dim-select"></select>
+      <div class="field" id="viewer-freq-wrap" hidden>
+        <label for="viewer-freq-select">Frecuencia</label>
+        <select id="viewer-freq-select"></select>
       </div>
+      <div id="viewer-extra-dims" class="viewer-extra-dims" hidden></div>
       <div class="field field-wide">
         <label for="viewer-row-search">Filtrar</label>
         <input id="viewer-row-search" type="search" placeholder="Filtrar registros visibles..." />
@@ -151,6 +152,7 @@ import KpiStrip from '../../components/KpiStrip.astro';
 
   <script>
     import { mountDatos } from '../../ojs/datos.ojs.js';
-    mountDatos();
+    import { mountWithErrorBoundary } from '../../ojs/runtime.js';
+    mountWithErrorBoundary(mountDatos);
   </script>
 </EditorialLayout>

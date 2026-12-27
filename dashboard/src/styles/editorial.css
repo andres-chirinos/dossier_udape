@@ -540,7 +540,11 @@ select {
 }
 
 .field-wide {
-  flex: 1.8 1 210px;
+  flex: 2.2 1 240px;
+}
+
+.viewer-extra-dims {
+  display: contents;
 }
 
 .field label {
@@ -553,6 +557,7 @@ select {
 
 .field input,
 .field select {
+  width: 100%;
   min-block-size: 36px;
   padding: 6px 10px;
   background: var(--bg);
@@ -946,6 +951,19 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
+.editorial-table th.is-nowrap,
+.editorial-table td.is-nowrap {
+  white-space: nowrap;
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-subtle);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
 .editorial-table th:has(> .sort-btn) {
   padding: 0;
 }
@@ -1032,8 +1050,22 @@ th[aria-sort] .sort-indicator {
   background: var(--surface-subtle);
 }
 
+.editorial-table.is-sticky-col tbody tr:hover td:first-child {
+  background: var(--bg);
+}
+
+.editorial-table.is-sticky-col tbody tr.is-highlighted td:first-child {
+  background: var(--accent-soft);
+}
+
 .editorial-table.is-sticky-col tbody tr.is-total td:first-child {
   background: var(--surface-subtle);
+}
+
+.editorial-table.is-sticky-col.is-sticky-compact tbody td:first-child,
+.editorial-table.is-sticky-col.is-sticky-compact thead th:first-child {
+  min-width: 124px;
+  max-width: 165px;
 }
 
 .pagination-bar {

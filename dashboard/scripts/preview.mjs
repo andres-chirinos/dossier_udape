@@ -28,6 +28,16 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+function isContainedRealPath(filePath) {
+  try {
+    const realRoot = fs.realpathSync(DIST_DIR);
+    const realTarget = fs.realpathSync(filePath);
+    return realTarget === realRoot || realTarget.startsWith(realRoot + path.sep);
+  } catch {
+    return false;
+  }
+}
+
 function resolveFilePath(urlPathname) {
   let decoded;
   try {
@@ -39,25 +49,25 @@ function resolveFilePath(urlPathname) {
   const normalized = path.posix.normalize(decoded);
   if (normalized.includes('\0')) return null;
 
-  let candidate = path.resolve(DIST_DIR, `.${normalized}`);
-  if (!candidate.startsWith(DIST_DIR)) return null;
+  const candidate = path.resolve(DIST_DIR, `.${normalized}`);
+  if (candidate !== DIST_DIR && !candidate.startsWith(DIST_DIR + path.sep)) return null;
 
   if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
     const indexHtml = path.join(candidate, 'index.html');
     if (fs.existsSync(indexHtml) && fs.statSync(indexHtml).isFile()) {
-      return indexHtml;
+      return isContainedRealPath(indexHtml) ? indexHtml : null;
     }
     return null;
   }
 
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-    return candidate;
+    return isContainedRealPath(candidate) ? candidate : null;
   }
 
   if (!path.extname(candidate)) {
     const indexHtml = path.join(candidate, 'index.html');
     if (fs.existsSync(indexHtml) && fs.statSync(indexHtml).isFile()) {
-      return indexHtml;
+      return isContainedRealPath(indexHtml) ? indexHtml : null;
     }
   }
 
@@ -72,7 +82,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const reqUrl = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+  let reqUrl;
+  try {
+    reqUrl = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Solicitud inválida');
+    return;
+  }
   const filePath = resolveFilePath(reqUrl.pathname);
 
   if (!filePath) {

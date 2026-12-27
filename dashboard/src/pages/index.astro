@@ -1,10 +1,36 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import EditorialLayout from '../layouts/EditorialLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import KpiStrip from '../components/KpiStrip.astro';
 
 const rawBase = import.meta.env.BASE_URL || '/';
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const catalogPath = path.resolve(process.cwd(), 'public/data/catalog.json');
+if (!fs.existsSync(catalogPath)) {
+  throw new Error(`Falta catalog.json en ${catalogPath}; ejecute sync_data.py antes de compilar.`);
+}
+const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+if (!Array.isArray(catalog) || catalog.length === 0) {
+  throw new Error('catalog.json está vacío o no es una lista.');
+}
+const areaCounts: Record<string, number> = {
+  macroeconomico: 0,
+  sectorial: 0,
+  social: 0,
+};
+const subareas = new Set<string>();
+for (const item of catalog) {
+  if (item.areaClave in areaCounts) areaCounts[item.areaClave] += 1;
+  if (item.subareaClave) subareas.add(item.subareaClave);
+}
+if (!areaCounts.macroeconomico || !areaCounts.sectorial || !areaCounts.social) {
+  throw new Error(`Conteos de área incompletos en catalog.json: ${JSON.stringify(areaCounts)}`);
+}
+const totalCuadros = catalog.length;
+const totalSubareas = subareas.size;
 ---
 
 <EditorialLayout
@@ -15,14 +41,14 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   <PageHeader
     eyebrow="Bolivia · Dossier estadístico"
     title="Resumen"
-    subtitle="Seis series emblemáticas del panorama macroeconómico y social a partir de 705 cuadros oficiales."
+    subtitle={`Seis series emblemáticas del panorama macroeconómico y social a partir de ${totalCuadros} cuadros oficiales.`}
     source="UDAPE"
   />
 
   <KpiStrip
     cols={6}
     items={[
-      { label: 'Cuadros', value: '705', delta: '3 áreas · 25 subáreas', id: 'kpi-cuadros' },
+      { label: 'Cuadros', value: String(totalCuadros), delta: `3 áreas · ${totalSubareas} subáreas`, id: 'kpi-cuadros' },
       { label: 'PIB', value: '—', delta: 'Variación real anual', tone: 'accent', id: 'kpi-pib' },
       { label: 'Inflación', value: '—', delta: 'Interanual 12 meses', tone: 'danger', id: 'kpi-inflacion' },
       { label: 'Pobreza', value: '—', delta: 'Incidencia moderada', tone: 'warn', id: 'kpi-pobreza' },
@@ -120,7 +146,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
       </div>
       <div id="chart-empleo" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
-        <span>Población económicamente activa</span>
+        <span id="note-empleo">Población económicamente activa</span>
         <a href={`${base}datos/?cuadro=c03020102`}>Abrir cuadro →</a>
       </p>
     </article>
@@ -129,22 +155,22 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   <section class="section-spacer" aria-label="Accesos temáticos">
     <div class="section-bar">
       <h2 class="section-title">Secciones</h2>
-      <p class="section-note">Explore cada ámbito o consulte los 705 cuadros en el catálogo.</p>
+      <p class="section-note">{`Explore cada ámbito o consulte los ${totalCuadros} cuadros en el catálogo.`}</p>
     </div>
     <div class="subarea-grid">
       <a class="subarea-card" href={`${base}economia/`}>
         <h3 class="card-title">Economía</h3>
-        <span class="subarea-card-value">284</span>
+        <span class="subarea-card-value">{areaCounts.macroeconomico}</span>
         <span class="subarea-card-meta">Cuentas nacionales, precios, finanzas, fisco y sector externo</span>
       </a>
       <a class="subarea-card" href={`${base}sectores/`}>
         <h3 class="card-title">Sectores</h3>
-        <span class="subarea-card-value">69</span>
+        <span class="subarea-card-value">{areaCounts.sectorial}</span>
         <span class="subarea-card-meta">Agropecuario, hidrocarburos, minería, litio, industria y servicios</span>
       </a>
       <a class="subarea-card" href={`${base}sociedad/`}>
         <h3 class="card-title">Sociedad</h3>
-        <span class="subarea-card-value">352</span>
+        <span class="subarea-card-value">{areaCounts.social}</span>
         <span class="subarea-card-meta">Pobreza, empleo, educación, salud, demografía y protección</span>
       </a>
     </div>
@@ -152,6 +178,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
   <script>
     import { mountResumen } from '../ojs/resumen.ojs.js';
-    mountResumen();
+    import { mountWithErrorBoundary } from '../ojs/runtime.js';
+    mountWithErrorBoundary(mountResumen);
   </script>
 </EditorialLayout>

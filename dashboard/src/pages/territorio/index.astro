@@ -53,7 +53,7 @@ import KpiStrip from '../../components/KpiStrip.astro';
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
-          <h2 class="card-title">Ranking</h2>
+          <h2 class="card-title">Clasificación</h2>
           <p class="card-desc">Comparación ordenada entre los nueve departamentos.</p>
         </div>
         <span class="card-meta" id="ter-bar-meta">—</span>
@@ -90,11 +90,15 @@ import KpiStrip from '../../components/KpiStrip.astro';
           <span class="card-meta" id="ter-muni-count">—</span>
         </div>
         <div id="ter-muni-table"></div>
+        <div id="ter-muni-pagination" class="pagination-bar"></div>
       </div>
     </div>
 
     <div role="tabpanel" aria-labelledby="ter-tab-transf" hidden>
-      <div class="tab-panel-inner" id="ter-transf-table"></div>
+      <div class="tab-panel-inner">
+        <div id="ter-transf-table"></div>
+        <p class="card-footer-note" id="ter-transf-note"></p>
+      </div>
     </div>
 
     <div role="tabpanel" aria-labelledby="ter-tab-ciudades" hidden>
@@ -104,6 +108,7 @@ import KpiStrip from '../../components/KpiStrip.astro';
 
   <script>
     import { mountTerritorio } from '../../ojs/territorio.ojs.js';
-    mountTerritorio();
+    import { mountWithErrorBoundary } from '../../ojs/runtime.js';
+    mountWithErrorBoundary(mountTerritorio);
   </script>
 </EditorialLayout>

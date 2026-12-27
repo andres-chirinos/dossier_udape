@@ -147,6 +147,39 @@ export function fmtSignedPct(v, digits = 1) {
   return `${sign}${fmtDec(n, digits)}%`;
 }
 
+const MONTH_SHORT_ES = [
+  'ene.',
+  'feb.',
+  'mar.',
+  'abr.',
+  'may.',
+  'jun.',
+  'jul.',
+  'ago.',
+  'sep.',
+  'oct.',
+  'nov.',
+  'dic.',
+];
+
+export function fmtYearMonthEs(fechaOrAnio, mesOpt = null) {
+  let yr;
+  let mo;
+  if (mesOpt !== null && mesOpt !== undefined) {
+    yr = Number(fechaOrAnio);
+    mo = Number(mesOpt);
+  } else {
+    const m = /^(\d{4})-(\d{1,2})/.exec(String(fechaOrAnio || '').trim());
+    if (!m) return String(fechaOrAnio || '');
+    yr = Number(m[1]);
+    mo = Number(m[2]);
+  }
+  if (!Number.isFinite(yr) || !Number.isFinite(mo) || mo < 1 || mo > 12) {
+    return String(fechaOrAnio || '');
+  }
+  return `${MONTH_SHORT_ES[mo - 1]} ${yr}`;
+}
+
 export function normalizeText(s) {
   return String(s || '')
     .toLowerCase()
@@ -178,6 +211,45 @@ export async function fetchJson(relativePath) {
     throw new Error(`No se pudo cargar el archivo (${res.status})`);
   }
   return res.json();
+}
+
+export function mountWithErrorBoundary(fn, containerSelector = '.site-main') {
+  return Promise.resolve()
+    .then(fn)
+    .catch((err) => {
+      console.error(err);
+      const container = resolveEl(containerSelector) || document.body;
+      container.querySelector('.view-error-banner')?.remove();
+      for (const el of container.querySelectorAll('.loading-state')) {
+        el.className = 'empty-state';
+        el.textContent = 'Datos no disponibles.';
+      }
+      const banner = document.createElement('div');
+      banner.className = 'callout callout-warn view-error-banner';
+      banner.setAttribute('role', 'alert');
+      banner.style.marginBottom = '16px';
+      banner.style.display = 'flex';
+      banner.style.flexWrap = 'wrap';
+      banner.style.alignItems = 'center';
+      banner.style.justifyContent = 'space-between';
+      banner.style.gap = '10px 16px';
+
+      const msg = document.createElement('span');
+      msg.textContent =
+        'No se pudieron cargar las cifras de esta vista en este momento. Verifique su conexión o intente nuevamente.';
+
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'btn';
+      retry.textContent = 'Reintentar';
+      retry.addEventListener('click', () => {
+        banner.remove();
+        mountWithErrorBoundary(fn, containerSelector);
+      });
+
+      banner.append(msg, retry);
+      container.prepend(banner);
+    });
 }
 
 const LABEL_OFFSETS = {
@@ -343,7 +415,7 @@ export function renderBoliviaChoropleth(container, options = {}) {
   }
 
   const labelGroup = svg.append('g').attr('aria-hidden', 'true');
-  for (const feature of geojson.features) {
+  for (const feature of rewoundGeojson.features) {
     const depto = feature.properties?.departamento || '';
     const centroid = feature.properties?.centroid
       ? projection(feature.properties.centroid)
@@ -386,7 +458,7 @@ export function renderBoliviaChoropleth(container, options = {}) {
   return wrap;
 }
 
-const esCollator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
+export const esCollator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 
 export function renderEditorialTable(container, options = {}) {
   const host = resolveEl(container);
@@ -398,8 +470,12 @@ export function renderEditorialTable(container, options = {}) {
     rows = [],
     initialSortKey = null,
     initialSortDir = 'ascending',
+    sortKey = undefined,
+    sortDir = undefined,
+    onSortChange = null,
     highlightRow = null,
     stickyFirstCol = false,
+    tableClassName = '',
     onRowClick = null,
     rowClassName = null,
     emptyText = 'No hay registros para mostrar.',
@@ -423,7 +499,7 @@ export function renderEditorialTable(container, options = {}) {
   region.setAttribute('aria-labelledby', captionId);
 
   const table = document.createElement('table');
-  table.className = `editorial-table${stickyFirstCol ? ' is-sticky-col' : ''}`;
+  table.className = `editorial-table${stickyFirstCol ? ' is-sticky-col' : ''}${tableClassName ? ` ${tableClassName}` : ''}`;
 
   const cap = document.createElement('caption');
   cap.id = captionId;
@@ -439,8 +515,8 @@ export function renderEditorialTable(container, options = {}) {
 
   const tbody = document.createElement('tbody');
 
-  let currentSortKey = initialSortKey;
-  let currentSortDir = initialSortDir;
+  let currentSortKey = sortKey !== undefined ? sortKey : initialSortKey;
+  let currentSortDir = sortDir !== undefined ? sortDir : initialSortDir;
 
   function sortBodyRows(colKey, colType, dir) {
     const factor = dir === 'ascending' ? 1 : -1;
@@ -477,6 +553,7 @@ export function renderEditorialTable(container, options = {}) {
     const th = document.createElement('th');
     th.scope = 'col';
     if (col.numeric) th.classList.add('is-num');
+    if (col.nowrap) th.classList.add('is-nowrap');
     if (col.sortable !== false) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -498,6 +575,10 @@ export function renderEditorialTable(container, options = {}) {
             : 'ascending';
         currentSortKey = col.key;
         currentSortDir = nextDir;
+        if (onSortChange) {
+          onSortChange(col.key, nextDir);
+          return;
+        }
         for (const h of headRow.cells) h.removeAttribute('aria-sort');
         th.setAttribute('aria-sort', nextDir);
         sortBodyRows(col.key, col.numeric ? 'number' : 'string', nextDir);
@@ -529,6 +610,7 @@ export function renderEditorialTable(container, options = {}) {
     for (const col of columns) {
       const td = document.createElement('td');
       if (col.numeric) td.classList.add('is-num');
+      if (col.nowrap) td.classList.add('is-nowrap');
       const rawVal = row[col.key];
       if (rawVal !== null && rawVal !== undefined) {
         td.dataset.value = String(rawVal);
@@ -551,7 +633,7 @@ export function renderEditorialTable(container, options = {}) {
 
   table.appendChild(tbody);
 
-  if (currentSortKey) {
+  if (currentSortKey && !onSortChange) {
     const sortCol = columns.find((c) => c.key === currentSortKey);
     if (sortCol) {
       sortBodyRows(sortCol.key, sortCol.numeric ? 'number' : 'string', currentSortDir);

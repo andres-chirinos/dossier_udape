@@ -68,7 +68,7 @@ export async function mountSectores() {
     const de = document.getElementById(`${kpiIds[i]}-delta`);
     if (el) {
       if (k.unit === 't') el.textContent = `${fmtInt(k.value)} t`;
-      else if (k.unit === 'M$') el.textContent = `${fmtDec(k.value, 1)} M`;
+      else if (k.unit === 'M$') el.textContent = `US$ ${fmtDec(k.value, 1)} M`;
       else el.textContent = fmtInt(k.value);
     }
     if (de) de.textContent = k.delta || '';
@@ -103,7 +103,7 @@ export async function mountSectores() {
             y: 'valor',
             stroke: PALETTE.accent,
             strokeWidth: 2,
-            tip: { format: { x: 'd', y: (d) => `${fmtDec(d, 1)} M` } },
+            tip: { format: { x: 'd', y: (d) => `US$ ${fmtDec(d, 1)} M` } },
           }),
         ],
       }),
@@ -181,8 +181,9 @@ export async function mountSectores() {
         height: 250,
         marginLeft: Math.min(185, Math.round(width * 0.42)),
         marginRight: 32,
+        marginBottom: 44,
         style: PLOT_STYLE,
-        x: { grid: true, label: 'Miles de toneladas' },
+        x: { grid: true, label: 'Miles de toneladas', ticks: 4, tickPadding: 6 },
         y: { label: null },
         marks: [
           Plot.barX(data.agro.puntos, {
