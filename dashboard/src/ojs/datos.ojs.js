@@ -1259,7 +1259,7 @@ export async function mountDatos() {
             }
 
             const wrap = document.createElement('div');
-            wrap.className = dimKey === 'serie' ? 'field field-wide' : 'field';
+            wrap.className = dimKey === 'serie' ? 'field field-serie' : 'field';
             const selId = renderIdx === 0 ? 'viewer-dim-select' : `viewer-dim-select-${dimKey}`;
             const lblEl = document.createElement('label');
             lblEl.htmlFor = selId;

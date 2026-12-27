@@ -26,7 +26,7 @@ function shortActividadLabel(label) {
     'Administración pública': 'Admin. pública',
     'Agricultura y ganadería': 'Agricultura y gan.',
     'Inmobiliarias y alquiler': 'Inmobiliarias',
-    'Alojamiento y comidas': 'Alojamiento y comidas',
+    'Alojamiento y comidas': 'Alojam. y comidas',
     'Actividad extractiva': 'Extractiva',
     'Electricidad y agua': 'Electricidad y agua',
     'Finanzas y seguros': 'Finanzas y seguros',
@@ -81,7 +81,7 @@ export async function mountEconomia() {
     'actividadesChart',
     '#eco-chart-actividades',
     (width) => {
-      const marginLeft = width < 400 ? Math.min(144, Math.round(width * 0.43)) : 168;
+      const marginLeft = width < 400 ? Math.min(148, Math.round(width * 0.46)) : 168;
       const marginRight = 22;
       const plotWidth = Math.max(80, width - marginLeft - marginRight);
       const xTicks = computeNumericXTicks(actMin, actMax, plotWidth, (d) => `${fmtInt(d)}%`, {

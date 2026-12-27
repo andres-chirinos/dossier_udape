@@ -244,18 +244,29 @@ export async function mountTerritorio() {
     setSelectedDepto(selectedDeptoCode === code ? null : code);
   }
 
+  function syncAmbitoTabState() {
+    if (!ambitoHost) return;
+    for (const btn of ambitoHost.querySelectorAll('button[role="tab"]')) {
+      const selected = btn.dataset.ambitoId === activeAmbito.id;
+      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      btn.setAttribute('tabindex', selected ? '0' : '-1');
+    }
+  }
+
   function renderAmbitoTabs() {
     if (!ambitoHost) return;
+    if (ambitoHost.querySelectorAll('button[role="tab"]').length === data.ambitos.length) {
+      syncAmbitoTabState();
+      return;
+    }
     ambitoHost.innerHTML = '';
     for (const amb of data.ambitos) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.role = 'tab';
       btn.id = `ter-ambito-${amb.id}`;
+      btn.dataset.ambitoId = amb.id;
       btn.className = 'tab-btn';
-      const selected = amb.id === activeAmbito.id;
-      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
-      btn.setAttribute('tabindex', selected ? '0' : '-1');
       btn.textContent = amb.label;
       btn.addEventListener('click', () => {
         if (activeAmbito.id === amb.id) return;
@@ -264,7 +275,7 @@ export async function mountTerritorio() {
         activeInd =
           indicatorById.get(amb.defaultIndicador) || indicatorsByAmbito.get(amb.id)[0];
         activeYearIdx = Math.max(0, activeInd.anios.length - 1);
-        renderAmbitoTabs();
+        syncAmbitoTabState();
         renderChips();
         syncSliderUi();
         renderVisuals();
@@ -288,7 +299,15 @@ export async function mountTerritorio() {
       });
       ambitoHost.appendChild(btn);
     }
+    syncAmbitoTabState();
     initScrollHints(ambitoHost);
+  }
+
+  function syncChipState() {
+    if (!chipHost) return;
+    for (const btn of chipHost.querySelectorAll('button.chip')) {
+      btn.setAttribute('aria-pressed', btn.dataset.indId === activeInd.id ? 'true' : 'false');
+    }
   }
 
   function renderChips() {
@@ -298,6 +317,8 @@ export async function mountTerritorio() {
     for (const ind of list) {
       const btn = document.createElement('button');
       btn.type = 'button';
+      btn.id = `ter-chip-${ind.id}`;
+      btn.dataset.indId = ind.id;
       btn.className = 'chip';
       btn.setAttribute('aria-pressed', ind.id === activeInd.id ? 'true' : 'false');
       btn.textContent = ind.label;
@@ -306,7 +327,7 @@ export async function mountTerritorio() {
         stopPlayback();
         activeInd = ind;
         activeYearIdx = Math.max(0, activeInd.anios.length - 1);
-        renderChips();
+        syncChipState();
         syncSliderUi();
         renderVisuals();
         renderDeptoTable();
@@ -789,7 +810,7 @@ export async function mountTerritorio() {
       : data.ciudades;
     const scopeLabel = selectedDeptoCode ? ` · ${deptByCode.get(selectedDeptoCode)}` : '';
     renderEditorialTable('#ter-ciudades-table', {
-      caption: `Ciudades capitales y El Alto (${data.ciudadesAnio || 2025}) · ${filtered.length} ${filtered.length === 1 ? 'ciudad' : 'ciudades'}${scopeLabel}`,
+      caption: `Ciudades capitales y El Alto (${data.ciudadesAnio || 2025}) · Líneas de pobreza (Bs/persona/mes) y visitantes de hospedaje · ${filtered.length} ${filtered.length === 1 ? 'ciudad' : 'ciudades'}${scopeLabel}`,
       initialSortKey: 'moderada',
       initialSortDir: 'descending',
       columns: [

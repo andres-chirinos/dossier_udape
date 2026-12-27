@@ -77,7 +77,10 @@ function resolveFilePath(urlPathname) {
 const server = http.createServer((req, res) => {
   const method = req.method || 'GET';
   if (method !== 'GET' && method !== 'HEAD') {
-    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(405, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+    });
     res.end('Method Not Allowed');
     return;
   }
@@ -93,7 +96,10 @@ const server = http.createServer((req, res) => {
   const filePath = resolveFilePath(reqUrl.pathname);
 
   if (!filePath) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(404, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+    });
     res.end('No encontrado');
     return;
   }
