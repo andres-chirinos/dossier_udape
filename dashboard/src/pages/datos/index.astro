@@ -20,10 +20,10 @@ import KpiStrip from '../../components/KpiStrip.astro';
     <KpiStrip
       cols={4}
       items={[
-        { label: 'Cuadros', value: '705', delta: 'Coincidencias actuales', tone: 'accent', id: 'kpi-dat-filtrados' },
-        { label: 'Registros', value: '—', delta: 'Suma de filas filtradas', id: 'kpi-dat-filas' },
-        { label: 'Estándar', value: '622', delta: 'Tablas jerárquicas', id: 'kpi-dat-std' },
-        { label: 'Contable', value: '83', delta: 'Estados con balance', id: 'kpi-dat-mod' },
+        { label: 'Cuadros', value: '705', delta: 'Catálogo completo', tone: 'accent', id: 'kpi-dat-filtrados' },
+        { label: 'Registros', value: '1.543.766', delta: 'Observaciones publicadas', id: 'kpi-dat-filas' },
+        { label: 'Subáreas', value: '25', delta: '3 áreas temáticas', id: 'kpi-dat-subareas' },
+        { label: 'Cobertura', value: '1957–2030', delta: 'Observado hasta 2026 · meta 2030', id: 'kpi-dat-cobertura' },
       ]}
     />
 
@@ -48,10 +48,6 @@ import KpiStrip from '../../components/KpiStrip.astro';
         <label for="filter-frecuencia">Frecuencia</label>
         <select id="filter-frecuencia"><option value="">Todas</option></select>
       </div>
-      <div class="field">
-        <label for="filter-tipo">Tipo</label>
-        <select id="filter-tipo"><option value="">Todos</option></select>
-      </div>
       <button type="button" id="filter-reset" class="btn">Limpiar</button>
     </section>
 
@@ -70,84 +66,95 @@ import KpiStrip from '../../components/KpiStrip.astro';
   <div id="datos-viewer-view" hidden>
     <div class="viewer-back-row">
       <a href="#" id="viewer-back-btn" class="btn">← Catálogo</a>
-      <div class="viewer-actions">
-        <a id="viewer-dl-csv" class="btn btn-primary" href="#" download>CSV limpio (UTF-8)</a>
-        <a id="viewer-dl-parquet" class="btn" href="#" download>Parquet original</a>
+      <div class="viewer-download-bar" role="group" aria-label="Descargas del cuadro">
+        <button type="button" id="viewer-dl-filtered" class="btn btn-primary">CSV filtrado</button>
+        <a id="viewer-dl-csv" class="btn" href="#" download>Descargar CSV</a>
+        <a id="viewer-dl-parquet" class="btn" href="#" download>Descargar Parquet</a>
+        <span id="viewer-dl-status" class="visually-hidden" role="status" aria-live="polite"></span>
       </div>
     </div>
 
-    <section class="card" style="margin-bottom:16px;">
-      <div class="card-header">
-        <div class="card-heading">
-          <h2 class="card-title">Visor</h2>
-          <p id="viewer-title" class="viewer-cuadro-title"></p>
+    <div class="viewer-sections">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-heading">
+            <h2 class="card-title">Visor</h2>
+            <p id="viewer-title" class="viewer-cuadro-title"></p>
+          </div>
         </div>
-      </div>
-      <div id="viewer-meta-row" class="viewer-meta-row"></div>
-      <div id="viewer-revision-callout" class="callout callout-warn" hidden></div>
-      <div id="viewer-diff-callout" class="callout callout-subtle" hidden></div>
-    </section>
+        <div id="viewer-meta-row" class="viewer-meta-row"></div>
+        <div id="viewer-revision-callout" class="callout callout-warn" hidden></div>
+        <div id="viewer-diff-callout" class="callout callout-subtle" hidden></div>
+      </section>
 
-    <section class="control-bar" aria-label="Controles de visualización">
-      <div class="field field-wide" id="viewer-table-select-wrap" hidden>
-        <label for="viewer-table-select">Tabla</label>
-        <select id="viewer-table-select"></select>
-      </div>
-      <div class="field" id="viewer-freq-wrap" hidden>
-        <label for="viewer-freq-select">Frecuencia</label>
-        <select id="viewer-freq-select"></select>
-      </div>
-      <div id="viewer-extra-dims" class="viewer-extra-dims" hidden></div>
-      <div class="field field-wide">
-        <label for="viewer-row-search">Filtrar</label>
-        <input id="viewer-row-search" type="search" placeholder="Filtrar registros visibles..." />
-      </div>
-      <label id="viewer-totales-wrap" style="display:inline-flex; align-items:center; gap:6px; min-block-size:36px; font-size:0.84rem; color:var(--ink-muted); cursor:pointer;" hidden>
-        <input type="checkbox" id="viewer-show-totals" checked />
-        <span>Mostrar totales</span>
-      </label>
-      <label id="viewer-ocultas-wrap" style="display:inline-flex; align-items:center; gap:6px; min-block-size:36px; font-size:0.84rem; color:var(--ink-muted); cursor:pointer;" hidden>
-        <input type="checkbox" id="viewer-show-hidden" />
-        <span>Incluir registros ocultos en fuente</span>
-      </label>
-    </section>
-
-    <section class="card" id="viewer-tabs">
-      <div class="tablist" role="tablist" aria-label="Vistas del cuadro">
-        <button type="button" role="tab" id="tab-grafico" class="tab-btn" aria-selected="true" tabindex="0">Gráfico</button>
-        <button type="button" role="tab" id="tab-balance" class="tab-btn" aria-selected="false" tabindex="-1" hidden>Balance</button>
-        <button type="button" role="tab" id="tab-tabla" class="tab-btn" aria-selected="false" tabindex="-1">Tabla</button>
-        <button type="button" role="tab" id="tab-notas" class="tab-btn" aria-selected="false" tabindex="-1">Notas</button>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-grafico" tabindex="0">
-        <div class="tab-panel-inner">
-          <div id="viewer-chart-host" class="chart-host"><div class="loading-state">Cargando gráfico...</div></div>
-          <p id="viewer-chart-note" class="card-footer-note"></p>
+      <section class="control-bar" style="margin-bottom:0;" aria-label="Controles de visualización">
+        <div class="field field-wide" id="viewer-table-select-wrap" hidden>
+          <label for="viewer-table-select">Tabla</label>
+          <select id="viewer-table-select"></select>
         </div>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-balance" id="panel-balance" hidden>
-        <div class="tab-panel-inner">
-          <div id="viewer-balance-host"></div>
+        <div class="field" id="viewer-freq-wrap" hidden>
+          <label for="viewer-freq-select">Frecuencia</label>
+          <select id="viewer-freq-select"></select>
         </div>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-tabla" hidden>
-        <div class="tab-panel-inner">
-          <div id="viewer-table-host"></div>
-          <div id="viewer-table-pagination" class="pagination-bar"></div>
+        <div id="viewer-extra-dims" class="viewer-extra-dims" hidden></div>
+        <div class="field field-wide">
+          <label for="viewer-row-search">Filtrar</label>
+          <input id="viewer-row-search" type="search" placeholder="Filtrar registros visibles..." />
         </div>
-      </div>
+        <label id="viewer-totales-wrap" style="display:inline-flex; align-items:center; gap:6px; min-block-size:36px; font-size:0.84rem; color:var(--ink-muted); cursor:pointer;" hidden>
+          <input type="checkbox" id="viewer-show-totals" checked />
+          <span>Mostrar totales</span>
+        </label>
+        <label id="viewer-ocultas-wrap" style="display:inline-flex; align-items:center; gap:6px; min-block-size:36px; font-size:0.84rem; color:var(--ink-muted); cursor:pointer;" hidden>
+          <input type="checkbox" id="viewer-show-hidden" />
+          <span>Incluir registros ocultos en fuente</span>
+        </label>
+      </section>
 
-      <div role="tabpanel" aria-labelledby="tab-notas" hidden>
-        <div class="tab-panel-inner">
-          <h3 class="card-title" style="margin-bottom:8px;">Contexto</h3>
-          <p id="viewer-resumen-text" style="margin:0 0 10px; color:var(--ink-muted); max-width:74ch;"></p>
-          <p id="viewer-unidad-text" style="margin:0; font-size:0.875rem; color:var(--ink); font-weight:500;"></p>
+      <section class="card" id="viewer-section-grafico">
+        <div class="card-header">
+          <div class="card-heading">
+            <h2 class="card-title">Gráfico</h2>
+            <p class="card-desc">Visualización interactiva del corte seleccionado.</p>
+          </div>
         </div>
-      </div>
-    </section>
+        <div id="viewer-chart-host" class="chart-host"><div class="loading-state">Cargando cifras...</div></div>
+        <p id="viewer-chart-note" class="card-footer-note"></p>
+      </section>
+
+      <section class="card" id="viewer-section-balance" hidden>
+        <div class="card-header">
+          <div class="card-heading">
+            <h2 class="card-title">Balance</h2>
+            <p class="card-desc">Estado pivotado por partida y periodo con sangría jerárquica.</p>
+          </div>
+        </div>
+        <div id="viewer-balance-host"></div>
+      </section>
+
+      <section class="card" id="viewer-section-tabla">
+        <div class="card-header">
+          <div class="card-heading">
+            <h2 class="card-title" id="heading-viewer-tabla">Tabla</h2>
+            <p class="card-desc" id="viewer-table-desc">Registros filtrados del corte visible.</p>
+          </div>
+        </div>
+        <div id="viewer-table-host"></div>
+        <div id="viewer-table-pagination" class="pagination-bar"></div>
+      </section>
+
+      <section class="card" id="viewer-section-notas">
+        <div class="card-header">
+          <div class="card-heading">
+            <h2 class="card-title">Notas</h2>
+            <p class="card-desc">Contexto metodológico, unidad y fuente oficial.</p>
+          </div>
+        </div>
+        <p id="viewer-resumen-text" style="margin:0; color:var(--ink-muted); max-width:74ch;"></p>
+        <p id="viewer-unidad-text" style="margin:0; font-size:0.875rem; color:var(--ink); font-weight:500;"></p>
+        <p class="card-footer-note">Fuente oficial: UDAPE (Unidad de Análisis de Políticas Sociales y Económicas).</p>
+      </section>
+    </div>
   </div>
 
   <script>

@@ -2,17 +2,20 @@ import {
   PALETTE,
   PLOT_STYLE,
   Plot,
+  computeDateTicks,
+  computeNumericXTicks,
+  computeYearTicks,
   createOjsModule,
   d3,
   defineChart,
   defineResponsiveWidth,
   esCollator,
   fetchJson,
+  fmtCompactEs,
   fmtDec,
   fmtInt,
   fmtYearMonthEs,
   getBaseUrl,
-  initTabs,
   normalizeText,
   renderEditorialTable,
   resolveDataUrl,
@@ -22,6 +25,24 @@ import {
 const CATALOG_PAGE_SIZE = 50;
 const TABLE_PAGE_SIZE = 100;
 const EMPTY_SENTINEL = '__EMPTY__';
+
+const TOTAL_LABEL_RE =
+  /^(total(\b|\s)|saldo(\b|\s)|resultado(\b|\s)|super[aá]vit|d[eé]ficit|producto interno bruto\b|pib\b|activo$|pasivo$|patrimonio$)/i;
+const SUBTOTAL_LABEL_RE =
+  /^(subtotal(\b|\s)|sub-total(\b|\s)|parcial\b|ingresos?\s+(corrientes|totales|de capital)|egresos?\s+(corrientes|totales|de capital)|gastos?\s+(corrientes|totales|de capital))/i;
+const HIERARCHY_COL_PRIORITY = [
+  'concepto',
+  'rama_actividad',
+  'actividad_economica',
+  'indicador',
+  'medida',
+  'entidad',
+  'instrumento',
+  'sector',
+  'pais',
+  'ramo',
+  'variable',
+];
 
 const PERIOD_KEYS = new Set([
   'anio',
@@ -173,7 +194,7 @@ const FRIENDLY_SLUGS = {
   e60_mas: '60 o más años',
 };
 
-const ESTANDAR_SLICE_CANDIDATES = [
+const FLAT_SLICE_CANDIDATES = [
   'serie',
   'area_geografica',
   'sexo',
@@ -221,12 +242,96 @@ function humanizeSlug(val) {
     .join(' ');
 }
 
-function cleanCellValue(colKey, rawVal, varMap, row = null, muniMap = null, conceptoRutaAmbiguous = false) {
+function isBlankDisplayValue(v) {
+  if (v === null || v === undefined) return true;
+  const s = String(v).trim();
+  return s === '' || s === '—';
+}
+
+function csvEscapeCell(val) {
+  const s = val === null || val === undefined ? '' : String(val);
+  if (/[",\n\r]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+function toRfc4180Csv(headers, dataRows) {
+  const lines = [headers.map(csvEscapeCell).join(',')];
+  for (const row of dataRows) {
+    lines.push(row.map(csvEscapeCell).join(','));
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+function triggerCsvDownload(filename, csvContent) {
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.hidden = true;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function readCuadroParam(search = window.location.search) {
+  const params = new URLSearchParams(search);
+  const direct = params.get('cuadro');
+  if (direct) return { slug: direct, needsReplace: false };
+  const alias = params.get('c');
+  if (alias) return { slug: alias, needsReplace: true };
+  return { slug: null, needsReplace: false };
+}
+
+function buildSerieLabelMap(tabla, rawRows) {
+  const map = new Map();
+  if (tabla.serieLabels && typeof tabla.serieLabels === 'object') {
+    for (const [k, v] of Object.entries(tabla.serieLabels)) {
+      if (v) map.set(String(k).trim(), String(v).trim());
+    }
+  }
+  const ranges = new Map();
+  for (const r of rawRows) {
+    const sv = String(r.serie ?? '').trim();
+    if (!sv || map.has(sv)) continue;
+    const yr = toNum(r.anio ?? r.gestion);
+    if (yr === null) continue;
+    const cur = ranges.get(sv);
+    if (!cur) ranges.set(sv, { min: yr, max: yr });
+    else {
+      if (yr < cur.min) cur.min = yr;
+      if (yr > cur.max) cur.max = yr;
+    }
+  }
+  for (const [sv, { min, max }] of ranges.entries()) {
+    const span = min === max ? `${min}` : `${min}–${max}`;
+    map.set(sv, `Serie ${sv} (${span})`);
+  }
+  return map;
+}
+
+function cleanCellValue(
+  colKey,
+  rawVal,
+  varMap,
+  row = null,
+  muniMap = null,
+  conceptoRutaAmbiguous = false,
+  serieLabelMap = null,
+) {
   if (colKey === 'concepto' && conceptoRutaAmbiguous && row?.concepto_ruta) {
     return String(row.concepto_ruta).replace(/\s*>\s*/g, ' — ').trim();
   }
   if (rawVal === null || rawVal === undefined || rawVal === '') return '';
   const str = String(rawVal).trim();
+  if (/^#{3,}$/.test(str)) return 'Sin especificar';
+  if (colKey === 'serie') {
+    if (serieLabelMap && serieLabelMap.has(str)) return serieLabelMap.get(str);
+    return /^serie\b/i.test(str) ? str : `Serie ${str}`;
+  }
   if (colKey === 'variable' && varMap && varMap.has(str)) {
     return varMap.get(str);
   }
@@ -409,8 +514,12 @@ function renderStateMessage(host, className, text) {
 
 export async function mountDatos() {
   let catalog;
+  let datosMeta = null;
   try {
-    catalog = await fetchJson('data/catalog.json');
+    [catalog, datosMeta] = await Promise.all([
+      fetchJson('data/catalog.json'),
+      fetchJson('data/views/datos.json'),
+    ]);
   } catch (err) {
     console.error(err);
     renderStateMessage(
@@ -430,7 +539,6 @@ export async function mountDatos() {
   const fSubarea = document.getElementById('filter-subarea');
   const fTerritorio = document.getElementById('filter-territorio');
   const fFrecuencia = document.getElementById('filter-frecuencia');
-  const fTipo = document.getElementById('filter-tipo');
   const fQuery = document.getElementById('filter-query');
   const fReset = document.getElementById('filter-reset');
 
@@ -471,14 +579,6 @@ export async function mountDatos() {
     [...new Set(catalog.map((c) => c.frecuencia))].sort((a, b) => esCollator.compare(a, b)).map((v) => [v, v]),
     'Todas',
   );
-  fillSelect(
-    fTipo,
-    [
-      ['Estándar', 'Estándar'],
-      ['Contable', 'Contable'],
-    ],
-    'Todos',
-  );
 
   function updateSubareaOptions() {
     const areaVal = fArea?.value || '';
@@ -498,7 +598,6 @@ export async function mountDatos() {
     if (fSubarea && params.get('subarea')) fSubarea.value = params.get('subarea');
     if (fTerritorio && params.get('territorio')) fTerritorio.value = params.get('territorio');
     if (fFrecuencia && params.get('frecuencia')) fFrecuencia.value = params.get('frecuencia');
-    if (fTipo && params.get('tipo')) fTipo.value = params.get('tipo');
     if (fQuery && params.get('q')) fQuery.value = params.get('q');
   }
 
@@ -526,7 +625,6 @@ export async function mountDatos() {
     const subVal = fSubarea?.value || '';
     const terVal = fTerritorio?.value || '';
     const freqVal = fFrecuencia?.value || '';
-    const tipoVal = fTipo?.value || '';
     const q = normalizeText(fQuery?.value || '');
 
     const filtered = catalog.filter((item) => {
@@ -534,10 +632,9 @@ export async function mountDatos() {
       if (subVal && item.subareaClave !== subVal) return false;
       if (terVal && item.territorio !== terVal) return false;
       if (freqVal && item.frecuencia !== freqVal) return false;
-      if (tipoVal && item.tipo !== tipoVal) return false;
       if (q) {
         const hay = normalizeText(
-          `${item.titulo} ${item.subtitulo || ''} ${item.area} ${item.subarea} ${item.territorio} ${item.unidad}`,
+          `${item.titulo} ${item.subtitulo || ''} ${item.area} ${item.subarea} ${item.territorio} ${item.frecuencia} ${item.unidad}`,
         );
         if (!hay.includes(q)) return false;
       }
@@ -551,14 +648,49 @@ export async function mountDatos() {
     const start = (catalogPage - 1) * CATALOG_PAGE_SIZE;
     const pageRows = sorted.slice(start, start + CATALOG_PAGE_SIZE);
 
+    const isUnfiltered = sorted.length === catalog.length;
     const kpiCount = document.getElementById('kpi-dat-filtrados');
-    if (kpiCount) kpiCount.textContent = fmtInt(sorted.length);
+    const kpiCountDelta = document.getElementById('kpi-dat-filtrados-delta');
     const kpiRows = document.getElementById('kpi-dat-filas');
-    if (kpiRows) kpiRows.textContent = fmtInt(sorted.reduce((acc, r) => acc + r.filas, 0));
-    const kpiStd = document.getElementById('kpi-dat-std');
-    if (kpiStd) kpiStd.textContent = fmtInt(sorted.filter((r) => r.tipo === 'Estándar').length);
-    const kpiMod = document.getElementById('kpi-dat-mod');
-    if (kpiMod) kpiMod.textContent = fmtInt(sorted.filter((r) => r.tipo === 'Contable').length);
+    const kpiRowsDelta = document.getElementById('kpi-dat-filas-delta');
+    const kpiSub = document.getElementById('kpi-dat-subareas');
+    const kpiSubDelta = document.getElementById('kpi-dat-subareas-delta');
+    const kpiCob = document.getElementById('kpi-dat-cobertura');
+    const kpiCobDelta = document.getElementById('kpi-dat-cobertura-delta');
+
+    if (kpiCount) kpiCount.textContent = fmtInt(isUnfiltered ? datosMeta.cuadros : sorted.length);
+    if (kpiCountDelta) {
+      kpiCountDelta.textContent = isUnfiltered
+        ? datosMeta.kpis?.[0]?.delta || 'Catálogo completo'
+        : 'Coincidencias actuales';
+    }
+    if (kpiRows) {
+      kpiRows.textContent = fmtInt(
+        isUnfiltered ? datosMeta.registros : sorted.reduce((acc, r) => acc + r.filas, 0),
+      );
+    }
+    if (kpiRowsDelta) {
+      kpiRowsDelta.textContent = isUnfiltered
+        ? datosMeta.kpis?.[1]?.delta || 'Observaciones publicadas'
+        : 'Filas del corte actual';
+    }
+    if (kpiSub) {
+      const subCount = isUnfiltered
+        ? datosMeta.subareas
+        : new Set(sorted.map((r) => r.subareaClave)).size;
+      kpiSub.textContent = fmtInt(subCount);
+    }
+    if (kpiSubDelta) {
+      kpiSubDelta.textContent = isUnfiltered
+        ? datosMeta.kpis?.[2]?.delta || '3 áreas temáticas'
+        : `De ${fmtInt(datosMeta.subareas)} subáreas`;
+    }
+    if (kpiCob) kpiCob.textContent = `${datosMeta.anioMin}–${datosMeta.anioMax}`;
+    if (kpiCobDelta) {
+      kpiCobDelta.textContent =
+        datosMeta.kpis?.[3]?.delta ||
+        `Observado hasta ${datosMeta.anioMaxObservado} · meta ${datosMeta.anioMax}`;
+    }
 
     renderEditorialTable('#datos-catalog-table', {
       caption: sorted.length
@@ -588,10 +720,18 @@ export async function mountDatos() {
               openCuadro(row.slug, true);
             });
             wrap.appendChild(a);
-            if (row.subtitulo) {
+            const subParts = [];
+            if (row.subtitulo) subParts.push(row.subtitulo);
+            if (
+              row.unidad &&
+              (!row.subtitulo || !normalizeText(row.subtitulo).includes(normalizeText(row.unidad)))
+            ) {
+              subParts.push(row.unidad);
+            }
+            if (subParts.length) {
               const sub = document.createElement('span');
               sub.className = 'cell-sub';
-              sub.textContent = row.subtitulo;
+              sub.textContent = subParts.join(' · ');
               wrap.appendChild(sub);
             }
             return wrap;
@@ -600,8 +740,8 @@ export async function mountDatos() {
         { key: 'area', label: 'Área' },
         { key: 'subarea', label: 'Subárea' },
         { key: 'territorio', label: 'Territorio' },
+        { key: 'frecuencia', label: 'Frecuencia' },
         { key: 'periodo', label: 'Periodo', nowrap: true },
-        { key: 'tipo', label: 'Tipo' },
         { key: 'filas', label: 'Filas', numeric: true, format: fmtInt },
       ],
       rows: pageRows,
@@ -713,9 +853,9 @@ export async function mountDatos() {
         cuadro.territorio,
         cuadro.frecuencia,
         cuadro.periodo,
+        cuadro.unidad,
         `${fmtInt(cuadro.filas)} filas`,
-        cuadro.tipo,
-      ]) {
+      ].filter(Boolean)) {
         const pill = document.createElement('span');
         pill.className = 'pill';
         pill.textContent = txt;
@@ -755,24 +895,28 @@ export async function mountDatos() {
       }
     }
 
-    const balanceTabBtn = document.getElementById('tab-balance');
-    const balancePanel = document.getElementById('panel-balance');
-    const isContable = cuadro.tipo === 'Contable';
-    if (balanceTabBtn) {
-      balanceTabBtn.hidden = !isContable;
+    const balanceSection = document.getElementById('viewer-section-balance');
+    const tableHeading = document.getElementById('heading-viewer-tabla');
+    const tableDesc = document.getElementById('viewer-table-desc');
+    const hasBalance = Boolean(cuadro.tieneBalance);
+    if (balanceSection) {
+      balanceSection.hidden = !hasBalance;
+    }
+    if (tableHeading) {
+      tableHeading.textContent = hasBalance ? 'Registros' : 'Tabla';
+    }
+    if (tableDesc) {
+      tableDesc.textContent = hasBalance
+        ? 'Registros individuales paginados del archivo completo.'
+        : 'Registros filtrados del corte visible.';
     }
 
+    const dlFilteredBtn = document.getElementById('viewer-dl-filtered');
+    const dlStatus = document.getElementById('viewer-dl-status');
     const dlCsv = document.getElementById('viewer-dl-csv');
     const dlPq = document.getElementById('viewer-dl-parquet');
 
     let activeTableIdx = 0;
-
-    function resetTabToDefault() {
-      const targetBtn = isContable
-        ? document.getElementById('tab-balance')
-        : document.getElementById('tab-grafico');
-      if (targetBtn) targetBtn.click();
-    }
 
     async function renderActiveTable(tableIdx) {
       const tabla = cuadro.tablas[tableIdx];
@@ -791,6 +935,11 @@ export async function mountDatos() {
         dlPq.href = resolveDataUrl(tabla.archivoParquet);
         dlPq.setAttribute('download', `${tabla.id}.parquet`);
       }
+      if (dlFilteredBtn) {
+        dlFilteredBtn.disabled = true;
+        dlFilteredBtn.onclick = null;
+      }
+      if (dlStatus) dlStatus.textContent = '';
 
       const diffNote = document.getElementById('viewer-diff-callout');
       if (diffNote) {
@@ -808,7 +957,11 @@ export async function mountDatos() {
       const balanceHost = document.getElementById('viewer-balance-host');
       renderStateMessage(chartHost, 'loading-state', 'Cargando cifras...');
       renderStateMessage(tableHost, 'loading-state', 'Cargando tabla...');
-      renderStateMessage(balanceHost, 'loading-state', 'Cargando balance...');
+      if (hasBalance) {
+        renderStateMessage(balanceHost, 'loading-state', 'Cargando balance...');
+      } else if (balanceHost) {
+        balanceHost.innerHTML = '';
+      }
 
       const needsMuniMap = tabla.columnas.some((c) => c.key === 'municipio');
       let rawRows;
@@ -824,7 +977,7 @@ export async function mountDatos() {
         const msg = 'No se pudieron cargar los datos de esta tabla. Intente nuevamente.';
         renderStateMessage(chartHost, 'empty-state', msg);
         renderStateMessage(tableHost, 'empty-state', msg);
-        renderStateMessage(balanceHost, 'empty-state', msg);
+        if (hasBalance) renderStateMessage(balanceHost, 'empty-state', msg);
         return;
       }
       if (mySeq !== renderSeq) return;
@@ -838,8 +991,9 @@ export async function mountDatos() {
       const hasTrimestre = colsSet.has('trimestre');
       const periodKey = pickPeriodKey(tabla.columnas);
       const categoryKey = pickCategoryKey(tabla.columnas, periodKey);
+      const serieLabelMap = colsSet.has('serie') ? buildSerieLabelMap(tabla, rawRows) : null;
 
-      // Detect duplicate leaf concepto under distinct concepto_ruta (77 Estándar tables incl. c03060101)
+      // Detect duplicate leaf concepto under distinct concepto_ruta (77 hierarchical tables incl. c03060101)
       let conceptoRutaAmbiguous = false;
       if (colsSet.has('concepto') && colsSet.has('concepto_ruta')) {
         const seenRutas = new Map();
@@ -856,11 +1010,19 @@ export async function mountDatos() {
       }
 
       const cellClean = (colKey, rawVal, row = null) =>
-        cleanCellValue(colKey, rawVal, varMap, row, muniMap, conceptoRutaAmbiguous);
+        cleanCellValue(
+          colKey,
+          rawVal,
+          varMap,
+          row,
+          muniMap,
+          conceptoRutaAmbiguous,
+          serieLabelMap,
+        );
 
       // Determine frequency selector mode:
       // Case A: periodo column mixes 'anual' with monthly/quarterly/other (e.g. c01020301/mensual, c01030301/flujo_caja)
-      // Case B: Estándar with es_agregado + mes/trimestre having both blank-subperiod annual totals and subperiod rows (52 tables incl. c02060101)
+      // Case B: Flat table with es_agregado + mes/trimestre having both blank-subperiod annual totals and subperiod rows (52 tables incl. c02060101)
       let freqMode = null; // null | 'periodo' | 'subperiod_agregado'
       let freqOptions = [];
       let activeFreq = null;
@@ -871,7 +1033,7 @@ export async function mountDatos() {
           freqOptions = ['anual', 'mensual', 'trimestral', 'otro'].filter((k) => classes.has(k));
           activeFreq = 'anual';
         }
-      } else if (!isContable && hasAgregado && (hasMes || hasTrimestre)) {
+      } else if (!hasBalance && hasAgregado && (hasMes || hasTrimestre)) {
         const subKey = hasMes ? 'mes' : 'trimestre';
         const hasAnnualTotals = rawRows.some((r) => !String(r[subKey] || '').trim() && parseBool(r.es_agregado));
         const hasSubRows = rawRows.some((r) => Boolean(String(r[subKey] || '').trim()));
@@ -931,7 +1093,7 @@ export async function mountDatos() {
         return rawRows.filter((r) => Boolean(String(r[subKey] || '').trim()));
       }
 
-      function sortDimOptions(entries, isContableMode) {
+      function sortDimOptions(entries, hasBalanceMode) {
         const rank = (lbl) => {
           const l = lbl.toLowerCase();
           if (l === 'total' || l === 'todos' || l === 'nacional / total' || l === 'total nacional') return 0;
@@ -939,7 +1101,7 @@ export async function mountDatos() {
           return 2;
         };
         return entries.sort((a, b) => {
-          if (isContableMode || a.raw === EMPTY_SENTINEL || b.raw === EMPTY_SENTINEL) {
+          if (hasBalanceMode || a.raw === EMPTY_SENTINEL || b.raw === EMPTY_SENTINEL) {
             const ra = rank(a.label);
             const rb = rank(b.label);
             if (ra !== rb) return ra - rb;
@@ -954,7 +1116,7 @@ export async function mountDatos() {
         activeDimKeys = [];
 
         const freqRows = getFreqFilteredRows();
-        if (isContable) {
+        if (hasBalance) {
           const extraDims = visibleCols.filter(
             (c) =>
               !PERIOD_KEYS.has(c.key) &&
@@ -1031,13 +1193,13 @@ export async function mountDatos() {
             working = working.filter((r) => (r[dimKey] ?? '') === targetRaw);
           }
         } else {
-          // Estándar mode: serie (if >1, default max), primary categoryKey, and key slice dims
+          // Flat table mode: serie (if >1, default max), primary categoryKey, and key slice dims
           const orderedKeys = [];
           if (colsSet.has('serie')) orderedKeys.push('serie');
           if (categoryKey && !orderedKeys.includes(categoryKey)) orderedKeys.push(categoryKey);
-          for (const ck of ESTANDAR_SLICE_CANDIDATES) {
+          for (const ck of FLAT_SLICE_CANDIDATES) {
             if (colsSet.has(ck) && !orderedKeys.includes(ck)) {
-              // Avoid giant municipio dropdowns in Estándar unless it's categoryKey or reasonable size
+              // Avoid giant municipio dropdowns unless it's categoryKey or reasonable size
               if (ck === 'departamento' && rawRows.length <= 20000 && !rawRows.some((r) => !String(r.departamento || '').trim())) {
                 continue;
               }
@@ -1097,7 +1259,7 @@ export async function mountDatos() {
             }
 
             const wrap = document.createElement('div');
-            wrap.className = 'field';
+            wrap.className = dimKey === 'serie' ? 'field field-wide' : 'field';
             const selId = renderIdx === 0 ? 'viewer-dim-select' : `viewer-dim-select-${dimKey}`;
             const lblEl = document.createElement('label');
             lblEl.htmlFor = selId;
@@ -1181,7 +1343,7 @@ export async function mountDatos() {
         let rowsForChart = filtered;
         let autoDeptNote = '';
         if (
-          !isContable &&
+          !hasBalance &&
           categoryKey === 'departamento' &&
           colsSet.has('municipio') &&
           !selectedDims.get('departamento') &&
@@ -1292,30 +1454,38 @@ export async function mountDatos() {
             return { buckets, counts, topLevel, maxDup };
           }
 
-          const baseCatFn = (r) =>
-            categoryKey ? cellClean(categoryKey, r[categoryKey], r) : 'Serie';
+          const baseCatFn = (r) => {
+            if (!categoryKey) return 'Serie';
+            const cleaned = cellClean(categoryKey, r[categoryKey], r);
+            if (!isBlankDisplayValue(cleaned)) return String(cleaned).trim();
+            return categoryKey === 'departamento' || categoryKey === 'area_geografica'
+              ? 'Nacional'
+              : 'Total';
+          };
           let res = buildBuckets(baseCatFn);
 
           // Zero-silent-averaging: attempt splitting by a varying secondary dimension first
           let splitLabel = '';
           if (res.maxDup > 1) {
+            const isSingleBase = res.counts.size === 1;
             for (const sd of CHART_SPLIT_PRIORITY) {
               if (sd === categoryKey || !colsSet.has(sd)) continue;
               const distinctSd = new Set(numericRows.map(({ r }) => String(r[sd] ?? '')));
               if (distinctSd.size <= 1 || distinctSd.size > 12) continue;
               const tryFn = (r) => {
-                const base = baseCatFn(r);
+                const base = String(baseCatFn(r) || '').trim();
                 const rawSv = r[sd];
-                const sv = rawSv === '' || rawSv === null || rawSv === undefined
-                  ? (sd === 'area_geografica' || sd === 'departamento' ? 'Nacional' : 'Total')
-                  : cellClean(sd, rawSv, r);
-                return distinctSd.size > 1 && base !== 'Serie' && countsSingleBase()
-                  ? sv
-                  : `${base} · ${sv}`;
+                const sv =
+                  rawSv === '' || rawSv === null || rawSv === undefined
+                    ? sd === 'area_geografica' || sd === 'departamento'
+                      ? 'Nacional'
+                      : 'Total'
+                    : String(cellClean(sd, rawSv, r) || '').trim() || 'Total';
+                if (!base || base === 'Serie' || base === sv || (isSingleBase && distinctSd.size > 1)) {
+                  return sv;
+                }
+                return `${base} · ${sv}`;
               };
-              function countsSingleBase() {
-                return res.counts.size === 1;
-              }
               const attempt = buildBuckets(tryFn);
               if (attempt.maxDup === 1 && attempt.counts.size <= 12) {
                 res = attempt;
@@ -1377,22 +1547,94 @@ export async function mountDatos() {
           const isSubAnnual = useMonthly || useQuarterly || usePeriodoSub;
           const yLabel = isAveraged ? `Promedio · ${cuadro.unidad}` : cuadro.unidad;
 
+          const xOrders = plotRows.map((r) => r.xOrder);
+          const minXOrder = xOrders.length ? Math.min(...xOrders) : 0;
+          const maxXOrder = xOrders.length ? Math.max(...xOrders) : 1;
+          const dateVals = useDateAxis
+            ? plotRows.map((r) => r.x).filter((d) => d instanceof Date && !Number.isNaN(d.getTime()))
+            : [];
+          const minDate = dateVals.length ? new Date(Math.min(...dateVals.map((d) => d.getTime()))) : null;
+          const maxDate = dateVals.length ? new Date(Math.max(...dateVals.map((d) => d.getTime()))) : null;
+          const shortDateSpan =
+            minDate && maxDate ? maxDate.getTime() - minDate.getTime() < 730 * 86_400_000 : false;
+          const intYears = !useDateAxis
+            ? [...new Set(plotRows.map((r) => Math.floor(r.xOrder)))].sort((a, b) => a - b)
+            : [];
+          const fmtSubTick = (d) => {
+            const y = Math.floor(d);
+            const m = Math.round((d - y) * 12) + 1;
+            return m >= 1 && m <= 12 ? fmtYearMonthEs(y, m) : String(y);
+          };
+
           defineChart(
             viewerOjs.main,
             'viewerPlot',
             chartHost,
-            (width) =>
-              Plot.plot({
+            (width) => {
+              const marginLeft = width < 420 ? 52 : 60;
+              const marginRight = 22;
+              const plotWidth = Math.max(80, width - marginLeft - marginRight);
+              let xConfig;
+              if (useDateAxis && minDate && maxDate) {
+                const fmtDate = (d) =>
+                  shortDateSpan
+                    ? fmtYearMonthEs(d.getUTCFullYear(), d.getUTCMonth() + 1)
+                    : String(d.getUTCFullYear());
+                xConfig = {
+                  label: 'Fecha',
+                  ticks: computeDateTicks(minDate, maxDate, plotWidth, {
+                    minSpacingPx: shortDateSpan ? 80 : 62,
+                    formatTick: fmtDate,
+                  }),
+                  tickFormat: fmtDate,
+                };
+              } else if (isSubAnnual && maxXOrder - minXOrder < 2) {
+                xConfig = {
+                  label: 'Periodo',
+                  domain:
+                    minXOrder === maxXOrder ? [minXOrder - 0.5, maxXOrder + 0.5] : [minXOrder, maxXOrder],
+                  ticks: computeNumericXTicks(
+                    minXOrder,
+                    maxXOrder === minXOrder ? minXOrder + 1 : maxXOrder,
+                    plotWidth,
+                    fmtSubTick,
+                    { minGapPx: 16, maxTicks: 5 },
+                  ),
+                  tickFormat: fmtSubTick,
+                };
+              } else {
+                const yearsForTicks = isSubAnnual
+                  ? intYears
+                  : plotRows.map((r) => Number(r.x));
+                const xTicks = computeYearTicks(yearsForTicks, plotWidth, {
+                  minSpacingPx: 50,
+                  includeLast: true,
+                });
+                const xDom =
+                  minXOrder === maxXOrder
+                    ? [minXOrder - 0.5, maxXOrder + 0.5]
+                    : undefined;
+                xConfig = {
+                  label: isSubAnnual ? 'Periodo' : 'Año',
+                  domain: xDom,
+                  ticks: xTicks,
+                  tickFormat: isSubAnnual ? (d) => String(Math.floor(d)) : 'd',
+                };
+              }
+              return Plot.plot({
                 width,
                 height: 310,
-                marginLeft: 64,
-                marginBottom: 38,
+                marginTop: 28,
+                marginLeft: width < 420 ? 52 : 60,
+                marginRight,
+                marginBottom: 40,
                 style: PLOT_STYLE,
-                x: {
-                  label: useDateAxis ? 'Fecha' : isSubAnnual ? 'Periodo' : 'Año',
-                  tickFormat: useDateAxis ? undefined : isSubAnnual ? (d) => String(Math.floor(d)) : 'd',
+                x: xConfig,
+                y: {
+                  grid: true,
+                  label: yLabel,
+                  tickFormat: (d) => (Math.abs(d) >= 1000 ? fmtCompactEs(d) : formatNumberFriendly(d)),
                 },
-                y: { grid: true, label: yLabel },
                 color: {
                   legend: topCats.length > 1,
                   range: [
@@ -1433,7 +1675,8 @@ export async function mountDatos() {
                     },
                   }),
                 ],
-              }),
+              });
+            },
             ['width'],
           );
         } else {
@@ -1452,6 +1695,9 @@ export async function mountDatos() {
             .map((x) => ({ label: x.label, valor: x.sum / x.n }))
             .sort((a, b) => b.valor - a.valor)
             .slice(0, 15);
+          const barMin = Math.min(0, ...barRows.map((r) => r.valor));
+          const barMax = Math.max(0, ...barRows.map((r) => r.valor));
+          const fmtBarX = (d) => (Math.abs(d) >= 1000 ? fmtCompactEs(d) : formatNumberFriendly(d));
           if (chartNote) {
             chartNote.textContent =
               maxDup > 1
@@ -1462,13 +1708,31 @@ export async function mountDatos() {
             viewerOjs.main,
             'viewerPlot',
             chartHost,
-            (width) =>
-              Plot.plot({
+            (width) => {
+              const marginLeft = Math.min(200, Math.round(width * 0.42));
+              const marginRight = 24;
+              const plotWidth = Math.max(80, width - marginLeft - marginRight);
+              const safeMax = barMax === barMin ? barMin + 1 : barMax;
+              const xTicks = computeNumericXTicks(barMin, safeMax, plotWidth, fmtBarX, {
+                minGapPx: 16,
+                maxTicks: 5,
+                includeZero: true,
+              });
+              return Plot.plot({
                 width,
-                height: Math.max(240, barRows.length * 24 + 50),
-                marginLeft: Math.min(200, Math.round(width * 0.42)),
+                height: Math.max(240, barRows.length * 24 + 54),
+                marginTop: 12,
+                marginLeft,
+                marginRight,
+                marginBottom: 42,
                 style: PLOT_STYLE,
-                x: { grid: true, label: maxDup > 1 ? `Promedio · ${cuadro.unidad}` : cuadro.unidad },
+                x: {
+                  grid: true,
+                  domain: [barMin, safeMax],
+                  ticks: xTicks,
+                  tickFormat: fmtBarX,
+                  label: maxDup > 1 ? `Promedio · ${cuadro.unidad}` : cuadro.unidad,
+                },
                 y: { label: null },
                 marks: [
                   Plot.barX(barRows, {
@@ -1479,24 +1743,46 @@ export async function mountDatos() {
                     tip: { format: { x: (d) => formatNumberFriendly(d) } },
                   }),
                 ],
-              }),
+              });
+            },
             ['width'],
           );
         }
       }
 
+      let activeExport = null;
+
+      function applyRowIndentation(container, rowsList, colIdx, depthKey) {
+        if (colIdx < 0) return;
+        if (!rowsList.some((r) => (Number(r[depthKey]) || 0) > 0)) return;
+        const tbodyRows = container.querySelectorAll('tbody tr');
+        rowsList.forEach((rowObj, idx) => {
+          const depth = Math.min(Math.max(0, Number(rowObj[depthKey]) || 0), 5);
+          if (depth <= 0) return;
+          const cell = tbodyRows[idx]?.cells?.[colIdx];
+          if (cell) {
+            cell.style.paddingInlineStart = `calc(12px + ${depth} * min(14px, 2.8vw))`;
+          }
+        });
+      }
+
       function renderBalanceView(filtered) {
-        if (!balanceHost || !isContable) return;
+        if (!balanceHost || !hasBalance) return;
         const hasVar = colsSet.has('variable');
         const hasVal = colsSet.has('valor');
         if (!hasVar || !hasVal) {
-          renderStateMessage(balanceHost, 'empty-state', 'Este recurso no tiene estructura pivotable por concepto.');
+          activeExport = null;
+          renderStateMessage(balanceHost, 'empty-state', 'Este recurso no tiene estructura pivotable por partida.');
           return;
         }
 
-        const periodLabels = [
-          ...new Set(filtered.map((r) => buildPeriodLabel(r, colsSet, activeFreq)).filter(Boolean)),
-        ].sort(comparePeriodLabels);
+        const nonBlankPeriods = new Set();
+        for (const r of filtered) {
+          if (isBlankDisplayValue(r.valor)) continue;
+          const p = buildPeriodLabel(r, colsSet, activeFreq);
+          if (p) nonBlankPeriods.add(p);
+        }
+        const periodLabels = [...nonBlankPeriods].sort(comparePeriodLabels);
         const shownPeriods = periodLabels.slice(-12);
         const periodSet = new Set(shownPeriods);
 
@@ -1504,7 +1790,14 @@ export async function mountDatos() {
         const varOrder = [];
         for (const v of tabla.variables) {
           if (!pivotMap.has(v.key)) {
-            pivotMap.set(v.key, { label: v.rotulo, tipo: v.tipo, vals: {}, multi: {} });
+            pivotMap.set(v.key, {
+              label: v.rotulo,
+              tipo: v.tipo,
+              nivel: Number.isInteger(v.nivel) ? v.nivel : 0,
+              esTotal: Boolean(v.esTotal),
+              vals: {},
+              multi: {},
+            });
             varOrder.push(v.key);
           }
         }
@@ -1518,6 +1811,8 @@ export async function mountDatos() {
             pivotMap.set(vk, {
               label: cellClean('variable', vk, r),
               tipo: 'Partida',
+              nivel: 0,
+              esTotal: false,
               vals: {},
               multi: {},
             });
@@ -1536,18 +1831,35 @@ export async function mountDatos() {
         const rows = varOrder
           .map((vk) => {
             const rec = pivotMap.get(vk);
-            const rowObj = { concepto: rec.label, _tipo: rec.tipo, _multi: rec.multi };
+            const rowObj = {
+              concepto: rec.label,
+              _tipo: rec.tipo,
+              _nivel: rec.nivel,
+              _esTotal: rec.esTotal,
+              _multi: rec.multi,
+            };
             let anyVal = false;
             for (const p of shownPeriods) {
               rowObj[`p_${p}`] = rec.multi[p] ? 'Múltiple' : (rec.vals[p] ?? null);
-              if (rec.multi[p] || (rec.vals[p] !== undefined && rec.vals[p] !== '')) anyVal = true;
+              if (rec.multi[p] || !isBlankDisplayValue(rec.vals[p])) anyVal = true;
             }
             return anyVal ? rowObj : null;
           })
           .filter(Boolean);
 
+        activeExport = {
+          headers: ['Partida', ...shownPeriods],
+          rows: rows.map((rowObj) => [
+            rowObj.concepto,
+            ...shownPeriods.map((p) => {
+              const v = rowObj[`p_${p}`];
+              return v === null || v === undefined ? '' : String(v);
+            }),
+          ]),
+        };
+
         const cols = [
-          { key: 'concepto', label: 'Concepto', sortable: false },
+          { key: 'concepto', label: 'Partida', sortable: false },
           ...shownPeriods.map((p) => ({
             key: `p_${p}`,
             label: p,
@@ -1563,8 +1875,8 @@ export async function mountDatos() {
           colsSet.has('inicio') && colsSet.has('fin') ? ' · Fechas de inicio de quincena' : '';
         const capText =
           periodLabels.length > shownPeriods.length
-            ? `Estado contable (${shownPeriods[0]}–${shownPeriods[shownPeriods.length - 1]}, últimos ${shownPeriods.length} de ${periodLabels.length} periodos)${biweeklyNote}. Descargue el archivo completo para ver todo el histórico.`
-            : `Estado contable (${periodCountLabel}) · ${cuadro.unidad}${biweeklyNote}`;
+            ? `Balance (${shownPeriods[0]}–${shownPeriods[shownPeriods.length - 1]}, últimos ${shownPeriods.length} de ${periodLabels.length} periodos)${biweeklyNote}. Descargue el archivo completo para ver todo el histórico.`
+            : `Balance (${periodCountLabel}) · ${cuadro.unidad}${biweeklyNote}`;
 
         const tableWrap = document.createElement('div');
         balanceHost.innerHTML = '';
@@ -1572,7 +1884,7 @@ export async function mountDatos() {
           const warn = document.createElement('div');
           warn.className = 'callout callout-warn';
           warn.style.marginBottom = '12px';
-          warn.textContent = `Se detectaron ${fmtInt(collisionCount)} registros duplicados para la misma partida y periodo. Ajuste los filtros o consulte la pestaña Tabla para ver cada registro por separado.`;
+          warn.textContent = `Se detectaron ${fmtInt(collisionCount)} registros duplicados para la misma partida y periodo. Ajuste los filtros o consulte la sección Registros para ver cada fila por separado.`;
           balanceHost.appendChild(warn);
         }
         balanceHost.appendChild(tableWrap);
@@ -1582,21 +1894,104 @@ export async function mountDatos() {
           columns: cols,
           rows,
           stickyFirstCol: true,
-          rowClassName: (r) => (r._tipo === 'Compuesta' ? 'is-total' : null),
+          rowClassName: (r) => {
+            const label = String(r.concepto || '').trim();
+            if ((r._tipo === 'Compuesta' || r._esTotal) && r._nivel === 0) return 'is-total';
+            if (r._nivel === 0 && TOTAL_LABEL_RE.test(label)) return 'is-total';
+            if (r._tipo === 'Compuesta' || r._tipo === 'Parcial' || r._esTotal) return 'is-subtotal';
+            if (SUBTOTAL_LABEL_RE.test(label)) return 'is-subtotal';
+            return null;
+          },
         });
+        applyRowIndentation(tableWrap, rows, 0, '_nivel');
       }
 
       function renderFlatTable(filtered) {
         if (!tableHost) return;
+        const rutaKey = colsSet.has('concepto_ruta')
+          ? 'concepto_ruta'
+          : [...colsSet].find((k) => k.endsWith('_ruta')) || null;
+        const hasNivelCol = colsSet.has('nivel');
+
+        const getRawDepth = (r) => {
+          if (hasNivelCol) {
+            const n = toNum(r.nivel);
+            if (n !== null) return n;
+          }
+          if (rutaKey && r[rutaKey]) {
+            const parts = String(r[rutaKey]).split('>').map((s) => s.trim()).filter(Boolean);
+            if (parts.length > 0) return parts.length - 1;
+          }
+          return 0;
+        };
+
+        // Auto-hide columns that are entirely blank / '—' across the filtered slice (short-circuit per col)
+        const nonEmptyCols = visibleCols.filter((c) =>
+          filtered.some((r) => !isBlankDisplayValue(cellClean(c.key, r[c.key], r))),
+        );
+        const displayCols = nonEmptyCols.length > 0 ? nonEmptyCols : visibleCols;
+
+        const hierColKey =
+          HIERARCHY_COL_PRIORITY.find((k) => displayCols.some((c) => c.key === k)) ||
+          displayCols.find((c) => !PERIOD_KEYS.has(c.key) && c.tipo === 'string')?.key ||
+          null;
+        const hierColIdx = hierColKey ? displayCols.findIndex((c) => c.key === hierColKey) : -1;
+
+        let minDepth = Infinity;
+        let maxDepth = -Infinity;
+        if (hasNivelCol || rutaKey) {
+          for (const r of filtered) {
+            const d = getRawDepth(r);
+            if (d < minDepth) minDepth = d;
+            if (d > maxDepth) maxDepth = d;
+          }
+        }
+        if (!Number.isFinite(minDepth)) {
+          minDepth = 0;
+          maxDepth = 0;
+        }
+        const hasDepthRange = maxDepth > minDepth;
+
+        if (!hasBalance) {
+          activeExport = {
+            headers: displayCols.map((c) => c.label),
+            rows: filtered.map((r) =>
+              displayCols.map((c) => {
+                if (c.key === 'valor') {
+                  return r.valor === null || r.valor === undefined ? '' : String(r.valor);
+                }
+                const cleaned = cellClean(c.key, r[c.key], r);
+                return cleaned === null || cleaned === undefined ? '' : String(cleaned);
+              }),
+            ),
+          };
+        }
+
         const totalPages = Math.max(1, Math.ceil(filtered.length / TABLE_PAGE_SIZE));
         if (currentPage > totalPages) currentPage = totalPages;
         const start = (currentPage - 1) * TABLE_PAGE_SIZE;
         const slice = filtered.slice(start, start + TABLE_PAGE_SIZE).map((r) => {
           const out = {};
-          for (const c of visibleCols) {
+          for (const c of displayCols) {
             out[c.key] = cellClean(c.key, r[c.key], r);
           }
-          out._isTotal = hasAgregado && parseBool(r.es_agregado);
+          const rawDepth = hasDepthRange ? getRawDepth(r) : 0;
+          const relDepth = hasDepthRange ? Math.max(0, Math.round(rawDepth - minDepth)) : 0;
+          const label = hierColKey ? String(out[hierColKey] || '').trim() : '';
+          const isAgg = hasAgregado && parseBool(r.es_agregado);
+          out._relDepth = relDepth;
+          if (isAgg) {
+            out._rowTone =
+              !hasDepthRange || relDepth === 0 || TOTAL_LABEL_RE.test(label)
+                ? 'is-total'
+                : 'is-subtotal';
+          } else if (!hasAgregado && TOTAL_LABEL_RE.test(label)) {
+            out._rowTone = 'is-total';
+          } else if (!hasAgregado && SUBTOTAL_LABEL_RE.test(label)) {
+            out._rowTone = 'is-subtotal';
+          } else {
+            out._rowTone = null;
+          }
           return out;
         });
 
@@ -1607,7 +2002,7 @@ export async function mountDatos() {
 
         renderEditorialTable(tableHost, {
           caption: captionText,
-          columns: visibleCols.map((c) => ({
+          columns: displayCols.map((c) => ({
             key: c.key,
             label: c.label,
             numeric: c.tipo === 'number' && !['anio', 'mes', 'trimestre', 'gestion'].includes(c.key),
@@ -1618,8 +2013,9 @@ export async function mountDatos() {
                 : (v) => (v === '' || v === null || v === undefined ? '—' : String(v)),
           })),
           rows: slice,
-          rowClassName: (r) => (r._isTotal ? 'is-total' : null),
+          rowClassName: (r) => r._rowTone || null,
         });
+        applyRowIndentation(tableHost, slice, hierColIdx, '_relDepth');
 
         const pagEl = document.getElementById('viewer-table-pagination');
         if (pagEl) {
@@ -1657,10 +2053,24 @@ export async function mountDatos() {
 
       function refreshAll() {
         currentPage = 1;
+        activeExport = null;
         const filtered = getFilteredRows();
         renderChartView(filtered);
-        if (isContable) renderBalanceView(filtered);
+        if (hasBalance) renderBalanceView(filtered);
         renderFlatTable(filtered);
+        if (dlFilteredBtn) {
+          const canExport = Boolean(activeExport && activeExport.rows.length > 0);
+          dlFilteredBtn.disabled = !canExport;
+          dlFilteredBtn.onclick = () => {
+            if (!activeExport || !activeExport.rows.length) return;
+            const safeId = String(tabla.id || cuadro.slug).replace(/[^a-zA-Z0-9_-]/g, '_');
+            const csv = toRfc4180Csv(activeExport.headers, activeExport.rows);
+            triggerCsvDownload(`${safeId}-filtrado.csv`, csv);
+            if (dlStatus) {
+              dlStatus.textContent = `CSV filtrado descargado (${fmtInt(activeExport.rows.length)} filas).`;
+            }
+          };
+        }
       }
 
       syncDimSelects();
@@ -1692,11 +2102,6 @@ export async function mountDatos() {
       };
     }
 
-    if (balancePanel && !isContable) {
-      balancePanel.setAttribute('hidden', '');
-    }
-
-    resetTabToDefault();
     await renderActiveTable(activeTableIdx);
   }
 
@@ -1708,7 +2113,7 @@ export async function mountDatos() {
       renderCatalog();
     });
   }
-  for (const el of [fSubarea, fTerritorio, fFrecuencia, fTipo]) {
+  for (const el of [fSubarea, fTerritorio, fFrecuencia]) {
     el?.addEventListener('change', () => {
       catalogPage = 1;
       renderCatalog();
@@ -1730,7 +2135,6 @@ export async function mountDatos() {
     if (fSubarea) fSubarea.value = '';
     if (fTerritorio) fTerritorio.value = '';
     if (fFrecuencia) fFrecuencia.value = '';
-    if (fTipo) fTipo.value = '';
     if (fQuery) fQuery.value = '';
     catalogPage = 1;
     renderCatalog();
@@ -1741,19 +2145,23 @@ export async function mountDatos() {
     showCatalog(true);
   });
 
+  async function syncViewerFromUrl() {
+    const { slug, needsReplace } = readCuadroParam(window.location.search);
+    if (slug && bySlug.has(slug)) {
+      if (needsReplace) {
+        const canonicalUrl = `${window.location.pathname}?cuadro=${encodeURIComponent(slug)}`;
+        window.history.replaceState({ cuadro: slug }, '', canonicalUrl);
+      }
+      await openCuadro(slug, false);
+    } else {
+      showCatalog(false);
+    }
+  }
+
   window.addEventListener('popstate', () => {
-    const c = new URLSearchParams(window.location.search).get('cuadro');
-    if (c && bySlug.has(c)) openCuadro(c, false);
-    else showCatalog(false);
+    syncViewerFromUrl();
   });
 
-  initTabs('#viewer-tabs');
   applyCatalogParamsFromUrl();
-
-  const initialSlug = new URLSearchParams(window.location.search).get('cuadro');
-  if (initialSlug && bySlug.has(initialSlug)) {
-    await openCuadro(initialSlug, false);
-  } else {
-    showCatalog(false);
-  }
+  await syncViewerFromUrl();
 }
