@@ -665,7 +665,7 @@
 | `c01030704` | `sector` | `string` | — | — |
 | `c01030704` | `valor` | `number` | — | — |
 | `c01030704` | `variable` | `string` | — | — |
-| `c01030801` | `anio` | `integer` | — | — |
+| `c01030801` | `anio` | `integer` | [anio.md](anio.md) | — |
 | `c01030801` | `concepto` | `string` | — | — |
 | `c01030801` | `concepto_ruta` | `string` | — | — |
 | `c01030801` | `dato_faltante` | `string` | [dato_faltante.md](dato_faltante.md) | — |
@@ -5200,7 +5200,7 @@
 | `dim_cuadros` | `actividad` | `string` | — | — |
 | `dim_cuadros` | `actualizado_en_fuente` | `string` | — | — |
 | `dim_cuadros` | `anio_final` | `string` | — | — |
-| `dim_cuadros` | `anio_inicial` | `string` | [anio.md](anio.md) | `dct:conformsTo` -> `/classifications/frecuencias.md` |
+| `dim_cuadros` | `anio_inicial` | `string` | — | — |
 | `dim_cuadros` | `area` | `string` | — | — |
 | `dim_cuadros` | `codigo` | `string` | — | — |
 | `dim_cuadros` | `desglose` | `string` | — | — |

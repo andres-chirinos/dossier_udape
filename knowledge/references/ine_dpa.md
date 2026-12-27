@@ -18,6 +18,37 @@ generated:
   by: dossier-udape-odkn/0.1.0
   at: '2026-12-27T05:30:00Z'
 x-odkn:
+  distributions:
+  - path: /references/ine-dpa/departamentos.csv
+    ref: https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/departamentos.csv
+    sha256: 8016640f22b7396859141910e6c6bf628e71185b6300d22644b6c6445d4f7eb6
+    byte_size: 582
+    media_type: text/csv
+  - path: /references/ine-dpa/provincias.csv
+    ref: https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/provincias.csv
+    sha256: bca720f88afd598e4d7c691926adaf310dee8beb3e999eaad8823c286753214b
+    byte_size: 3210
+    media_type: text/csv
+  - path: /references/ine-dpa/municipios.csv
+    ref: https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/municipios.csv
+    sha256: 3c3ed0ee6466ec8b2110f1ea8359330a65b929ee8f9be756c90c4944579d3c7a
+    byte_size: 16522
+    media_type: text/csv
+  - path: /references/ine-dpa/nombres_a_ine.csv
+    ref: https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/crosswalks/nombres_a_ine.csv
+    sha256: bf37d8b89704681472c8a39988a708e1920d45e065f22fb4f462208bd4f1280d
+    byte_size: 643
+    media_type: text/csv
+  - path: /references/ine-dpa/provincias_a_ine.csv
+    ref: https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/crosswalks/provincias_a_ine.csv
+    sha256: b62f9d6ddd15b37802ad55257f5609419cfe6a810b92ccfe11035c807b6ccfc5
+    byte_size: 5717
+    media_type: text/csv
+  - path: /references/ine-dpa/municipios_a_ine.csv
+    ref: https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/crosswalks/municipios_a_ine.csv
+    sha256: d7d633543f3ddc50fc0205296ccf7b10c73383e14b54bf0a093ed3a918e641f8
+    byte_size: 17873
+    media_type: text/csv
   relations:
   - predicate: dct:conformsTo
     ref: https://datos.bo/bundles/ine-dpa/departamentos

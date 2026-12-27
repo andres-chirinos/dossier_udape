@@ -89,8 +89,8 @@ Agrupa **8 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforon
 
 ## Cuadros incluidos (8)
 
-- `c02060101` — Ingreso de visitantes extranjeros según meses (estándar, 572 filas, nacional)
-- `c02060102` — Ingreso de visitantes extranjeros según meses (estándar, 572 filas, nacional)
+- `c02060101` — Ingreso de visitantes extranjeros según meses [numero_personas] (estándar, 572 filas, nacional)
+- `c02060102` — Ingreso de visitantes extranjeros según meses [estructura_pct] (estándar, 572 filas, nacional)
 - `c02060103` — Establecimientos de hospedaje según categoría hotelera (estándar, 510 filas, nacional)
 - `c02060104` — Camas según categoría hotelera (estándar, 510 filas, nacional)
 - `c02060105` — Habitaciones disponibles, según categoría hotelera (estándar, 510 filas, nacional)

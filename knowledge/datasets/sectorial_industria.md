@@ -69,8 +69,8 @@ Agrupa **3 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforon
 
 ## Cuadros incluidos (3)
 
-- `c02030101` — Índice del volumen físico de la industria manufacturera (INVOFIM) (estándar, 1,456 filas, nacional)
-- `c02030102` — Índice del volumen físico de la industria manufacturera (INVOFIM) (estándar, 1,381 filas, nacional)
+- `c02030101` — Índice del volumen físico de la industria manufacturera (INVOFIM) [base_1988_base_1990_100] (estándar, 1,456 filas, nacional)
+- `c02030102` — Índice del volumen físico de la industria manufacturera (INVOFIM) [variacion_pct] (estándar, 1,381 filas, nacional)
 - `c02030103` — Bolivia: base empresarial vigente según departamento (estándar, 180 filas, departamento)
 
 [^udape_dossier]: Unidad de Análisis de Políticas Sociales y Económicas (UDAPE), Dossier de Estadísticas Sociales y Económicas.

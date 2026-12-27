@@ -1,8 +1,8 @@
 ---
 type: Variable
 title: Lugar (cuadros con modelo)
-description: Columna heterogénea presente en c03040203, c03060401 y c03090105 que mezcla lugares de atención, departamentos
-  y ciudades.
+description: Columna heterogénea presente en c03040203, c03060401, c03090105 (4 recursos) que mezcla lugares de
+  atención, departamentos y ciudades.
 status: draft
 tags:
 - TLP:CLEAR
@@ -26,6 +26,6 @@ x-odkn:
 
 # Lugar (cuadros con modelo)
 
-Use llave compuesta `<codigo>|<lugar>` vía `crosswalks/lugares_a_ine.csv` para separar códigos geográficos INE de categorías no geográficas `1:0`[^mauforonda_dossier].
+Use llave compuesta `<codigo>/<recurso>|<lugar>` vía `crosswalks/lugares_a_ine.csv` para separar `c03060401/por_departamento` (2 dígitos) de `c03060401/por_ciudad` (6 dígitos) y aislar las categorías no geográficas `1:0`[^mauforonda_dossier].
 
 [^mauforonda_dossier]: Mauricio Foronda — mauforonda/dossier_udape (extracción base, licencia MIT) (https://github.com/mauforonda/dossier_udape).

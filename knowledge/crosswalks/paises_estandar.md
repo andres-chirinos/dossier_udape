@@ -28,11 +28,11 @@ x-odkn:
     standard: tableschema/datapackage
   distributions:
   - path: /crosswalks/paises_estandar.csv
-    sha256: a77b3592ff3cf25d094f8f6d78e0bc616dcacd9c2f191afeebd46ef64da1cded
+    sha256: cddb72882f8e8f5a8d64c8c651d5b0428dee5d388468148030fc59ec9cc1c665
     byte_size: 2209
     media_type: text/csv
   - path: /crosswalks/paises_estandar.parquet
-    sha256: 302a7b91d425f8f39ae432b0668398667ec836b846f755efb2904cf891caaad4
+    sha256: 6031110c61149e59215320da77645b9ebedb9bc4df3cc1e59f501ab92a6d733e
     byte_size: 2603
     media_type: application/vnd.apache.parquet
   lineage:
@@ -54,13 +54,13 @@ x-odkn:
 
 Correspondencia exhaustiva de los 44 valores de la columna pais (incluyendo errata 'Paíaes Bajos (Holanda)' y 13 bloques comerciales/residuales/totales como 1:0). [^udape_dossier] [^mauforonda_dossier].
 
-- **Total de correspondencias**: 44 (`1:0`: 13, `1:1`: 22, `N:1`: 9)
+- **Total de correspondencias**: 44 (`1:0`: 13, `1:1`: 23, `N:1`: 8)
 - **Códigos destino únicos**: 26
 - Contrato Plane 0: [paises_estandar.datapackage.yaml](paises_estandar.datapackage.yaml)
 - Tablas XKOS: [paises_estandar.csv](paises_estandar.csv) y [paises_estandar.parquet](paises_estandar.parquet)
 - Regla `1:0`: [Preservación de valores no mapeables](../rules/territorio_no_mapeable_1a0.md)
 
-Documenta la normalización de variantes históricas y la errata de origen `Paíaes Bajos (Holanda)` junto con la preservación `1:0` de bloques comerciales, reexportaciones, restos y totales.
+Documenta la normalización de variantes históricas y la errata de origen `Paíaes Bajos (Holanda)` junto con la preservación `1:0` de bloques comerciales, reexportaciones, restos y totales. `Bolivia (Reimportaciones)` → `BOL` se clasifica `1:1` por ser la única etiqueta mapeada a `BOL` en la tabla.
 
 [^udape_dossier]: UDAPE — Dossier de Estadísticas Sociales y Económicas (Bolivia) (https://dossier.udape.gob.bo/).
 [^mauforonda_dossier]: Mauricio Foronda — mauforonda/dossier_udape (extracción base, licencia MIT) (https://github.com/mauforonda/dossier_udape).

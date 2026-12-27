@@ -23,8 +23,8 @@ generated:
 Existen **12** cuadros estándar con columna `serie`: `c01050108, c01050113, c02070102, c02070103, c03020202, c03060101, c03060102, c03060103, c03060218, c03060219, c03060220, c03060301`[^mauforonda_dossier].
 
 Caso emblemático `c03060101` (pobreza y desigualdad por línea de pobreza):
-- `serie = '1'`: años `1996–2018` (`340` filas, canasta básica anterior).
-- `serie = '2'`: años `2016–2025` (`170` filas, canasta básica 2015–2016).
+- `serie = '1'`: años `1996–2018` (`323` filas con `anio` no nulo + `17` con `anio IS NULL` = `340` filas, canasta básica anterior).
+- `serie = '2'`: años `2016–2025` (`170` filas, `0` nulos, canasta básica 2015–2016).
 
 **Regla**: elija siempre una única `serie` o grafique ambas por separado; nunca concatene ni promedie series superpuestas.
 

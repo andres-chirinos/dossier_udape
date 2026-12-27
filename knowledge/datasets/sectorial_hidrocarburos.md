@@ -97,9 +97,9 @@ Agrupa **10 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforo
 
 ## Cuadros incluidos (10)
 
-- `c02020101` — Índices de cantidad, precio y valor del sector hidrocarburos (estándar, 924 filas, nacional)
-- `c02020102` — Índices de cantidad, precio y valor del sector hidrocarburos (estándar, 884 filas, nacional)
-- `c02020103` — Índices de cantidad, precio y valor del sector hidrocarburos (estándar, 896 filas, nacional)
+- `c02020101` — Índices de cantidad, precio y valor del sector hidrocarburos [base_1988_base_1990] (estándar, 924 filas, nacional)
+- `c02020102` — Índices de cantidad, precio y valor del sector hidrocarburos [variacion_porcentual_similar_periodo_ano_anterior_base_1988] (estándar, 884 filas, nacional)
+- `c02020103` — Índices de cantidad, precio y valor del sector hidrocarburos [variacion_pct_base_1988] (estándar, 896 filas, nacional)
 - `c02020104` — Comercialización mensual de derivados de petróleo (estándar, 2,574 filas, nacional)
 - `c02020105` — Petróleo: liquidación de regalías y participaciones (estándar, 384 filas, departamento)
 - `c02020106` — Gas natural: liquidación de regalías y participaciones (estándar, 377 filas, departamento)

@@ -30,7 +30,7 @@ executor:
 
 # Resumen de cuadros y filas por subárea (DuckDB)
 
-Lee `datasets/dim_cuadros.csv` en modo texto (`all_varchar=true`) para preservar códigos y vacíos antes de agregar[^mauforonda_dossier].
+Ejecutar con DuckDB desde `knowledge/` enlazando `$dim_cuadros_csv = 'datasets/dim_cuadros.csv'` en modo texto (`all_varchar=true`) para preservar códigos y vacíos antes de agregar[^mauforonda_dossier].
 
 # Computation
 
@@ -41,7 +41,7 @@ SELECT
   COUNT(*) AS cuadros,
   SUM(CAST(filas AS BIGINT)) AS filas_totales,
   SUM(CASE WHEN revisar = 'si' THEN 1 ELSE 0 END) AS cuadros_revisar
-FROM read_csv('datasets/dim_cuadros.csv', header=true, all_varchar=true)
+FROM read_csv($dim_cuadros_csv, header=true, all_varchar=true)
 GROUP BY area, subarea
 ORDER BY area, subarea;
 ```

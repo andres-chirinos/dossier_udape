@@ -40,7 +40,7 @@ graph LR
   VAR --> CL["7 clasificaciones (CSV/Parquet)"]
   VAR --> CW["6 crosswalks XKOS (1:0)"]
   CW --> REF["references/ine-dpa (commit 8830db2)"]
-  SUB --> R["8 reglas de calidad"]
+  SUB --> R["9 reglas de calidad"]
   CL --> CP["3 cómputos DuckDB"]
 ```
 
@@ -51,7 +51,7 @@ graph LR
 - [Crosswalks XKOS](crosswalks/index.md) — 6 tablas de correspondencia con cobertura 100 % y preservación `1:0`.
 - [Variables Contract-First](variables/index.md) — 14 variables enlazadas a contratos Plane 0 (`#recurso/campo`).
 - [Conceptos](concepts/index.md) — 6 definiciones de dominio.
-- [Reglas de calidad](rules/index.md) — 8 reglas explícitas (`c01060802`, `es_agregado`, `oculta_en_fuente`, `x-identidades`, `serie`, duplicados, `1:0`, países).
+- [Reglas de calidad](rules/index.md) — 9 reglas explícitas (`c01060802`, `es_agregado`, `oculta_en_fuente`, `x-identidades`, `serie`, duplicados, `1:0`, normalización municipal, países).
 - [Cómputos DuckDB](computations/index.md) — 3 consultas de referencia (`all_varchar=true`, `LEFT JOIN`).
 - [Referencias](references/index.md) — Instantáneas fijadas de `datos-bo/ine-dpa` normalizadas a LF.
 - [Bitácora](log.md) — Registro cronológico del paquete.

@@ -65,7 +65,7 @@ x-odkn:
 
 # Gasto Social (`social/gasto_social`)
 
-Agrupa **4 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **3** cuadros jerárquicos estándar y **1** cuadros con modelo contable, con **2,278 filas** en **4 archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
+Agrupa **4 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **3** cuadros jerárquicos estándar y **1** cuadro con modelo contable, con **2,278 filas** en **4 archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
 
 - Contrato Plane 0 (esquemas de todos los recursos): [social_gasto_social.datapackage.yaml](social_gasto_social.datapackage.yaml)
 - Catálogo maestro: [dim_cuadros](dim_cuadros.md)

@@ -2,7 +2,7 @@ source_code,target_code,valid_from,valid_to,cardinality,rule_ref
 Alemania,DEU,2012-01-01,,1:1,
 Argentina,ARG,2012-01-01,,1:1,
 Australia,AUS,2012-01-01,,1:1,
-Bolivia (Reimportaciones),BOL,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Bolivia (Reimportaciones),BOL,2012-01-01,,1:1,/rules/normalizacion_paises.md
 Brasil,BRA,2012-01-01,,1:1,
 Bélgica,BEL,2012-01-01,,1:1,
 COMUNIDAD ANDINA,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md

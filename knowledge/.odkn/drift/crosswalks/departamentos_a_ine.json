@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T05:37:23Z",
+  "checked_at": "2026-12-27T05:30:00Z",
   "concept_id": "crosswalks/departamentos_a_ine",
   "distributions": [
     {
@@ -13,7 +13,7 @@
             "status": "pass"
           }
         ],
-        "profiled_at": "2026-12-27T05:37:23Z",
+        "profiled_at": "2026-12-27T05:30:00Z",
         "row_count": 24
       },
       "target_ref": "crosswalks/departamentos_a_ine.csv",

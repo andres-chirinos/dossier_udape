@@ -1,7 +1,8 @@
 ---
 type: Classification
 title: Niveles territoriales del catálogo
-description: Los 5 niveles de granularidad territorial declarados en datos/catalogo.csv.
+description: Los 5 niveles de granularidad territorial declarados en datos/catalogo.csv (normaliza la etiqueta bruta
+  'país' → pais).
 status: draft
 tags:
 - TLP:CLEAR
@@ -50,7 +51,7 @@ x-odkn:
 
 # Niveles territoriales del catálogo
 
-Los 5 niveles de granularidad territorial declarados en datos/catalogo.csv. (5 filas, vigencia semiabierta `[valid_from, valid_to)`) [^udape_dossier] [^mauforonda_dossier].
+Los 5 niveles de granularidad territorial declarados en datos/catalogo.csv (normaliza la etiqueta bruta 'país' → pais). (5 filas, vigencia semiabierta `[valid_from, valid_to)`) [^udape_dossier] [^mauforonda_dossier].
 
 - Contrato Plane 0: [territorios.datapackage.yaml](territorios.datapackage.yaml)
 - Datos tabulares: [territorios.csv](territorios.csv) y [territorios.parquet](territorios.parquet)

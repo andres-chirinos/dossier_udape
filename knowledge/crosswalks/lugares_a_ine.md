@@ -1,8 +1,9 @@
 ---
 type: Crosswalk
 title: Crosswalk de columna lugar (modelos) a INE-DPA
-description: Correspondencia exhaustiva de los 31 pares (codigo, lugar) de los cuadros con modelo c03040203, c03060401
-  y c03090105 hacia departamentos/ciudades INE o 1:0.
+description: Correspondencia exhaustiva de los 40 pares (<codigo>/<recurso>|<lugar>) en 4 recursos de los cuadros
+  c03040203, c03060401, c03090105 hacia departamentos (2 dígitos), ciudades capitales/El Alto (6 dígitos) o 1:0
+  (11 filas).
 status: draft
 tags:
 - TLP:CLEAR
@@ -31,12 +32,12 @@ x-odkn:
     standard: tableschema/datapackage
   distributions:
   - path: /crosswalks/lugares_a_ine.csv
-    sha256: 3398e8a9080ddd8472ea0eedaf14b0014b8b7ee99bf567fa6a91580afd417c48
-    byte_size: 1566
+    sha256: fc778441b5b91548e27232c0708ac3adc542e19bab75996fc62e080434433141
+    byte_size: 2502
     media_type: text/csv
   - path: /crosswalks/lugares_a_ine.parquet
-    sha256: 5db085a58bc90a0e45a5787ceba64a4410c4281473af767b0ac450446c44f174
-    byte_size: 2275
+    sha256: b0ef5dcf8b39d407ca4453b470a8fbeceaf8b1487d18d80907475b3ccbeafe71
+    byte_size: 2476
     media_type: application/vnd.apache.parquet
   lineage:
   - relation: prov:used
@@ -57,15 +58,15 @@ x-odkn:
 
 # Crosswalk de columna lugar (modelos) a INE-DPA
 
-Correspondencia exhaustiva de los 31 pares (codigo, lugar) de los cuadros con modelo c03040203, c03060401 y c03090105 hacia departamentos/ciudades INE o 1:0. [^udape_dossier] [^mauforonda_dossier] [^datos_bo_ine_dpa].
+Correspondencia exhaustiva de los 40 pares (<codigo>/<recurso>|<lugar>) en 4 recursos de los cuadros c03040203, c03060401, c03090105 hacia departamentos (2 dígitos), ciudades capitales/El Alto (6 dígitos) o 1:0 (11 filas). [^udape_dossier] [^mauforonda_dossier] [^datos_bo_ine_dpa].
 
-- **Total de correspondencias**: 31 (`1:0`: 9, `1:1`: 4, `N:1`: 18)
-- **Códigos destino únicos**: 13
+- **Total de correspondencias**: 40 (`1:0`: 11, `1:1`: 9, `N:1`: 20)
+- **Códigos destino únicos**: 19
 - Contrato Plane 0: [lugares_a_ine.datapackage.yaml](lugares_a_ine.datapackage.yaml)
 - Tablas XKOS: [lugares_a_ine.csv](lugares_a_ine.csv) y [lugares_a_ine.parquet](lugares_a_ine.parquet)
 - Regla `1:0`: [Preservación de valores no mapeables](../rules/territorio_no_mapeable_1a0.md)
 
-Usa llave compuesta `<codigo>|<lugar>`. Mapea departamentos `snake_case` a códigos de 2 dígitos, `cobija`/`el_alto`/`sucre`/`trinidad` a códigos de 6 dígitos y preserva `1:0` para `consultorio`, `domicilio`, `total`, `resto_urbano`, `rural`, `urbana`, `bolivia` y `exterior`.
+Usa llave compuesta `<codigo>/<recurso>|<lugar>` para evitar colisiones entre `c03060401/por_departamento` (departamentos de 2 dígitos + `el_alto` → `020105`) y `c03060401/por_ciudad` (10 ciudades de 6 dígitos: `cobija` `090101`, `cochabamba` `030101`, `el_alto` `020105`, `la_paz` `020101`, `oruro` `040101`, `potosi` `050101`, `santa_cruz` `070101`, `sucre` `010101`, `tarija` `060101`, `trinidad` `080101`). Preserva `1:0` para `consultorio`, `domicilio`, `total`, `resto_urbano`, `rural`, `urbana`, `bolivia` y `exterior`.
 
 [^udape_dossier]: UDAPE — Dossier de Estadísticas Sociales y Económicas (Bolivia) (https://dossier.udape.gob.bo/).
 [^mauforonda_dossier]: Mauricio Foronda — mauforonda/dossier_udape (extracción base, licencia MIT) (https://github.com/mauforonda/dossier_udape).

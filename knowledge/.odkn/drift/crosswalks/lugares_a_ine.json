@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-27T05:37:23Z",
+  "checked_at": "2026-12-27T05:30:00Z",
   "concept_id": "crosswalks/lugares_a_ine",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 1566,
+        "byte_size": 2502,
         "checks": [
           {
             "affected_count": 0,
@@ -13,11 +13,11 @@
             "status": "pass"
           }
         ],
-        "profiled_at": "2026-12-27T05:37:23Z",
-        "row_count": 31
+        "profiled_at": "2026-12-27T05:30:00Z",
+        "row_count": 40
       },
       "target_ref": "crosswalks/lugares_a_ine.csv",
-      "target_sha256": "3398e8a9080ddd8472ea0eedaf14b0014b8b7ee99bf567fa6a91580afd417c48"
+      "target_sha256": "fc778441b5b91548e27232c0708ac3adc542e19bab75996fc62e080434433141"
     }
   ],
   "evidence_class": "observed_attestation",

@@ -253,9 +253,9 @@ Agrupa **47 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforo
 
 - `c01030101` — Operaciones consolidadas del sector público no financiero (modelo, 900 filas, nacional)
 - `c01030102` — Operaciones consolidadas del gobierno general (modelo, 2,928 filas, nacional)
-- `c01030103` — Operaciones del tesoro general de la nación (modelo, 1,667 filas, nacional)
+- `c01030103` — Operaciones del tesoro general de la nación [millones_bs__1990_2025] (modelo, 1,667 filas, nacional)
 - `c01030104` — Operaciones de la administradora boliviana de carreteras (modelo, 1,565 filas, nacional)
-- `c01030105` — Operaciones del tesoro general de la nación (modelo, 1,667 filas, nacional)
+- `c01030105` — Operaciones del tesoro general de la nación [copia_de_c01030103] (modelo, 1,667 filas, nacional)
 - `c01030106` — Operaciones de gobiernos autónomos municipales (modelo, 1,732 filas, nacional)
 - `c01030107` — Operaciones de gobiernos autónomos departamentales (modelo, 1,662 filas, nacional)
 - `c01030108` — Operaciones de seguridad social (modelo, 1,599 filas, nacional)

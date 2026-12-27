@@ -76,8 +76,8 @@ Agrupa **4 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforon
 ## Cuadros incluidos (4)
 
 - `c02010101` — Índice de cantidad, precio y valor del consumo de energía eléctrica (estándar, 678 filas, nacional)
-- `c02010102` — Índice de cantidad, precio y valor de consumo de energía eléctrica (estándar, 675 filas, nacional)
-- `c02010103` — Índice de cantidad, precio y valor de consumo de energía eléctrica (estándar, 663 filas, nacional)
+- `c02010102` — Índice de cantidad, precio y valor de consumo de energía eléctrica [variacion_porcentual_similar_periodo_ano_anterior_base_1988] (estándar, 675 filas, nacional)
+- `c02010103` — Índice de cantidad, precio y valor de consumo de energía eléctrica [variacion_pct_base_1988_100] (estándar, 663 filas, nacional)
 - `c02010104` — Ventas totales de electricidad a consumidor final (estándar, 2,256 filas, nacional)
 
 [^udape_dossier]: Unidad de Análisis de Políticas Sociales y Económicas (UDAPE), Dossier de Estadísticas Sociales y Económicas.

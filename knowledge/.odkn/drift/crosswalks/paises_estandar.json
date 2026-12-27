@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T05:37:23Z",
+  "checked_at": "2026-12-27T05:30:00Z",
   "concept_id": "crosswalks/paises_estandar",
   "distributions": [
     {
@@ -13,11 +13,11 @@
             "status": "pass"
           }
         ],
-        "profiled_at": "2026-12-27T05:37:23Z",
+        "profiled_at": "2026-12-27T05:30:00Z",
         "row_count": 44
       },
       "target_ref": "crosswalks/paises_estandar.csv",
-      "target_sha256": "a77b3592ff3cf25d094f8f6d78e0bc616dcacd9c2f191afeebd46ef64da1cded"
+      "target_sha256": "cddb72882f8e8f5a8d64c8c651d5b0428dee5d388468148030fc59ec9cc1c665"
     }
   ],
   "evidence_class": "observed_attestation",

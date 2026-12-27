@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-27T05:37:23Z",
+  "checked_at": "2026-12-27T05:30:00Z",
   "concept_id": "classifications/territorios",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 204,
-        "profiled_at": "2026-12-27T05:37:23Z",
+        "profiled_at": "2026-12-27T05:30:00Z",
         "row_count": 5
       },
       "target_ref": "classifications/territorios.csv",

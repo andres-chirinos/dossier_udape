@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-27T05:37:23Z",
+  "checked_at": "2026-12-27T05:30:00Z",
   "concept_id": "crosswalks/municipios_a_ine",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 41611,
+        "byte_size": 45343,
         "checks": [
           {
             "affected_count": 0,
@@ -13,11 +13,11 @@
             "status": "pass"
           }
         ],
-        "profiled_at": "2026-12-27T05:37:23Z",
+        "profiled_at": "2026-12-27T05:30:00Z",
         "row_count": 914
       },
       "target_ref": "crosswalks/municipios_a_ine.csv",
-      "target_sha256": "f98177cda561c46e0d4587b18bf2b3177c320b8d84abf6b3e220a5200fdf46e9"
+      "target_sha256": "072500ec007b1261447aca30842aa80028ff60bc879aa426564a972db62ee61e"
     }
   ],
   "evidence_class": "observed_attestation",

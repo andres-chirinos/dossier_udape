@@ -35,18 +35,18 @@ executor:
 
 # Cruce municipal compuesto UDAPE a INE-DPA preservando 1:0
 
-Usa `all_varchar=true` para preservar códigos de 6 dígitos (`010101`–`090503`), resuelve los 9 homónimos mediante llave compuesta y conserva las 14 filas `1:0` con `LEFT JOIN`[^datos_bo_ine_dpa][^mauforonda_dossier].
+Ejecutar con DuckDB desde `knowledge/` enlazando `$crosswalk_csv = 'crosswalks/municipios_a_ine.csv'` y `$ine_mun_csv = 'classifications/ine_dpa_municipios.csv'`. Usa `all_varchar=true` para preservar códigos de 6 dígitos (`010101`–`090503`), resuelve los 9 homónimos mediante llave compuesta y conserva las 14 filas `1:0` con `LEFT JOIN`[^datos_bo_ine_dpa][^mauforonda_dossier].
 
 # Computation
 
 ```sql
 WITH cw AS (
   SELECT source_code, target_code, cardinality
-  FROM read_csv('crosswalks/municipios_a_ine.csv', header=true, all_varchar=true)
+  FROM read_csv($crosswalk_csv, header=true, all_varchar=true)
 ),
 dpa AS (
   SELECT codigo_ine, municipio, provincia, departamento
-  FROM read_csv('classifications/ine_dpa_municipios.csv', header=true, all_varchar=true)
+  FROM read_csv($ine_mun_csv, header=true, all_varchar=true)
 )
 SELECT
   cw.source_code,

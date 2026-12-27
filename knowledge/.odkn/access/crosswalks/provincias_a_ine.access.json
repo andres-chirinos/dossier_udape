@@ -16,7 +16,7 @@
       "distribution_ref": "crosswalks/provincias_a_ine.parquet",
       "contract_ref": "crosswalks/provincias_a_ine.datapackage.yaml",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 4498
+      "max_bytes_hint": 4497
     }
   ]
 }

@@ -149,7 +149,7 @@ x-odkn:
 
 # Demografía (`social/demografia`)
 
-Agrupa **23 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **22** cuadros jerárquicos estándar y **1** cuadros con modelo contable, con **39,931 filas** en **24 archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
+Agrupa **23 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **22** cuadros jerárquicos estándar y **1** cuadro con modelo contable, con **39,931 filas** en **24 archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
 
 - Contrato Plane 0 (esquemas de todos los recursos): [social_demografia.datapackage.yaml](social_demografia.datapackage.yaml)
 - Catálogo maestro: [dim_cuadros](dim_cuadros.md)

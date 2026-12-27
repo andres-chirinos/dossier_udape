@@ -97,9 +97,9 @@ Agrupa **9 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforon
 
 - `c03050101` — Distribución de viviendas por área geográfica, según disponibilidad de servicios básicos (estándar, 3,489 filas, nacional)
 - `c03050102` — Distribución de viviendas según tipo, tenencia y materiales de construcción más utilizados, por año y área geográfica (estándar, 2,940 filas, nacional)
-- `c03050103` — Consumo de agua potable, según departamento y tipo de servicio (estándar, 1,430 filas, departamento)
-- `c03050104` — Consumo de agua potable, según departamento y tipo de servicio (estándar, 1,430 filas, departamento)
-- `c03050105` — Consumo de agua potable, según departamento y tipo de servicio (estándar, 1,394 filas, departamento)
+- `c03050103` — Consumo de agua potable, según departamento y tipo de servicio [miles_metros_cubicos] (estándar, 1,430 filas, departamento)
+- `c03050104` — Consumo de agua potable, según departamento y tipo de servicio [estructura_pct] (estándar, 1,430 filas, departamento)
+- `c03050105` — Consumo de agua potable, según departamento y tipo de servicio [variacion_pct] (estándar, 1,394 filas, departamento)
 - `c03050106` — Hogares y déficit habitacional según área geográfica (estándar, 216 filas, nacional)
 - `c03050107` — Número de viviendas concluidas, por tipo de intervención (estándar, 540 filas, departamento)
 - `c03050108` — Ejecución financiera en viviendas, por tipo de intervención (estándar, 513 filas, departamento)

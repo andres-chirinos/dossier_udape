@@ -1,8 +1,9 @@
 ---
 type: Classification
 title: Frecuencias temporales
-description: Periodicidades presentes en catalogo.csv (incluyendo sin_frecuencia para los 5 cuadros atemporales
-  o de corte único).
+description: Periodicidades presentes en catalogo.csv (incluyendo sin_frecuencia para los 5 cuadros sin frecuencia
+  declarada). Normaliza '' → sin_frecuencia y espacios a '_' ('anual y trimestral' → anual_y_trimestral, 'por periodos
+  de dos semanas' → por_periodos_de_dos_semanas).
 status: draft
 tags:
 - TLP:CLEAR
@@ -48,7 +49,7 @@ x-odkn:
 
 # Frecuencias temporales
 
-Periodicidades presentes en catalogo.csv (incluyendo sin_frecuencia para los 5 cuadros atemporales o de corte único). (6 filas, vigencia semiabierta `[valid_from, valid_to)`) [^udape_dossier] [^mauforonda_dossier].
+Periodicidades presentes en catalogo.csv (incluyendo sin_frecuencia para los 5 cuadros sin frecuencia declarada). Normaliza '' → sin_frecuencia y espacios a '_' ('anual y trimestral' → anual_y_trimestral, 'por periodos de dos semanas' → por_periodos_de_dos_semanas). (6 filas, vigencia semiabierta `[valid_from, valid_to)`) [^udape_dossier] [^mauforonda_dossier].
 
 - Contrato Plane 0: [frecuencias.datapackage.yaml](frecuencias.datapackage.yaml)
 - Datos tabulares: [frecuencias.csv](frecuencias.csv) y [frecuencias.parquet](frecuencias.parquet)

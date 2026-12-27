@@ -3,13 +3,13 @@ source_code,target_code,valid_from,valid_to,cardinality,rule_ref
 |Oruro,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
 |Potosí,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
 |Tarija,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
-Beni|AIOC Territorio Indígena Multiétnico,080901,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Beni|AIOC Territorio Indígena Multiétnico,080901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Beni|Baures,080802,2012-01-01,,N:1,
 Beni|Exaltación,080402,2012-01-01,,N:1,
 Beni|Guayaramerin,080202,2012-01-01,,N:1,
 Beni|Guayaramerín,080202,2012-01-01,,N:1,
 Beni|Huacaraje,080803,2012-01-01,,N:1,
-Beni|Huaracaje,080803,2012-01-01,,N:1,
+Beni|Huaracaje,080803,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Beni|LORETO,080601,2012-01-01,,N:1,
 Beni|Loreto,080601,2012-01-01,,N:1,
 Beni|MAGDALENA,080801,2012-01-01,,N:1,
@@ -31,20 +31,20 @@ Beni|San Joaquín,080701,2012-01-01,,N:1,
 Beni|San Ramón,080702,2012-01-01,,N:1,
 Beni|Santa Ana,080401,2012-01-01,,N:1,
 Beni|Santa Rosa,080303,2012-01-01,,N:1,
-Beni|TIOC Territorio Indígena Multiétnico,080901,2012-01-01,,N:1,
+Beni|TIOC Territorio Indígena Multiétnico,080901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Beni|TRINIDAD,080101,2012-01-01,,N:1,
 Beni|Territorio Indígena Multiétnico,080901,2012-01-01,,N:1,
 Beni|Trinidad,080101,2012-01-01,,N:1,
-Chuquisaca|AIOC Huacaya,011002,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Chuquisaca|AIOC Huacaya,011002,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Chuquisaca|Alcala,010404,2012-01-01,,N:1,
 Chuquisaca|Alcalá,010404,2012-01-01,,N:1,
 Chuquisaca|Azurduy,010201,2012-01-01,,N:1,
 Chuquisaca|CULPINA,010902,2012-01-01,,N:1,
 Chuquisaca|Camargo,010701,2012-01-01,,N:1,
-Chuquisaca|Camataqui (C. Villa Abecia),010901,2012-01-01,,N:1,
+Chuquisaca|Camataqui (C. Villa Abecia),010901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Chuquisaca|Culpina,010902,2012-01-01,,N:1,
 Chuquisaca|El Villar,010405,2012-01-01,,N:1,
-Chuquisaca|Guaraní Chaqueño de Huacaya,011002,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Chuquisaca|Guaraní Chaqueño de Huacaya,011002,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Chuquisaca|Huacareta,010502,2012-01-01,,N:1,
 Chuquisaca|Icla,010304,2012-01-01,,N:1,
 Chuquisaca|Incahuasi,010703,2012-01-01,,N:1,
@@ -62,7 +62,7 @@ Chuquisaca|SUCRE,010101,2012-01-01,,N:1,
 Chuquisaca|San Lucas,010702,2012-01-01,,N:1,
 Chuquisaca|Sopachuy,010403,2012-01-01,,N:1,
 Chuquisaca|Sucre,010101,2012-01-01,,N:1,
-Chuquisaca|TIOC Huacaya (Villa de Huacaya),011002,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Chuquisaca|TIOC Huacaya (Villa de Huacaya),011002,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Chuquisaca|Tarabuco,010601,2012-01-01,,N:1,
 Chuquisaca|Tarvita,010202,2012-01-01,,N:1,
 Chuquisaca|Tomina,010402,2012-01-01,,N:1,
@@ -71,17 +71,17 @@ Chuquisaca|Villa Abecia,010901,2012-01-01,,N:1,
 Chuquisaca|Villa Charcas,010704,2012-01-01,,N:1,
 Chuquisaca|Villa Serrano,010801,2012-01-01,,N:1,
 Chuquisaca|Villa Vaca Guzmán,011001,2012-01-01,,N:1,
-Chuquisaca|Villa Vaca Guzmán (Muyupampa),011001,2012-01-01,,N:1,
+Chuquisaca|Villa Vaca Guzmán (Muyupampa),011001,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Chuquisaca|YOTALA,010102,2012-01-01,,N:1,
 Chuquisaca|Yamparaez,010602,2012-01-01,,N:1,
 Chuquisaca|Yamparáez,010602,2012-01-01,,N:1,
 Chuquisaca|Yotala,010102,2012-01-01,,N:1,
 Chuquisaca|Zudáñez,010301,2012-01-01,,N:1,
-Cochabamba|AIOC Raqaypampa,031304,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Cochabamba|AIOC Raqaypampa,031304,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|AIQUILE,030201,2012-01-01,,N:1,
-Cochabamba|ANZALDO (C. VILLA DE ANZALDO),030402,2012-01-01,,N:1,
+Cochabamba|ANZALDO (C. VILLA DE ANZALDO),030402,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|ARBIETO,030403,2012-01-01,,N:1,
-Cochabamba|AYOPAYA (C. V. DE INDEPENDENCIA),030301,2012-01-01,,N:1,
+Cochabamba|AYOPAYA (C. V. DE INDEPENDENCIA),030301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|Aiquile,030201,2012-01-01,,N:1,
 Cochabamba|Alalay,031303,2012-01-01,,N:1,
 Cochabamba|Anzaldo,030402,2012-01-01,,N:1,
@@ -97,7 +97,7 @@ Cochabamba|COCAPATA,030303,2012-01-01,,N:1,
 Cochabamba|COCHABAMBA,030101,2012-01-01,,N:1,
 Cochabamba|COLCAPIRHUA,030905,2012-01-01,,N:1,
 Cochabamba|COLOMI,031002,2012-01-01,,N:1,
-Cochabamba|CUCHUMUELA (C. VILLA G. VILLARROEL),031405,2012-01-01,,N:1,
+Cochabamba|CUCHUMUELA (C. VILLA G. VILLARROEL),031405,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|Capinota,030701,2012-01-01,,N:1,
 Cochabamba|Chimore,031204,2012-01-01,,N:1,
 Cochabamba|Chimoré,031204,2012-01-01,,N:1,
@@ -114,7 +114,7 @@ Cochabamba|Morochata,030302,2012-01-01,,N:1,
 Cochabamba|OMEREQUE,030203,2012-01-01,,N:1,
 Cochabamba|Omereque,030203,2012-01-01,,N:1,
 Cochabamba|PASORAPA,030202,2012-01-01,,N:1,
-Cochabamba|PUNATA (C. VILLA DE PUNATA),031401,2012-01-01,,N:1,
+Cochabamba|PUNATA (C. VILLA DE PUNATA),031401,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|Pasorapa,030202,2012-01-01,,N:1,
 Cochabamba|Pocona,031203,2012-01-01,,N:1,
 Cochabamba|Pojo,031202,2012-01-01,,N:1,
@@ -125,7 +125,7 @@ Cochabamba|Quillacollo,030901,2012-01-01,,N:1,
 Cochabamba|Raqaypampa,031304,2012-01-01,,N:1,
 Cochabamba|SACABA,031001,2012-01-01,,N:1,
 Cochabamba|SACABAMBA,030404,2012-01-01,,N:1,
-Cochabamba|SAN BENITO (C. V. J. Q. MENDOZA),031403,2012-01-01,,N:1,
+Cochabamba|SAN BENITO (C. V. J. Q. MENDOZA),031403,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|SANTIVAÑEZ,030702,2012-01-01,,N:1,
 Cochabamba|SHINAHOTA,031602,2012-01-01,,N:1,
 Cochabamba|SICAYA,030703,2012-01-01,,N:1,
@@ -133,7 +133,7 @@ Cochabamba|SIPE SIPE,030902,2012-01-01,,N:1,
 Cochabamba|Sacaba,031001,2012-01-01,,N:1,
 Cochabamba|Sacabamba,030404,2012-01-01,,N:1,
 Cochabamba|San Benito,031403,2012-01-01,,N:1,
-Cochabamba|Santibáñez,030702,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Cochabamba|Santibáñez,030702,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|Santivañez,030702,2012-01-01,,N:1,
 Cochabamba|Santiváñez,030702,2012-01-01,,N:1,
 Cochabamba|Shinahota,031602,2012-01-01,,N:1,
@@ -144,7 +144,7 @@ Cochabamba|Sipesipe,030902,2012-01-01,,N:1,
 Cochabamba|TACACHI,031404,2012-01-01,,N:1,
 Cochabamba|TAPACARI,031101,2012-01-01,,N:1,
 Cochabamba|TARATA,030401,2012-01-01,,N:1,
-Cochabamba|TIOC Raqaypampa,031304,2012-01-01,,N:1,
+Cochabamba|TIOC Raqaypampa,031304,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Cochabamba|TIQUIPAYA,030903,2012-01-01,,N:1,
 Cochabamba|Tacachi,031404,2012-01-01,,N:1,
 Cochabamba|Tacopaya,030602,2012-01-01,,N:1,
@@ -229,7 +229,7 @@ La Paz|La (Marka) San Andrés de Machaca,020805,2012-01-01,,N:1,
 La Paz|La Asunta,021105,2012-01-01,,N:1,
 La Paz|La Paz,020101,2012-01-01,,N:1,
 La Paz|Laja,021202,2012-01-01,,N:1,
-La Paz|Licoma Pampa,021006,2012-01-01,,N:1,
+La Paz|Licoma Pampa,021006,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 La Paz|Luribay,020901,2012-01-01,,N:1,
 La Paz|MECAPACA,020103,2012-01-01,,N:1,
 La Paz|MOCOMOCO,020402,2012-01-01,,N:1,
@@ -265,17 +265,17 @@ La Paz|Santiago de Callapa,020308,2012-01-01,,N:1,
 La Paz|Santiago de Huata,020204,2012-01-01,,N:1,
 La Paz|Santiago de Machaca,021901,2012-01-01,,N:1,
 La Paz|Sapahaqui,020902,2012-01-01,,N:1,
-La Paz|Sica Sica (Villa Aroma),021301,2012-01-01,,N:1,
+La Paz|Sica Sica (Villa Aroma),021301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 La Paz|Sicasica,021301,2012-01-01,,N:1,
 La Paz|Sorata,020601,2012-01-01,,N:1,
 La Paz|Tacacoma,020603,2012-01-01,,N:1,
 La Paz|Taraco,020807,2012-01-01,,N:1,
 La Paz|Teoponte,020608,2012-01-01,,N:1,
 La Paz|Tiahuanacu,020803,2012-01-01,,N:1,
-La Paz|Tiawanacu,020803,2012-01-01,,N:1,
+La Paz|Tiawanacu,020803,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 La Paz|Tipuani,020606,2012-01-01,,N:1,
 La Paz|Tito Yupanqui,021703,2012-01-01,,N:1,
-La Paz|Tito Yupanqui (Parquipujio),021703,2012-01-01,,N:1,
+La Paz|Tito Yupanqui (Parquipujio),021703,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 La Paz|Umala,021302,2012-01-01,,N:1,
 La Paz|VIACHA,020801,2012-01-01,,N:1,
 La Paz|Viacha,020801,2012-01-01,,N:1,
@@ -285,8 +285,8 @@ La Paz|Waldo Ballivian,020306,2012-01-01,,N:1,
 La Paz|Waldo Ballivián,020306,2012-01-01,,N:1,
 La Paz|Yaco,020903,2012-01-01,,N:1,
 La Paz|Yanacachi,021103,2012-01-01,,N:1,
-Oruro|AIOC Salinas,040801,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Oruro|AIOC Uru Chipaya,040903,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Oruro|AIOC Salinas,040801,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Oruro|AIOC Uru Chipaya,040903,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Oruro|Andamarca,041201,2012-01-01,,N:1,
 Oruro|Antequera,040603,2012-01-01,,N:1,
 Oruro|Belen de Andamarca,041202,2012-01-01,,N:1,
@@ -296,7 +296,7 @@ Oruro|CHALLAPATA,040201,2012-01-01,,N:1,
 Oruro|Caracollo,040102,2012-01-01,,N:1,
 Oruro|Carangas,041503,2012-01-01,,N:1,
 Oruro|Challapata,040201,2012-01-01,,N:1,
-Oruro|Choque Cota,040302,2012-01-01,,N:1,
+Oruro|Choque Cota,040302,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Oruro|Choquecota,040302,2012-01-01,,N:1,
 Oruro|Coipasa,040902,2012-01-01,,N:1,
 Oruro|Corque,040301,2012-01-01,,N:1,
@@ -317,7 +317,7 @@ Oruro|Machacamarca,040702,2012-01-01,,N:1,
 Oruro|ORURO,040101,2012-01-01,,N:1,
 Oruro|Oruro,040101,2012-01-01,,N:1,
 Oruro|PAZÑA,040602,2012-01-01,,N:1,
-Oruro|POOPO (C. VILLA DE POOPO),040601,2012-01-01,,N:1,
+Oruro|POOPO (C. VILLA DE POOPO),040601,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Oruro|Pampa Aullagas,040802,2012-01-01,,N:1,
 Oruro|Paria,040104,2012-01-01,,N:1,
 Oruro|Pazña,040602,2012-01-01,,N:1,
@@ -325,19 +325,19 @@ Oruro|Poopó,040601,2012-01-01,,N:1,
 Oruro|SANTUARIO DE QUILLACAS,040202,2012-01-01,,N:1,
 Oruro|SORACACHI,040104,2012-01-01,,N:1,
 Oruro|Sabaya,040901,2012-01-01,,N:1,
-Oruro|Salinas,040801,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Oruro|Salinas,040801,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Oruro|Santiago de Huari,041401,2012-01-01,,N:1,
 Oruro|Santiago de Huayllamarca,041601,2012-01-01,,N:1,
 Oruro|Santuario de Quillacas,040202,2012-01-01,,N:1,
 Oruro|Soracachi,040104,2012-01-01,,N:1,
-Oruro|TIOC Salinas,040801,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Oruro|TIOC Uru Chipaya,040903,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Oruro|TIOC Salinas,040801,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Oruro|TIOC Uru Chipaya,040903,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Oruro|Todos Santos,041502,2012-01-01,,N:1,
 Oruro|Toledo,041001,2012-01-01,,N:1,
 Oruro|Totora,041301,2012-01-01,,N:1,
 Oruro|Turco,040402,2012-01-01,,N:1,
 Oruro|Uru Chipaya,040903,2012-01-01,,N:1,
-Oruro|Yunguyo de Litoral,040504,2012-01-01,,N:1,
+Oruro|Yunguyo de Litoral,040504,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Oruro|Yunguyo del Litoral,040504,2012-01-01,,N:1,
 Pando|BELLA FLOR,090104,2012-01-01,,N:1,
 Pando|BOLPEBRA,090103,2012-01-01,,N:1,
@@ -345,18 +345,18 @@ Pando|Bella Flor,090104,2012-01-01,,N:1,
 Pando|Bolpebra,090103,2012-01-01,,N:1,
 Pando|COBIJA,090101,2012-01-01,,N:1,
 Pando|Cobija,090101,2012-01-01,,N:1,
-Pando|Eureka (Santos Mercado),090503,2012-01-01,,N:1,
+Pando|Eureka (Santos Mercado),090503,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|FILADELFIA,090203,2012-01-01,,N:1,
 Pando|Filadelfia,090203,2012-01-01,,N:1,
-Pando|INGAVI (Huamita),090402,2012-01-01,,N:1,
+Pando|INGAVI (Huamita),090402,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|Ingavi,090402,2012-01-01,,N:1,
-Pando|Ingavi (Humaita),090402,2012-01-01,,N:1,
+Pando|Ingavi (Humaita),090402,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|NUEVA ESPERANZA,090501,2012-01-01,,N:1,
-Pando|Nacebe (Santa Rosa Del Abuna),090401,2012-01-01,,N:1,
+Pando|Nacebe (Santa Rosa Del Abuna),090401,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|Nueva Esperanza,090501,2012-01-01,,N:1,
-Pando|Nuevo Manoa (Nueva Esperanza),090501,2012-01-01,,N:1,
+Pando|Nuevo Manoa (Nueva Esperanza),090501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|PORVENIR,090102,2012-01-01,,N:1,
-Pando|PUERTO G. MORENO,090301,2012-01-01,,N:1,
+Pando|PUERTO G. MORENO,090301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|PUERTO RICO,090201,2012-01-01,,N:1,
 Pando|Porvenir,090102,2012-01-01,,N:1,
 Pando|Puerto Gonzalo Moreno,090301,2012-01-01,,N:1,
@@ -371,20 +371,20 @@ Pando|San Pedro,090202,2012-01-01,,N:1,
 Pando|Santa Rosa,090401,2012-01-01,,N:1,
 Pando|Santos Mercado,090503,2012-01-01,,N:1,
 Pando|Sena,090303,2012-01-01,,N:1,
-Pando|VILLA NUEVA (94:Loma Alta),090502,2012-01-01,,N:1,
+Pando|VILLA NUEVA (94:Loma Alta),090502,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Pando|Villa Nueva,090502,2012-01-01,,N:1,
-Pando|Villa Nueva (Loma Alta),090502,2012-01-01,,N:1,
-Potosí|AIOC Jatun Ayllu Yura,051204,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Potosí|Acacio,051302,2012-01-01,,N:1,
+Pando|Villa Nueva (Loma Alta),090502,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Potosí|AIOC Jatun Ayllu Yura,051204,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Potosí|Acacio,051302,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Potosí|Acasio,051302,2012-01-01,,N:1,
 Potosí|Arampampa,051301,2012-01-01,,N:1,
 Potosí|Atocha,050802,2012-01-01,,N:1,
-Potosí|Belen de Urmiri,050104,2012-01-01,,N:1,
-Potosí|Belén de Urmiri,050104,2012-01-01,,N:1,
+Potosí|Belen de Urmiri,050104,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Potosí|Belén de Urmiri,050104,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Potosí|Betanzos,050301,2012-01-01,,N:1,
 "Potosí|CAIZA ""D""",051102,2012-01-01,,N:1,
 Potosí|CHAYANTA,050202,2012-01-01,,N:1,
-"Potosí|CHUQUIUTA ""AYLLU JUCUMANI""",050204,2012-01-01,,N:1,
+"Potosí|CHUQUIUTA ""AYLLU JUCUMANI""",050204,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Potosí|CKOCHAS,051103,2012-01-01,,N:1,
 "Potosí|Caiza ""D""",051102,2012-01-01,,N:1,
 Potosí|Caiza D,051102,2012-01-01,,N:1,
@@ -416,14 +416,14 @@ Potosí|Sacaca,050701,2012-01-01,,N:1,
 Potosí|San Agustín,051601,2012-01-01,,N:1,
 Potosí|San Antonio de Esmoruco,051003,2012-01-01,,N:1,
 Potosí|San Pablo,051001,2012-01-01,,N:1,
-Potosí|San Pablo de Lipez,051001,2012-01-01,,N:1,
+Potosí|San Pablo de Lipez,051001,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Potosí|San Pedro,050501,2012-01-01,,N:1,
 Potosí|San Pedro de Buena Vista,050501,2012-01-01,,N:1,
 Potosí|San Pedro de Macha,050405,2012-01-01,,N:1,
 Potosí|San Pedro de Quemes,050902,2012-01-01,,N:1,
-Potosí|San Perdro de Macha,050405,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Potosí|TINGUIPAYA (C. ING. GABRIEL VERA),050102,2012-01-01,,N:1,
-Potosí|TIOC Jatun Ayllu Yura,051204,2012-01-01,,N:1,
+Potosí|San Perdro de Macha,050405,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Potosí|TINGUIPAYA (C. ING. GABRIEL VERA),050102,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Potosí|TIOC Jatun Ayllu Yura,051204,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Potosí|Tacobamba,050303,2012-01-01,,N:1,
 Potosí|Tahua,051402,2012-01-01,,N:1,
 Potosí|Tinguipaya,050102,2012-01-01,,N:1,
@@ -438,20 +438,20 @@ Potosí|Villazon,051501,2012-01-01,,N:1,
 Potosí|Villazón,051501,2012-01-01,,N:1,
 Potosí|Vitichi,050602,2012-01-01,,N:1,
 Potosí|Yocalla,050103,2012-01-01,,N:1,
-Santa Cruz|AIOC Charagua Iyambae,070702,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Santa Cruz|AIOC Kereimba Iyaambae,070705,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Santa Cruz|AIOC Kereimba Iyaambae),070705,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Santa Cruz|AYACUCHO (C. PORONGO),070103,2012-01-01,,N:1,
-Santa Cruz|Ascención de Guarayos,071501,2012-01-01,,N:1,
-Santa Cruz|Ascensión de Guarayos,071501,2012-01-01,,N:1,
+Santa Cruz|AIOC Charagua Iyambae,070702,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|AIOC Kereimba Iyaambae,070705,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|AIOC Kereimba Iyaambae),070705,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|AYACUCHO (C. PORONGO),070103,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|Ascención de Guarayos,071501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|Ascensión de Guarayos,071501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Santa Cruz|Boyuibe,070707,2012-01-01,,N:1,
 Santa Cruz|Buena Vista,070401,2012-01-01,,N:1,
 Santa Cruz|COTOCA,070102,2012-01-01,,N:1,
 Santa Cruz|Cabezas,070703,2012-01-01,,N:1,
 Santa Cruz|Camiri,070706,2012-01-01,,N:1,
 Santa Cruz|Carmen Rivero Torrez,071403,2012-01-01,,N:1,
-Santa Cruz|Charagua - TIOC Iyambae,070702,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Santa Cruz|Charagua Iyambae,070702,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Santa Cruz|Charagua - TIOC Iyambae,070702,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|Charagua Iyambae,070702,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Santa Cruz|Colpa Bélgica,070603,2012-01-01,,N:1,
 Santa Cruz|Comarapa,071301,2012-01-01,,N:1,
 Santa Cruz|Concepción,071101,2012-01-01,,N:1,
@@ -464,15 +464,15 @@ Santa Cruz|El Puente,071503,2012-01-01,,N:1,
 Santa Cruz|El Torno,070105,2012-01-01,,N:1,
 Santa Cruz|Fernández Alonso,071004,2012-01-01,,N:1,
 Santa Cruz|General Saavedra,071002,2012-01-01,,N:1,
-Santa Cruz|Gutierrez - TIOC Kereimba Iyaambae,070705,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-Santa Cruz|Kereimba Iyaambae,070705,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
+Santa Cruz|Gutierrez - TIOC Kereimba Iyaambae,070705,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+Santa Cruz|Kereimba Iyaambae,070705,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Santa Cruz|LA GUARDIA,070104,2012-01-01,,N:1,
 Santa Cruz|La Guardia,070104,2012-01-01,,N:1,
 Santa Cruz|Lagunillas,070701,2012-01-01,,N:1,
 Santa Cruz|Mairana,070903,2012-01-01,,N:1,
 Santa Cruz|Mineros,071003,2012-01-01,,N:1,
 Santa Cruz|Montero,071001,2012-01-01,,N:1,
-Santa Cruz|Moro Moro,070803,2012-01-01,,N:1,
+Santa Cruz|Moro Moro,070803,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Santa Cruz|Moromoro,070803,2012-01-01,,N:1,
 Santa Cruz|OKINAWA UNO,070202,2012-01-01,,N:1,
 Santa Cruz|Okinawa,070202,2012-01-01,,N:1,
@@ -483,7 +483,7 @@ Santa Cruz|Pampa Grande,070902,2012-01-01,,N:1,
 Santa Cruz|Pampagrande,070902,2012-01-01,,N:1,
 Santa Cruz|Porongo,070103,2012-01-01,,N:1,
 Santa Cruz|Portachuelo,070601,2012-01-01,,N:1,
-Santa Cruz|Postrer Valle,070804,2012-01-01,,N:1,
+Santa Cruz|Postrer Valle,070804,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Santa Cruz|Postrervalle,070804,2012-01-01,,N:1,
 Santa Cruz|Pucara,070805,2012-01-01,,N:1,
 Santa Cruz|Pucará,070805,2012-01-01,,N:1,
@@ -546,7 +546,7 @@ Tarija|URIONDO (A. CONCEPCION),060401,2012-01-01,,N:1,
 Tarija|Uriondo,060401,2012-01-01,,N:1,
 Tarija|Uriondo (A. Concepcion),060401,2012-01-01,,N:1,
 Tarija|Uriondo (A. Concepción),060401,2012-01-01,,N:1,
-Tarija|VILLAMONTES,060303,2012-01-01,,N:1,
+Tarija|VILLAMONTES,060303,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 Tarija|Villa Montes,060303,2012-01-01,,N:1,
 Tarija|YACUIBA,060301,2012-01-01,,N:1,
 Tarija|YUNCHARA,060402,2012-01-01,,N:1,
@@ -558,8 +558,8 @@ beni|exaltacion,080402,2012-01-01,,N:1,
 beni|huacaraje,080803,2012-01-01,,N:1,
 beni|loreto,080601,2012-01-01,,N:1,
 beni|magdalena,080801,2012-01-01,,N:1,
-beni|puerto_guayaramerin,080202,2012-01-01,,N:1,
-beni|puerto_rurrenabaque,080304,2012-01-01,,N:1,
+beni|puerto_guayaramerin,080202,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+beni|puerto_rurrenabaque,080304,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 beni|puerto_siles,080703,2012-01-01,,N:1,
 beni|reyes,080301,2012-01-01,,N:1,
 beni|riberalta,080201,2012-01-01,,N:1,
@@ -574,8 +574,8 @@ beni|santa_rosa,080303,2012-01-01,,N:1,
 beni|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
 beni|trinidad,080101,2012-01-01,,N:1,
 chuquisaca|camargo,010701,2012-01-01,,N:1,
-chuquisaca|camataqui_villa_abecia,010901,2012-01-01,,N:1,
-chuquisaca|carreras,010903,2012-01-01,,N:1,
+chuquisaca|camataqui_villa_abecia,010901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+chuquisaca|carreras,010903,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 chuquisaca|culpina,010902,2012-01-01,,N:1,
 chuquisaca|icla,010304,2012-01-01,,N:1,
 chuquisaca|incahuasi,010703,2012-01-01,,N:1,
@@ -585,23 +585,23 @@ chuquisaca|padilla,010401,2012-01-01,,N:1,
 chuquisaca|poroma,010103,2012-01-01,,N:1,
 chuquisaca|presto,010302,2012-01-01,,N:1,
 chuquisaca|san_lucas,010702,2012-01-01,,N:1,
-chuquisaca|san_pablo_huacareta,010502,2012-01-01,,N:1,
+chuquisaca|san_pablo_huacareta,010502,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 chuquisaca|sopachuy,010403,2012-01-01,,N:1,
 chuquisaca|sucre,010101,2012-01-01,,N:1,
 chuquisaca|tarabuco,010601,2012-01-01,,N:1,
-chuquisaca|tarvita_villa_orias,010202,2012-01-01,,N:1,
+chuquisaca|tarvita_villa_orias,010202,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 chuquisaca|tomina,010402,2012-01-01,,N:1,
 chuquisaca|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
-chuquisaca|villa_alcala,010404,2012-01-01,,N:1,
-chuquisaca|villa_azurduy,010201,2012-01-01,,N:1,
+chuquisaca|villa_alcala,010404,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+chuquisaca|villa_azurduy,010201,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 chuquisaca|villa_charcas,010704,2012-01-01,,N:1,
-chuquisaca|villa_huacaya,011002,2012-01-01,,N:1,/rules/territorio_no_mapeable_1a0.md
-chuquisaca|villa_mojocoya,010303,2012-01-01,,N:1,
+chuquisaca|villa_huacaya,011002,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+chuquisaca|villa_mojocoya,010303,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 chuquisaca|villa_serrano,010801,2012-01-01,,N:1,
 chuquisaca|villa_vaca_guzman,011001,2012-01-01,,N:1,
-chuquisaca|villa_zudanez_tacopaya,010301,2012-01-01,,N:1,
-chuquisaca|villamojocoya,010303,2012-01-01,,N:1,
-chuquisaca|villar,010405,2012-01-01,,N:1,
+chuquisaca|villa_zudanez_tacopaya,010301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+chuquisaca|villamojocoya,010303,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+chuquisaca|villar,010405,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 chuquisaca|yamparaez,010602,2012-01-01,,N:1,
 chuquisaca|yotala,010102,2012-01-01,,N:1,
 cochabamba|aiquile,030201,2012-01-01,,N:1,
@@ -610,7 +610,7 @@ cochabamba|anzaldo,030402,2012-01-01,,N:1,
 cochabamba|arani,030501,2012-01-01,,N:1,
 cochabamba|arbieto,030403,2012-01-01,,N:1,
 cochabamba|arque,030601,2012-01-01,,N:1,
-cochabamba|ayopaya_villa_independencia,030301,2012-01-01,,N:1,
+cochabamba|ayopaya_villa_independencia,030301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 cochabamba|bolivar,031501,2012-01-01,,N:1,
 cochabamba|capinota,030701,2012-01-01,,N:1,
 cochabamba|chimore,031204,2012-01-01,,N:1,
@@ -619,9 +619,9 @@ cochabamba|cocapata,030303,2012-01-01,,N:1,
 cochabamba|cochabamba,030101,2012-01-01,,N:1,
 cochabamba|colcapirhua,030905,2012-01-01,,N:1,
 cochabamba|colomi,031002,2012-01-01,,N:1,
-cochabamba|cuchumuela_villa_gualberto_villarroel,031405,2012-01-01,,N:1,
+cochabamba|cuchumuela_villa_gualberto_villarroel,031405,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 cochabamba|entre_rios,031206,2012-01-01,,N:1,
-cochabamba|independencia,030301,2012-01-01,,N:1,
+cochabamba|independencia,030301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 cochabamba|mizque,031301,2012-01-01,,N:1,
 cochabamba|morochata,030302,2012-01-01,,N:1,
 cochabamba|omereque,030203,2012-01-01,,N:1,
@@ -633,8 +633,8 @@ cochabamba|punata,031401,2012-01-01,,N:1,
 cochabamba|quillacollo,030901,2012-01-01,,N:1,
 cochabamba|sacaba,031001,2012-01-01,,N:1,
 cochabamba|sacabamba,030404,2012-01-01,,N:1,
-cochabamba|san_benito_villa_jose_quintin_mendoza,031403,2012-01-01,,N:1,
-cochabamba|san_benito_villa_jose_quintinmendoza,031403,2012-01-01,,N:1,
+cochabamba|san_benito_villa_jose_quintin_mendoza,031403,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+cochabamba|san_benito_villa_jose_quintinmendoza,031403,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 cochabamba|santivanez,030702,2012-01-01,,N:1,
 cochabamba|shinahota,031602,2012-01-01,,N:1,
 cochabamba|sicaya,030703,2012-01-01,,N:1,
@@ -658,10 +658,10 @@ cochabamba|vinto,030904,2012-01-01,,N:1,
 la_paz|achacachi,020201,2012-01-01,,N:1,
 la_paz|achocalla,020104,2012-01-01,,N:1,
 la_paz|alto_beni,022002,2012-01-01,,N:1,
-la_paz|alto_paz,020105,2012-01-01,,N:1,
+la_paz|alto_paz,020105,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|ancoraimes,020202,2012-01-01,,N:1,
 la_paz|apolo,020701,2012-01-01,,N:1,
-la_paz|asunta,021105,2012-01-01,,N:1,
+la_paz|asunta,021105,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|aucapata,020503,2012-01-01,,N:1,
 la_paz|ayata,020502,2012-01-01,,N:1,
 la_paz|ayo_ayo,021303,2012-01-01,,N:1,
@@ -671,13 +671,13 @@ la_paz|cajuata,021003,2012-01-01,,N:1,
 la_paz|calacoto,020303,2012-01-01,,N:1,
 la_paz|calamarca,021304,2012-01-01,,N:1,
 la_paz|caquiaviri,020302,2012-01-01,,N:1,
-la_paz|carabuco,020403,2012-01-01,,N:1,
+la_paz|carabuco,020403,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|caranavi,022001,2012-01-01,,N:1,
 la_paz|catacora,021902,2012-01-01,,N:1,
 la_paz|chacarilla,021803,2012-01-01,,N:1,
 la_paz|charana,020305,2012-01-01,,N:1,
 la_paz|chua_cocani,020206,2012-01-01,,N:1,
-la_paz|chulumani_villa_libertad,021101,2012-01-01,,N:1,
+la_paz|chulumani_villa_libertad,021101,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|chuma,020501,2012-01-01,,N:1,
 la_paz|collana,021307,2012-01-01,,N:1,
 la_paz|colquencha,021306,2012-01-01,,N:1,
@@ -691,7 +691,7 @@ la_paz|coroico,021401,2012-01-01,,N:1,
 la_paz|curva,021602,2012-01-01,,N:1,
 la_paz|desaguadero,020804,2012-01-01,,N:1,
 la_paz|escoma,020405,2012-01-01,,N:1,
-la_paz|general_juan_jose_perez_charazani,021601,2012-01-01,,N:1,
+la_paz|general_juan_jose_perez_charazani,021601,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|guanay,020602,2012-01-01,,N:1,
 la_paz|guaqui,020802,2012-01-01,,N:1,
 la_paz|huarina,020203,2012-01-01,,N:1,
@@ -699,37 +699,37 @@ la_paz|huatajata,020205,2012-01-01,,N:1,
 la_paz|humanata,020404,2012-01-01,,N:1,
 la_paz|ichoca,021005,2012-01-01,,N:1,
 la_paz|inquisivi,021001,2012-01-01,,N:1,
-la_paz|irupana_villa_lanza,021102,2012-01-01,,N:1,
+la_paz|irupana_villa_lanza,021102,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|ixiamas,021501,2012-01-01,,N:1,
-la_paz|jesus_machaca,020806,2012-01-01,,N:1,
+la_paz|jesus_machaca,020806,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|laja,021202,2012-01-01,,N:1,
-la_paz|licoma_pampa,021006,2012-01-01,,N:1,
+la_paz|licoma_pampa,021006,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|luribay,020901,2012-01-01,,N:1,
 la_paz|malla,020904,2012-01-01,,N:1,
 la_paz|mapiri,020607,2012-01-01,,N:1,
 la_paz|mecapaca,020103,2012-01-01,,N:1,
 la_paz|mocomoco,020402,2012-01-01,,N:1,
-la_paz|nazacara_pacajes,020307,2012-01-01,,N:1,
+la_paz|nazacara_pacajes,020307,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|palca,020102,2012-01-01,,N:1,
 la_paz|palos_blancos,021104,2012-01-01,,N:1,
 la_paz|papel_pampa,021802,2012-01-01,,N:1,
 la_paz|patacamaya,021305,2012-01-01,,N:1,
-la_paz|paz,020101,2012-01-01,,N:1,
+la_paz|paz,020101,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|pelechuco,020702,2012-01-01,,N:1,
 la_paz|pucarani,021201,2012-01-01,,N:1,
 la_paz|puerto_acosta,020401,2012-01-01,,N:1,
 la_paz|puerto_perez,021204,2012-01-01,,N:1,
 la_paz|quiabaya,020604,2012-01-01,,N:1,
 la_paz|quime,021002,2012-01-01,,N:1,
-la_paz|san_andres_machaca,020805,2012-01-01,,N:1,
+la_paz|san_andres_machaca,020805,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|san_buenaventura,021502,2012-01-01,,N:1,
-la_paz|san_pedro_curahuara,021801,2012-01-01,,N:1,
-la_paz|san_pedro_tiquina,021702,2012-01-01,,N:1,
-la_paz|santiago_callapa,020308,2012-01-01,,N:1,
-la_paz|santiago_huata,020204,2012-01-01,,N:1,
-la_paz|santiago_machaca,021901,2012-01-01,,N:1,
+la_paz|san_pedro_curahuara,021801,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+la_paz|san_pedro_tiquina,021702,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+la_paz|santiago_callapa,020308,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+la_paz|santiago_huata,020204,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+la_paz|santiago_machaca,021901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|sapahaqui,020902,2012-01-01,,N:1,
-la_paz|sica_sica_villa_aroma,021301,2012-01-01,,N:1,
+la_paz|sica_sica_villa_aroma,021301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 la_paz|sorata,020601,2012-01-01,,N:1,
 la_paz|tacacoma,020603,2012-01-01,,N:1,
 la_paz|taraco,020807,2012-01-01,,N:1,
@@ -744,59 +744,59 @@ la_paz|villa_libertad_licoma,021006,2012-01-01,,N:1,
 la_paz|waldo_ballivian,020306,2012-01-01,,N:1,
 la_paz|yaco,020903,2012-01-01,,N:1,
 la_paz|yanacachi,021103,2012-01-01,,N:1,
-oruro|andamarca_santiago_andamarca,041201,2012-01-01,,N:1,
+oruro|andamarca_santiago_andamarca,041201,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|antequera,040603,2012-01-01,,N:1,
-oruro|belen_andamarca,041202,2012-01-01,,N:1,
+oruro|belen_andamarca,041202,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|caracollo,040102,2012-01-01,,N:1,
 oruro|carangas,041503,2012-01-01,,N:1,
 oruro|challapata,040201,2012-01-01,,N:1,
 oruro|chipaya,040903,2012-01-01,,N:1,
-oruro|choque_cota,040302,2012-01-01,,N:1,
+oruro|choque_cota,040302,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|choquecota,040302,2012-01-01,,N:1,
-oruro|choro,040103,2012-01-01,,N:1,
+oruro|choro,040103,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|coipasa,040902,2012-01-01,,N:1,
 oruro|corque,040301,2012-01-01,,N:1,
-oruro|cruz_machacamarca,040503,2012-01-01,,N:1,
-oruro|curahuara_carangas,040401,2012-01-01,,N:1,
+oruro|cruz_machacamarca,040503,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+oruro|curahuara_carangas,040401,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|escara,040502,2012-01-01,,N:1,
 oruro|esmeralda,040505,2012-01-01,,N:1,
 oruro|eucaliptus,041101,2012-01-01,,N:1,
 oruro|huachacalla,040501,2012-01-01,,N:1,
 oruro|huanuni,040701,2012-01-01,,N:1,
-oruro|huayllamarca_santiago_huayllamarca,041601,2012-01-01,,N:1,
+oruro|huayllamarca_santiago_huayllamarca,041601,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|machacamarca,040702,2012-01-01,,N:1,
 oruro|oruro,040101,2012-01-01,,N:1,
 oruro|pampa_aullagas,040802,2012-01-01,,N:1,
 oruro|pazna,040602,2012-01-01,,N:1,
-oruro|poopo_villa_poopo,040601,2012-01-01,,N:1,
-oruro|rivera,041501,2012-01-01,,N:1,
+oruro|poopo_villa_poopo,040601,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+oruro|rivera,041501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|sabaya,040901,2012-01-01,,N:1,
-oruro|salinas_g_mendoza,040801,2012-01-01,,N:1,
-oruro|santiago_huari,041401,2012-01-01,,N:1,
-oruro|santuario_quillacas,040202,2012-01-01,,N:1,
+oruro|salinas_g_mendoza,040801,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+oruro|santiago_huari,041401,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+oruro|santuario_quillacas,040202,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 oruro|soracachi,040104,2012-01-01,,N:1,
 oruro|todos_santos,041502,2012-01-01,,N:1,
 oruro|toledo,041001,2012-01-01,,N:1,
 oruro|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
 oruro|totora,041301,2012-01-01,,N:1,
 oruro|turco,040402,2012-01-01,,N:1,
-oruro|yunguyo_litoral,040504,2012-01-01,,N:1,
+oruro|yunguyo_litoral,040504,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 pando|bella_flor,090104,2012-01-01,,N:1,
 pando|bolpebra,090103,2012-01-01,,N:1,
 pando|cobija,090101,2012-01-01,,N:1,
 pando|filadelfia,090203,2012-01-01,,N:1,
-pando|ingavi_humaita,090402,2012-01-01,,N:1,
+pando|ingavi_humaita,090402,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 pando|nueva_esperanza,090501,2012-01-01,,N:1,
 pando|porvenir,090102,2012-01-01,,N:1,
 pando|puerto_gonzalo_moreno,090301,2012-01-01,,N:1,
 pando|puerto_rico,090201,2012-01-01,,N:1,
 pando|san_lorenzo,090302,2012-01-01,,N:1,
 pando|san_pedro,090202,2012-01-01,,N:1,
-pando|santa_rosa_abuna,090401,2012-01-01,,N:1,
+pando|santa_rosa_abuna,090401,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 pando|santos_mercado,090503,2012-01-01,,N:1,
 pando|sena,090303,2012-01-01,,N:1,
 pando|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
-pando|villa_nueva_loma_alta,090502,2012-01-01,,N:1,
+pando|villa_nueva_loma_alta,090502,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|acasio,051302,2012-01-01,,N:1,
 potosi|arampampa,051301,2012-01-01,,N:1,
 potosi|atocha,050802,2012-01-01,,N:1,
@@ -806,29 +806,29 @@ potosi|caripuyo,050702,2012-01-01,,N:1,
 potosi|chaqui,050302,2012-01-01,,N:1,
 potosi|chayanta,050202,2012-01-01,,N:1,
 potosi|chuquihuta_ayllu_jucumani,050204,2012-01-01,,N:1,
-potosi|chuquiuta_ayllu_jucumani,050204,2012-01-01,,N:1,
+potosi|chuquiuta_ayllu_jucumani,050204,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|ckochas,051103,2012-01-01,,N:1,
-potosi|colcha_k_villa_martin,050901,2012-01-01,,N:1,
-potosi|colcha_k_villamartin,050901,2012-01-01,,N:1,
+potosi|colcha_k_villa_martin,050901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+potosi|colcha_k_villamartin,050901,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|colquechaca,050401,2012-01-01,,N:1,
 potosi|cotagaita,050601,2012-01-01,,N:1,
 potosi|llallagua,050203,2012-01-01,,N:1,
 potosi|llica,051401,2012-01-01,,N:1,
-potosi|macha,050405,2012-01-01,,N:1,
+potosi|macha,050405,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|mojinete,051002,2012-01-01,,N:1,
 potosi|ocuri,050404,2012-01-01,,N:1,
 potosi|pocoata,050403,2012-01-01,,N:1,
 potosi|porco,051203,2012-01-01,,N:1,
 potosi|potosi,050101,2012-01-01,,N:1,
-potosi|puna_villa_talavera,051101,2012-01-01,,N:1,
+potosi|puna_villa_talavera,051101,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|ravelo,050402,2012-01-01,,N:1,
-potosi|sacaca_villa_sacaca,050701,2012-01-01,,N:1,
+potosi|sacaca_villa_sacaca,050701,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|san_agustin,051601,2012-01-01,,N:1,
-potosi|san_antonio_esmoruco,051003,2012-01-01,,N:1,
-potosi|san_pablo_lipez,051001,2012-01-01,,N:1,
+potosi|san_antonio_esmoruco,051003,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+potosi|san_pablo_lipez,051001,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|san_pedro,050501,2012-01-01,,N:1,
-potosi|san_pedro_buena_vista,050501,2012-01-01,,N:1,
-potosi|san_pedro_quemes,050902,2012-01-01,,N:1,
+potosi|san_pedro_buena_vista,050501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+potosi|san_pedro_quemes,050902,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 potosi|tacobamba,050303,2012-01-01,,N:1,
 potosi|tahua,051402,2012-01-01,,N:1,
 potosi|tinguipaya,050102,2012-01-01,,N:1,
@@ -842,8 +842,8 @@ potosi|uyuni,051201,2012-01-01,,N:1,
 potosi|villazon,051501,2012-01-01,,N:1,
 potosi|vitichi,050602,2012-01-01,,N:1,
 potosi|yocalla,050103,2012-01-01,,N:1,
-santa_cruz|ascencion_guarayos,071501,2012-01-01,,N:1,
-santa_cruz|ascension_guarayos,071501,2012-01-01,,N:1,
+santa_cruz|ascencion_guarayos,071501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+santa_cruz|ascension_guarayos,071501,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|boyuibe,070707,2012-01-01,,N:1,
 santa_cruz|buena_vista,070401,2012-01-01,,N:1,
 santa_cruz|cabezas,070703,2012-01-01,,N:1,
@@ -857,43 +857,43 @@ santa_cruz|cotoca,070102,2012-01-01,,N:1,
 santa_cruz|cuatro_canadas,071106,2012-01-01,,N:1,
 santa_cruz|cuevo,070704,2012-01-01,,N:1,
 santa_cruz|fernandez_alonso,071004,2012-01-01,,N:1,
-santa_cruz|general_agustin_saavedra,071002,2012-01-01,,N:1,
-santa_cruz|guardia,070104,2012-01-01,,N:1,
+santa_cruz|general_agustin_saavedra,071002,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+santa_cruz|guardia,070104,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|gutierrez,070705,2012-01-01,,N:1,
 santa_cruz|lagunillas,070701,2012-01-01,,N:1,
 santa_cruz|mairana,070903,2012-01-01,,N:1,
 santa_cruz|mineros,071003,2012-01-01,,N:1,
 santa_cruz|montero,071001,2012-01-01,,N:1,
-santa_cruz|moro_moro,070803,2012-01-01,,N:1,
+santa_cruz|moro_moro,070803,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|okinawa_uno,070202,2012-01-01,,N:1,
 santa_cruz|pailon,070502,2012-01-01,,N:1,
 santa_cruz|pampa_grande,070902,2012-01-01,,N:1,
-santa_cruz|porongo_ayacucho,070103,2012-01-01,,N:1,
+santa_cruz|porongo_ayacucho,070103,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|portachuelo,070601,2012-01-01,,N:1,
-santa_cruz|postrer_valle,070804,2012-01-01,,N:1,
+santa_cruz|postrer_valle,070804,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|pucara,070805,2012-01-01,,N:1,
-santa_cruz|puente,071503,2012-01-01,,N:1,
+santa_cruz|puente,071503,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|puerto_quijarro,071402,2012-01-01,,N:1,
 santa_cruz|puerto_suarez,071401,2012-01-01,,N:1,
 santa_cruz|quirusillas,070904,2012-01-01,,N:1,
 santa_cruz|robore,070503,2012-01-01,,N:1,
 santa_cruz|saipina,071302,2012-01-01,,N:1,
 santa_cruz|samaipata,070901,2012-01-01,,N:1,
-santa_cruz|san_antonio_lomerio,071104,2012-01-01,,N:1,
+santa_cruz|san_antonio_lomerio,071104,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|san_carlos,070402,2012-01-01,,N:1,
-santa_cruz|san_ignacio_san_ignacio_velasco,070301,2012-01-01,,N:1,
+santa_cruz|san_ignacio_san_ignacio_velasco,070301,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|san_javier,071102,2012-01-01,,N:1,
 santa_cruz|san_jose,070501,2012-01-01,,N:1,
 santa_cruz|san_juan,070404,2012-01-01,,N:1,
 santa_cruz|san_julian,071103,2012-01-01,,N:1,
 santa_cruz|san_matias,071201,2012-01-01,,N:1,
-santa_cruz|san_miguel_san_miguel_velasco,070302,2012-01-01,,N:1,
+santa_cruz|san_miguel_san_miguel_velasco,070302,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|san_pedro,071005,2012-01-01,,N:1,
 santa_cruz|san_rafael,070303,2012-01-01,,N:1,
 santa_cruz|san_ramon,071105,2012-01-01,,N:1,
-santa_cruz|santa_cruz_sierra,070101,2012-01-01,,N:1,
-santa_cruz|santa_rosa_sara,070602,2012-01-01,,N:1,
-santa_cruz|torno,070105,2012-01-01,,N:1,
+santa_cruz|santa_cruz_sierra,070101,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+santa_cruz|santa_rosa_sara,070602,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+santa_cruz|torno,070105,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 santa_cruz|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
 santa_cruz|trigal,070802,2012-01-01,,N:1,
 santa_cruz|urubicha,071502,2012-01-01,,N:1,
@@ -904,12 +904,12 @@ tarija|bermejo,060202,2012-01-01,,N:1,
 tarija|carapari,060302,2012-01-01,,N:1,
 tarija|entre_rios,060601,2012-01-01,,N:1,
 tarija|padcaya,060201,2012-01-01,,N:1,
-tarija|puente,060502,2012-01-01,,N:1,
+tarija|puente,060502,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 tarija|san_lorenzo,060501,2012-01-01,,N:1,
 tarija|tarija,060101,2012-01-01,,N:1,
 tarija|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
-tarija|uriondo_concepcion,060401,2012-01-01,,N:1,
-tarija|villamontes,060303,2012-01-01,,N:1,
+tarija|uriondo_concepcion,060401,2012-01-01,,N:1,/rules/normalizacion_municipal.md
+tarija|villamontes,060303,2012-01-01,,N:1,/rules/normalizacion_municipal.md
 tarija|yacuiba,060301,2012-01-01,,N:1,
 tarija|yunchara,060402,2012-01-01,,N:1,
 total|total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md

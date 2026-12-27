@@ -91,9 +91,9 @@ Agrupa **8 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforon
 
 ## Cuadros incluidos (8)
 
-- `c02070101` — Índice general de transporte por modalidad según año y trimestre (estándar, 1,145 filas, nacional)
-- `c02070102` — Índice general de transporte por modalidad según año y trimestre (estándar, 1,090 filas, nacional)
-- `c02070103` — Índice general de transporte por modalidad según año y trimestre (estándar, 1,090 filas, nacional)
+- `c02070101` — Índice general de transporte por modalidad según año y trimestre [base_1990_100] (estándar, 1,145 filas, nacional)
+- `c02070102` — Índice general de transporte por modalidad según año y trimestre [variacion_porcentual_similar_periodo_ano_anterior] (estándar, 1,090 filas, nacional)
+- `c02070103` — Índice general de transporte por modalidad según año y trimestre [variacion_pct_base_1990_100] (estándar, 1,090 filas, nacional)
 - `c02070104` — Tráfico internacional de pasajeros origen/destino por empresa aérea (estándar, 648 filas, nacional)
 - `c02070105` — Tráfico nacional de pasajeros origen/destino por empresa aérea (estándar, 264 filas, nacional)
 - `c02070106` — Movimiento internacional de carga origen/destino según empresa aérea (estándar, 719 filas, nacional)

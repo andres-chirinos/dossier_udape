@@ -97,15 +97,15 @@ Agrupa **10 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforo
 
 ## Cuadros incluidos (10)
 
-- `c02080101` — Índice de volumen físico de la minería por mineral (estándar, 1,570 filas, nacional)
-- `c02080102` — Índice de volumen físico de la minería por mineral (estándar, 1,525 filas, nacional)
-- `c02080103` — Índice de volumen físico de la minería por mineral (estándar, 1,525 filas, nacional)
-- `c02080104` — Producción nacional de minerales (estándar, 2,240 filas, nacional)
-- `c02080105` — Producción nacional de minerales (estándar, 2,200 filas, nacional)
-- `c02080106` — Producción nacional de minerales (estándar, 2,200 filas, nacional)
-- `c02080107` — Valor de la producción nacional de minerales (estándar, 2,200 filas, nacional)
-- `c02080108` — Valor de la producción nacional de minerales (estándar, 2,160 filas, nacional)
-- `c02080109` — Valor de la producción nacional de minerales (estándar, 2,160 filas, nacional)
+- `c02080101` — Índice de volumen físico de la minería por mineral [base_1990_100] (estándar, 1,570 filas, nacional)
+- `c02080102` — Índice de volumen físico de la minería por mineral [variacion_porcentual_similar_periodo_ano_anterior] (estándar, 1,525 filas, nacional)
+- `c02080103` — Índice de volumen físico de la minería por mineral [variacion_pct] (estándar, 1,525 filas, nacional)
+- `c02080104` — Producción nacional de minerales [toneladas_metricas_finas] (estándar, 2,240 filas, nacional)
+- `c02080105` — Producción nacional de minerales [variacion_pct] (estándar, 2,200 filas, nacional)
+- `c02080106` — Producción nacional de minerales [variacion_porcentual_similar_periodo_ano_anterior] (estándar, 2,200 filas, nacional)
+- `c02080107` — Valor de la producción nacional de minerales [miles_usd] (estándar, 2,200 filas, nacional)
+- `c02080108` — Valor de la producción nacional de minerales [variacion_pct] (estándar, 2,160 filas, nacional)
+- `c02080109` — Valor de la producción nacional de minerales [variacion_porcentual_similar_periodo_ano_anterior] (estándar, 2,160 filas, nacional)
 - `c02080110` — Regalías del sector minero (estándar, 92 filas, nacional)
 
 [^udape_dossier]: Unidad de Análisis de Políticas Sociales y Económicas (UDAPE), Dossier de Estadísticas Sociales y Económicas.

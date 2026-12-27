@@ -31,12 +31,12 @@ x-odkn:
     standard: tableschema/datapackage
   distributions:
   - path: /crosswalks/municipios_a_ine.csv
-    sha256: f98177cda561c46e0d4587b18bf2b3177c320b8d84abf6b3e220a5200fdf46e9
-    byte_size: 41611
+    sha256: 072500ec007b1261447aca30842aa80028ff60bc879aa426564a972db62ee61e
+    byte_size: 45343
     media_type: text/csv
   - path: /crosswalks/municipios_a_ine.parquet
-    sha256: 40297496ad2b4c1bf3aadb456a1d551644e140db0b8cec56c276d9350a305462
-    byte_size: 15358
+    sha256: 472e54c15ceec240adac6a7a4c4adcf3cff92e34fc154e2263eebc74198832bf
+    byte_size: 15505
     media_type: application/vnd.apache.parquet
   lineage:
   - relation: prov:used
@@ -65,7 +65,7 @@ Correspondencia exhaustiva de los 914 pares (departamento, municipio) —881 eti
 - Tablas XKOS: [municipios_a_ine.csv](municipios_a_ine.csv) y [municipios_a_ine.parquet](municipios_a_ine.parquet)
 - Regla `1:0`: [Preservación de valores no mapeables](../rules/territorio_no_mapeable_1a0.md)
 
-Usa llave compuesta `<departamento>|<municipio>` para resolver los 9 municipios homónimos de Bolivia (`El Puente`, `Entre Ríos`, `San Ignacio`, `San Javier`, `San Lorenzo`, `San Pedro`, `San Ramón`, `Santa Rosa`, `Totora`) con precisión exacta. Preserva `1:0` para los totales `total` y las 4 filas de `c03030521` con `departamento` nulo (`|Cochabamba`, `|Oruro`, `|Potosí`, `|Tarija`).
+Usa llave compuesta `<departamento>|<municipio>` para resolver los 9 municipios homónimos de Bolivia (`El Puente`, `Entre Ríos`, `San Ignacio`, `San Javier`, `San Lorenzo`, `San Pedro`, `San Ramón`, `Santa Rosa`, `Totora`) con precisión exacta. Los mapeos normalizados (AIOC/TIOC, erratas y variantes históricas) referencian [normalizacion_municipal](../rules/normalizacion_municipal.md). Preserva `1:0` para los totales `total` autorizados y las 4 filas de `c03030521` con `departamento` nulo y `es_agregado=true` (`|Cochabamba`, `|Oruro`, `|Potosí`, `|Tarija`).
 
 [^udape_dossier]: UDAPE — Dossier de Estadísticas Sociales y Económicas (Bolivia) (https://dossier.udape.gob.bo/).
 [^mauforonda_dossier]: Mauricio Foronda — mauforonda/dossier_udape (extracción base, licencia MIT) (https://github.com/mauforonda/dossier_udape).

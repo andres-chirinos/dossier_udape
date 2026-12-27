@@ -195,7 +195,7 @@
       "concept_id": "crosswalks/lugares_a_ine",
       "access": {
         "path": ".odkn/access/crosswalks/lugares_a_ine.access.json",
-        "sha256": "74b87f4773787ab8127bfc2c36bdceef559871b99dc784ea4f9ef57a9241b8ec"
+        "sha256": "b2d80ed38b19dac0c11541e7027a269a71c4135acc51f4ecb53fd30ad5926109"
       },
       "policy": {
         "path": ".odkn/policy/crosswalks/lugares_a_ine.policy.json",
@@ -207,7 +207,7 @@
       "concept_id": "crosswalks/municipios_a_ine",
       "access": {
         "path": ".odkn/access/crosswalks/municipios_a_ine.access.json",
-        "sha256": "cf300c318cea206373a619e2c18086954a12a4d153d73afc69f67d882b18398d"
+        "sha256": "2220bea0c59cc4ee63360935fc837301140d183d1eabbfe1a31e2a03dcf787c0"
       },
       "policy": {
         "path": ".odkn/policy/crosswalks/municipios_a_ine.policy.json",
@@ -231,7 +231,7 @@
       "concept_id": "crosswalks/provincias_a_ine",
       "access": {
         "path": ".odkn/access/crosswalks/provincias_a_ine.access.json",
-        "sha256": "503865b9746d4d258bcc6af771a8799e6404769d68443674069b3f0e989b445c"
+        "sha256": "1efcf72f76263293924fd6fe2239e5000336b914d43649f2e7e3d889388606e4"
       },
       "policy": {
         "path": ".odkn/policy/crosswalks/provincias_a_ine.policy.json",
@@ -593,6 +593,15 @@
       "policy": {
         "path": ".odkn/policy/rules/identidades_contables.policy.json",
         "sha256": "0c6135b8f6f70fa6f8054f2dd7e1d4b154bf62fcff3f16b0c71706a84285fea1"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/normalizacion_municipal",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/normalizacion_municipal.policy.json",
+        "sha256": "6b349c9ed769ba18b64ed668d33f2adedb845d82391aaed0dbbee1dd573b4f81"
       },
       "attestations": []
     },

@@ -1,8 +1,8 @@
 ---
 type: Crosswalk
 title: Crosswalk de departamentos UDAPE a INE-DPA
-description: Correspondencia exhaustiva de los 24 valores distintos de la columna departamento (9 Title Case, 9
-  snake_case y 6 agregados/residuales 1:0) hacia códigos INE de 2 dígitos.
+description: Correspondencia exhaustiva de los 24 valores distintos de la columna departamento (9 departamentos
+  en Title Case y snake_case, y 6 agregados/residuales 1:0) hacia códigos INE de 2 dígitos.
 status: draft
 tags:
 - TLP:CLEAR
@@ -57,7 +57,7 @@ x-odkn:
 
 # Crosswalk de departamentos UDAPE a INE-DPA
 
-Correspondencia exhaustiva de los 24 valores distintos de la columna departamento (9 Title Case, 9 snake_case y 6 agregados/residuales 1:0) hacia códigos INE de 2 dígitos. [^udape_dossier] [^mauforonda_dossier] [^datos_bo_ine_dpa].
+Correspondencia exhaustiva de los 24 valores distintos de la columna departamento (9 departamentos en Title Case y snake_case, y 6 agregados/residuales 1:0) hacia códigos INE de 2 dígitos. [^udape_dossier] [^mauforonda_dossier] [^datos_bo_ine_dpa].
 
 - **Total de correspondencias**: 24 (`1:0`: 6, `N:1`: 18)
 - **Códigos destino únicos**: 9
@@ -65,7 +65,7 @@ Correspondencia exhaustiva de los 24 valores distintos de la columna departament
 - Tablas XKOS: [departamentos_a_ine.csv](departamentos_a_ine.csv) y [departamentos_a_ine.parquet](departamentos_a_ine.parquet)
 - Regla `1:0`: [Preservación de valores no mapeables](../rules/territorio_no_mapeable_1a0.md)
 
-Incluye las 9 formas snake_case de los modelos contables y preserva explícitamente `1:0` para `bidepartamental`, `multidepartamental`, `nacional`, `Nacional sin departamento`, `Otros` y `total`.
+Incluye las 9 formas `snake_case` de los modelos contables y preserva explícitamente `1:0` para `bidepartamental`, `multidepartamental`, `nacional`, `Nacional sin departamento`, `Otros` y `total`.
 
 [^udape_dossier]: UDAPE — Dossier de Estadísticas Sociales y Económicas (Bolivia) (https://dossier.udape.gob.bo/).
 [^mauforonda_dossier]: Mauricio Foronda — mauforonda/dossier_udape (extracción base, licencia MIT) (https://github.com/mauforonda/dossier_udape).

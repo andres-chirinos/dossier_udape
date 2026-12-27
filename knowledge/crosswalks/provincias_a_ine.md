@@ -31,12 +31,12 @@ x-odkn:
     standard: tableschema/datapackage
   distributions:
   - path: /crosswalks/provincias_a_ine.csv
-    sha256: 165141efda62376e4deb4440fcda7f8a487ba03cceb41424fa15545e9d3a040c
+    sha256: 34e5774c408768bb5b0d9a0c37df911494b09e9a28965bd02e838318c1e8d4a7
     byte_size: 6493
     media_type: text/csv
   - path: /crosswalks/provincias_a_ine.parquet
-    sha256: 55c3110a918e794ae34a191bd827aee122cb946c275f690cd137a8d9463eca03
-    byte_size: 4498
+    sha256: 3e81d1061038a4fda3ed3b955eadf729036b8191c38c3b3156d8cc8c72c167ee
+    byte_size: 4497
     media_type: application/vnd.apache.parquet
   lineage:
   - relation: prov:used
@@ -65,7 +65,7 @@ Correspondencia exhaustiva de los 151 pares (departamento, provincia) —148 nom
 - Tablas XKOS: [provincias_a_ine.csv](provincias_a_ine.csv) y [provincias_a_ine.parquet](provincias_a_ine.parquet)
 - Regla `1:0`: [Preservación de valores no mapeables](../rules/territorio_no_mapeable_1a0.md)
 
-Usa llave compuesta `<departamento>|<provincia>` para desambiguar provincias homónimas como `Cercado` (Cochabamba, Oruro, Tarija y Beni) y abreviaciones de fuente (`B. Boeto`, `TIM`, `Burnet O´Connor`).
+Usa llave compuesta `<departamento>|<provincia>` para desambiguar provincias homónimas como `Cercado` (Cochabamba, Oruro, Tarija y Beni) y abreviaciones de fuente (`B. Boeto`, `J.A. de Padilla` → `0102` Azurduy, `TIM`, `Burnet O´Connor`).
 
 [^udape_dossier]: UDAPE — Dossier de Estadísticas Sociales y Económicas (Bolivia) (https://dossier.udape.gob.bo/).
 [^mauforonda_dossier]: Mauricio Foronda — mauforonda/dossier_udape (extracción base, licencia MIT) (https://github.com/mauforonda/dossier_udape).

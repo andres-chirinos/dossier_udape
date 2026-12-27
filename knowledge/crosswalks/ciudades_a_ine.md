@@ -1,8 +1,8 @@
 ---
 type: Crosswalk
 title: Crosswalk de ciudades UDAPE a INE-DPA
-description: Correspondencia exhaustiva de los 13 valores de la columna ciudad (9 capitales + El Alto en 1:1 y 3
-  etiquetas de conurbación en 1:0).
+description: Correspondencia exhaustiva de los 13 valores de la columna ciudad (10 ciudades en 1:1 y 3 etiquetas
+  de conurbación en 1:0).
 status: draft
 tags:
 - TLP:CLEAR
@@ -57,7 +57,7 @@ x-odkn:
 
 # Crosswalk de ciudades UDAPE a INE-DPA
 
-Correspondencia exhaustiva de los 13 valores de la columna ciudad (9 capitales + El Alto en 1:1 y 3 etiquetas de conurbación en 1:0). [^udape_dossier] [^mauforonda_dossier] [^datos_bo_ine_dpa].
+Correspondencia exhaustiva de los 13 valores de la columna ciudad (10 ciudades en 1:1 y 3 etiquetas de conurbación en 1:0). [^udape_dossier] [^mauforonda_dossier] [^datos_bo_ine_dpa].
 
 - **Total de correspondencias**: 13 (`1:0`: 3, `1:1`: 10)
 - **Códigos destino únicos**: 10

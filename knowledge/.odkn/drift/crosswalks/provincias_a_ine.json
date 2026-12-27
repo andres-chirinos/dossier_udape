@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T05:37:23Z",
+  "checked_at": "2026-12-27T05:30:00Z",
   "concept_id": "crosswalks/provincias_a_ine",
   "distributions": [
     {
@@ -13,11 +13,11 @@
             "status": "pass"
           }
         ],
-        "profiled_at": "2026-12-27T05:37:23Z",
+        "profiled_at": "2026-12-27T05:30:00Z",
         "row_count": 151
       },
       "target_ref": "crosswalks/provincias_a_ine.csv",
-      "target_sha256": "165141efda62376e4deb4440fcda7f8a487ba03cceb41424fa15545e9d3a040c"
+      "target_sha256": "34e5774c408768bb5b0d9a0c37df911494b09e9a28965bd02e838318c1e8d4a7"
     }
   ],
   "evidence_class": "observed_attestation",

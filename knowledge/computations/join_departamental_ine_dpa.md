@@ -35,18 +35,18 @@ executor:
 
 # Cruce departamental UDAPE a INE-DPA preservando 1:0
 
-Emplea `all_varchar=true` para conservar ceros iniciales (`01`–`09`) y `LEFT JOIN` para no descartar las 6 filas `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].
+Ejecutar con DuckDB desde `knowledge/` enlazando `$crosswalk_csv = 'crosswalks/departamentos_a_ine.csv'` y `$ine_dept_csv = 'classifications/ine_dpa_departamentos.csv'`. Emplea `all_varchar=true` para conservar ceros iniciales (`01`–`09`) y `LEFT JOIN` para no descartar las 6 filas `1:0`[^datos_bo_ine_dpa][^mauforonda_dossier].
 
 # Computation
 
 ```sql
 WITH cw AS (
   SELECT source_code, target_code, cardinality
-  FROM read_csv('crosswalks/departamentos_a_ine.csv', header=true, all_varchar=true)
+  FROM read_csv($crosswalk_csv, header=true, all_varchar=true)
 ),
 dpa AS (
   SELECT codigo_ine, departamento, sigla, poblacion_2024
-  FROM read_csv('classifications/ine_dpa_departamentos.csv', header=true, all_varchar=true)
+  FROM read_csv($ine_dept_csv, header=true, all_varchar=true)
 )
 SELECT
   cw.source_code,

@@ -83,9 +83,9 @@ Agrupa **6 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforon
 
 ## Cuadros incluidos (6)
 
-- `c02050101` — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre (estándar, 1,170 filas, nacional)
-- `c02050102` — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre (estándar, 1,125 filas, nacional)
-- `c02050103` — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre (estándar, 1,125 filas, nacional)
+- `c02050101` — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre [base_2007_100] (estándar, 1,170 filas, nacional)
+- `c02050102` — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre [variacion_porcentual_similar_periodo_ano_anterior] (estándar, 1,125 filas, nacional)
+- `c02050103` — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre [variacion_pct] (estándar, 1,125 filas, nacional)
 - `c02050104` — Líneas móviles según departamento (estándar, 181 filas, departamento)
 - `c02050105` — Líneas móviles según modalidad de pago (prepago y postpago) (estándar, 60 filas, nacional)
 - `c02050106` — Conexiones a internet según departamento (estándar, 126 filas, departamento)

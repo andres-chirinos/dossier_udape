@@ -6,5 +6,5 @@ Correspondencias territoriales y de países con cobertura 100 % sobre `datos/`, 
 * [Crosswalk de municipios UDAPE a INE-DPA](municipios_a_ine.md) — 914 filas (`1:0`: 14, `N:1`: 900).
 * [Crosswalk de provincias UDAPE a INE-DPA](provincias_a_ine.md) — 151 filas (`1:1`: 75, `N:1`: 76).
 * [Crosswalk de ciudades UDAPE a INE-DPA](ciudades_a_ine.md) — 13 filas (`1:0`: 3, `1:1`: 10).
-* [Crosswalk de países UDAPE a ISO 3166-1 alpha-3](paises_estandar.md) — 44 filas (`1:0`: 13, `1:1`: 22, `N:1`: 9).
-* [Crosswalk de columna lugar (modelos) a INE-DPA](lugares_a_ine.md) — 31 filas (`1:0`: 9, `1:1`: 4, `N:1`: 18).
+* [Crosswalk de países UDAPE a ISO 3166-1 alpha-3](paises_estandar.md) — 44 filas (`1:0`: 13, `1:1`: 23, `N:1`: 8).
+* [Crosswalk de columna lugar (modelos) a INE-DPA](lugares_a_ine.md) — 40 filas (`1:0`: 11, `1:1`: 9, `N:1`: 20).

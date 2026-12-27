@@ -273,7 +273,7 @@ x-odkn:
 
 # Empleo y Salarios (`social/empleo_y_salarios`)
 
-Agrupa **55 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **54** cuadros jerárquicos estándar y **1** cuadros con modelo contable, con **109,676 filas** en **56 archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
+Agrupa **55 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforonda/dossier_udape`[^mauforonda_dossier]: **54** cuadros jerárquicos estándar y **1** cuadro con modelo contable, con **109,676 filas** en **56 archivos Parquet** referenciados por URL y hash SHA-256 sin duplicarlos dentro de `knowledge/`.
 
 - Contrato Plane 0 (esquemas de todos los recursos): [social_empleo_y_salarios.datapackage.yaml](social_empleo_y_salarios.datapackage.yaml)
 - Catálogo maestro: [dim_cuadros](dim_cuadros.md)
@@ -296,8 +296,8 @@ Agrupa **55 cuadros** del Dossier UDAPE[^udape_dossier] normalizados en `mauforo
 - `c03020113` — Población ocupada de 14 años o más, según tipo de administración de la unidad económica en ciudades capitales (estándar, 204 filas, ciudad)
 - `c03020114` — Horas promedio trabajadas en la semana de referencia por la población ocupada de 10 años o más, según sexo en ciudades capitales (estándar, 192 filas, ciudad)
 - `c03020115` — Población ocupada de 10 años o más, que tiene actividad secundaria, según situación en el empleo de la actividad principal en ciudades capitales (estándar, 472 filas, ciudad)
-- `c03020116` — Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades capitales (estándar, 1,830 filas, ciudad)
-- `c03020117` — Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades capitales (estándar, 1,200 filas, ciudad)
+- `c03020116` — Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades capitales [miles_personas_pct] (estándar, 1,830 filas, ciudad)
+- `c03020117` — Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades capitales [pct] (estándar, 1,200 filas, ciudad)
 - `c03020118` — Condición de actividad de la población de 10 años o más, según ciudades del eje troncal por trimestre (estándar, 1,203 filas, departamento)
 - `c03020119` — Población ocupada de 10 años o más, según sexo y situación en el empleo de su actividad principal por trimestre en ciudades capitales (estándar, 960 filas, ciudad)
 - `c03020120` — Población ocupada de 10 años o más, según sexo y rangos de edad por trimestre en ciudades capitales (estándar, 1,320 filas, ciudad)
