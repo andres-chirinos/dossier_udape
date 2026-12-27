@@ -265,6 +265,8 @@ COLUMN_LABELS = {
     "columna": "Columna",
     "fila": "Fila",
     "dato": "Dato",
+    "ifd": "IFD",
+    "tramite": "Trámite",
 }
 
 SPANISH_WORD_FIXES = {
@@ -395,7 +397,22 @@ FORBIDDEN_PATTERNS = [
     r"\bAPI\b",
     r"\bmarkdown\b",
     r"\bc\d{8}\b",
-    r"\b[a-z]+_[a-z]+\b",
+    r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b",
+    r"\bdatapackage\b",
+    r"descarga/",
+    r"codigo/",
+    r"\banio\b",
+    r"\[[^\]]+\]\(",
+    r"\]\(",
+    r"Generado con",
+    r"Actualizado en la fuente",
+    r"Cada valor se identifica por",
+    r"Valores de departamento:",
+    r"\bchuquisaca\s*\(",
+    r"\.(?:parquet|csv|json|ya?ml|md)\b",
+    r"https?://",
+    r"\(\s*\)",
+    r"`",
 ]
 FORBIDDEN_RE = re.compile("|".join(FORBIDDEN_PATTERNS), re.IGNORECASE)
 SNAKE_CASE_RE = re.compile(r"\b[a-z0-9]+_[a-z0-9_]+\b")
@@ -458,17 +475,27 @@ def sanitize_display_text(text: str | None) -> str:
     if not text:
         return ""
     s = str(text)
-    s = CODE_RE.sub("", s)
-    s = s.replace("`", "").replace("**", "").replace("*", "")
+    # 1. Strip parenthesized footnote markers (*) before removing bare asterisks (avoids empty "()")
+    s = re.sub(r"\s*\(\*+\)", "", s)
+    # 2. Unwrap Markdown links [label](url) BEFORE stripping URLs, paths, or extensions
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    # 3. Strip URLs, internal repo paths, and quadro codes
     s = re.sub(r"https?://\S+", "", s)
-    s = re.sub(r"\bdatos/\S+", "", s)
-    s = re.sub(r"\bcodigo/\S+", "", s)
-    s = re.sub(r"\.parquet\b", "", s, flags=re.IGNORECASE)
-    s = re.sub(r"\.csv\b", "", s, flags=re.IGNORECASE)
-    s = re.sub(r"\.json\b", "", s, flags=re.IGNORECASE)
-    s = re.sub(r"\.ya?ml\b", "", s, flags=re.IGNORECASE)
-    s = re.sub(r"\.md\b", "", s, flags=re.IGNORECASE)
-    s = re.sub(r"\b[a-z]+_[a-z_]+\b", lambda m: humanize_identifier(m.group(0)), s)
+    s = re.sub(r"\b(?:datos|codigo|descarga)/\S*", "", s)
+    s = CODE_RE.sub("", s)
+    # 4. Strip Markdown formatting chars and file extensions
+    s = s.replace("`", "").replace("**", "").replace("*", "")
+    s = re.sub(r"\.(?:parquet|csv|json|ya?ml|md)\b", "", s, flags=re.IGNORECASE)
+    # 5. Humanize digit-inclusive age brackets and snake_case tokens
+    s = re.sub(r"\be(\d+)_(\d+)\b", r"\1 a \2 años", s)
+    s = re.sub(
+        r"\b[a-z0-9]+_[a-z0-9_]+\b",
+        lambda m: humanize_identifier(m.group(0)),
+        s,
+    )
+    # 6. Normalize standalone ASCII "anio" to Spanish "año"
+    s = re.sub(r"\banio\b", "año", s, flags=re.IGNORECASE)
+    # 7. Collapse whitespace and trim trailing/leading punctuation artifacts
     s = re.sub(r"\s+", " ", s).strip(" ·-,;")
     return s
 
@@ -484,52 +511,72 @@ def contains_forbidden(text: str) -> str | None:
     return None
 
 
-def extract_clean_resumen(readme_path: Path, fallback_title: str) -> str:
+def _translate_backtick_col(match: re.Match[str]) -> str:
+    tok = match.group(1).strip()
+    label = COLUMN_LABELS.get(tok)
+    if label:
+        return label.lower()
+    return humanize_identifier(tok).lower()
+
+
+def extract_clean_resumen(readme_path: Path, codigo: str) -> str:
     if not readme_path.exists():
-        return f"Cifras oficiales de {fallback_title.lower()} publicadas en el Dossier de UDAPE."
+        raise FileNotFoundError(f"Missing readme.md for {codigo}: {readme_path}")
     text = readme_path.read_text(encoding="utf-8")
     # Remove fenced code blocks
     text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
-    lines = []
-    in_skip_section = False
+
+    section: str | None = None
+    que_es_lines: list[str] = []
+    fuente_lines: list[str] = []
+    stop_que_es = False
+
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if line.startswith("#"):
-            heading = strip_accents(line.lstrip("#").strip().lower())
-            in_skip_section = any(
-                k in heading
-                for k in (
-                    "consulta",
-                    "uso",
-                    "recurso",
-                    "archivo",
-                    "esquema",
-                    "identidad",
-                    "columna",
-                    "sql",
-                    "modelo",
-                    "advertencia",
-                    "variable",
-                    "tecnico",
+        if line.startswith("## "):
+            heading = strip_accents(line[3:].strip().lower())
+            if heading == "que es":
+                section = "que_es"
+                stop_que_es = False
+            elif heading == "de donde viene":
+                section = "fuente"
+            else:
+                section = "other"
+            continue
+        if line.startswith("### "):
+            if section == "que_es":
+                stop_que_es = True
+            continue
+        if not line:
+            continue
+
+        if section == "que_es" and not stop_que_es:
+            if line.startswith(("|", "-", "*", ">", "[", "!")):
+                continue
+            translated = re.sub(r"`([^`]+)`", _translate_backtick_col, line)
+            cleaned = sanitize_display_text(translated)
+            if not cleaned:
+                continue
+            hit = contains_forbidden(cleaned)
+            if hit:
+                raise AssertionError(
+                    f"Forbidden token '{hit}' in 'Qué es' of {codigo}: {cleaned!r}"
                 )
-            )
-            continue
-        if in_skip_section or not line:
-            continue
-        if line.startswith(("|", "-", "*", ">", "[", "!")):
-            continue
-        if line.lower().startswith(("select ", "with ", "from ", "where ", "paquete:")):
-            continue
-        cleaned = sanitize_display_text(line)
-        # Drop any line still containing forbidden jargon
-        if not cleaned or len(cleaned) < 25 or contains_forbidden(cleaned):
-            continue
-        lines.append(cleaned)
-        if sum(len(x) for x in lines) >= 320:
-            break
-    if not lines:
-        return f"Serie estadística oficial de {fallback_title.lower()} publicada en el Dossier de UDAPE."
-    excerpt = " ".join(lines)
+            que_es_lines.append(cleaned)
+        elif section == "fuente" and re.match(r"^-\s*Fuente\s*:", line, re.IGNORECASE):
+            raw_f = re.sub(r"^-\s*", "", line)
+            cleaned_f = sanitize_display_text(raw_f)
+            if cleaned_f and not contains_forbidden(cleaned_f):
+                fuente_lines.append(cleaned_f)
+
+    if not que_es_lines:
+        raise AssertionError(f"Empty or missing '## Qué es' section in {readme_path}")
+
+    excerpt = " ".join(que_es_lines)
+    if fuente_lines:
+        candidate_fuente = fuente_lines[0].rstrip(".") + "."
+        if len(excerpt) + 1 + len(candidate_fuente) <= 420:
+            excerpt = f"{excerpt} {candidate_fuente}"
     if len(excerpt) > 420:
         excerpt = excerpt[:417].rsplit(" ", 1)[0] + "..."
     return excerpt
@@ -550,6 +597,30 @@ def load_crosswalk(filename: str) -> dict[str, tuple[str, str]]:
     if not mapping:
         raise ValueError(f"Empty crosswalk: {path}")
     return mapping
+
+
+def load_ine_municipios() -> dict[str, str]:
+    """Load canonical municipal display names from INE DPA reference (343 rows)."""
+    path = KNOWLEDGE_DIR / "references" / "ine-dpa" / "municipios.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"Missing INE DPA municipios reference: {path}")
+    out: dict[str, str] = {}
+    with path.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            code = (row["codigo_ine"] or "").strip()
+            muni = (row["municipio"] or "").strip()
+            alias = (row["alias"] or "").strip()
+            if not code or not muni:
+                raise AssertionError(f"Invalid row in {path}: {row!r}")
+            # Prefer concise official alias for La Paz, homonyms, and AIOC/TIOC entries;
+            # keep full official name 'Santa Cruz de la Sierra' for 070101.
+            if alias and code != "070101":
+                out[code] = alias
+            else:
+                out[code] = muni
+    if len(out) != 343:
+        raise AssertionError(f"Expected 343 INE DPA municipalities, got {len(out)}")
+    return out
 
 
 def write_json(path: Path, data: Any) -> int:
@@ -619,6 +690,7 @@ def main() -> int:
     muni_xw = load_crosswalk("municipios_a_ine.csv")
     city_xw = load_crosswalk("ciudades_a_ine.csv")
     lugar_xw = load_crosswalk("lugares_a_ine.csv")
+    ine_munis = load_ine_municipios()
 
     con = duckdb.connect()
 
@@ -636,6 +708,8 @@ def main() -> int:
     var_rotulo_by_pkg: dict[str, dict[str, str]] = {}
     pkg_meta_by_paquete: dict[str, dict[str, Any]] = {}
     pkg_by_code: dict[str, Path] = {}
+    paquete_by_code: dict[str, str] = {}
+    contable_muni_parquets: list[Path] = []
 
     total_parquets = 0
     total_rows = 0
@@ -652,6 +726,7 @@ def main() -> int:
             raise FileNotFoundError(f"Missing datapackage.json for {codigo}: {dp_path}")
 
         pkg_by_code[codigo] = pkg_dir
+        paquete_by_code[codigo] = paquete
         dp = json.loads(dp_path.read_text(encoding="utf-8"))
         resources = dp.get("resources") or []
         if not resources:
@@ -709,12 +784,23 @@ def main() -> int:
             schema_rows = con.execute(
                 f"DESCRIBE SELECT * FROM read_parquet('{str(pq_path).replace(chr(39), chr(39)*2)}')"
             ).fetchall()
+            col_names = {cn for cn, *_ in schema_rows}
+            has_variable_col = "variable" in col_names
+            if is_model and "departamento" in col_names and "municipio" in col_names:
+                contable_muni_parquets.append(pq_path)
+
             columnas_out = []
             for col_name, col_type, *_ in schema_rows:
                 is_internal = col_name in INTERNAL_COLUMNS or col_name.endswith("_ruta")
-                friendly_col = humanize_identifier(col_name)
-                if contains_forbidden(friendly_col):
-                    friendly_col = "Campo"
+                if col_name == "concepto" and has_variable_col:
+                    friendly_col = "Operación"
+                else:
+                    friendly_col = humanize_identifier(col_name)
+                bad_col = contains_forbidden(friendly_col)
+                if bad_col:
+                    raise AssertionError(
+                        f"Forbidden token '{bad_col}' in column label for {codigo}/{table_id}.{col_name}: {friendly_col!r}"
+                    )
                 t_low = str(col_type).lower()
                 simple_type = (
                     "number"
@@ -733,9 +819,17 @@ def main() -> int:
             variables_out = []
             for var in res.get("x-variables") or []:
                 v_name = str(var.get("nombre") or "").strip()
-                v_rot = sanitize_display_text(var.get("rotulo") or "")
-                if not v_rot or contains_forbidden(v_rot):
+                raw_rot = str(var.get("rotulo") or "")
+                # Source x-identidades confirm leading "() " markers represent subtracted items (c01060303)
+                raw_rot = re.sub(r"^\s*\(\s*\)\s*", "(−) ", raw_rot)
+                v_rot = sanitize_display_text(raw_rot)
+                if not v_rot:
                     v_rot = humanize_identifier(v_name)
+                bad_var = contains_forbidden(v_rot)
+                if bad_var:
+                    raise AssertionError(
+                        f"Forbidden token '{bad_var}' in variable label for {codigo}/{table_id}.{v_name}: {v_rot!r}"
+                    )
                 v_tipo = str(var.get("tipo") or "").strip().lower()
                 tipo_label = {
                     "basica": "Básica",
@@ -780,6 +874,7 @@ def main() -> int:
         entry = {
             "slug": codigo,
             "titulo": titulo_clean,
+            "subtitulo": "",
             "area": AREA_LABELS[area_raw],
             "areaClave": area_raw,
             "subarea": SUBAREA_LABELS[subarea_raw],
@@ -798,7 +893,7 @@ def main() -> int:
                 if revisar
                 else None
             ),
-            "resumen": extract_clean_resumen(pkg_dir / "readme.md", titulo_clean),
+            "resumen": extract_clean_resumen(pkg_dir / "readme.md", codigo),
             "tablas": tablas_out,
         }
         catalog_out.append(entry)
@@ -809,7 +904,73 @@ def main() -> int:
     if total_rows != EXPECTED_ROWS:
         raise AssertionError(f"Expected {EXPECTED_ROWS} total rows, got {total_rows}")
 
-    # Build sanitized search-index.json
+    # Disambiguate duplicate visible titles so all 705 (titulo, subtitulo) pairs are strictly unique
+    def _dim_signature(item: dict[str, Any]) -> str:
+        skip = {"anio", "gestion", "mes", "trimestre", "semestre", "periodo", "fecha", "inicio", "fin", "valor", "preliminar", "serie", "unidad"}
+        labels = [
+            col["label"].lower()
+            for col in item["tablas"][0]["columnas"]
+            if not col["interna"] and col["tipo"] == "string" and col["key"] not in skip
+        ]
+        if not labels:
+            return ""
+        if len(labels) == 1:
+            return f"por {labels[0]}"
+        return f"por {', '.join(labels[:-1])} y {labels[-1]}"
+
+    by_title: dict[str, list[dict[str, Any]]] = {}
+    for item in catalog_out:
+        by_title.setdefault(item["titulo"], []).append(item)
+
+    for grp in by_title.values():
+        if len(grp) <= 1:
+            continue
+        for item in grp:
+            parts = [item["periodo"]]
+            if item["unidad"] != "Unidad según serie":
+                parts.append(item["unidad"])
+            item["subtitulo"] = " · ".join(parts)
+
+        # Resolve any remaining collisions inside this title group
+        sub_counts: dict[str, list[dict[str, Any]]] = {}
+        for item in grp:
+            sub_counts.setdefault(item["subtitulo"], []).append(item)
+        for sub_grp in sub_counts.values():
+            if len(sub_grp) <= 1:
+                continue
+            sigs = {_dim_signature(it) for it in sub_grp}
+            if len(sigs) == len(sub_grp):
+                for it in sub_grp:
+                    sig = _dim_signature(it)
+                    if sig:
+                        it["subtitulo"] = f"{it['subtitulo']} · {sig}"
+                continue
+            row_counts = {it["filas"] for it in sub_grp}
+            if len(row_counts) == len(sub_grp) and len(sub_grp) == 2:
+                ordered = sorted(sub_grp, key=lambda x: x["filas"])
+                ordered[0]["subtitulo"] = f"{ordered[0]['subtitulo']} · agregado"
+                ordered[1]["subtitulo"] = f"{ordered[1]['subtitulo']} · desagregado"
+                continue
+            if any("copia_de_" in paquete_by_code[it["slug"]] for it in sub_grp):
+                for it in sub_grp:
+                    suffix = (
+                        "copia de referencia en la fuente"
+                        if "copia_de_" in paquete_by_code[it["slug"]]
+                        else "serie principal"
+                    )
+                    it["subtitulo"] = f"{it['subtitulo']} · {suffix}"
+                continue
+            # Generic deterministic fallback if future upstream adds identical duplicate tables
+            for idx, it in enumerate(sorted(sub_grp, key=lambda x: x["slug"]), start=1):
+                it["subtitulo"] = f"{it['subtitulo']} · versión {idx}"
+
+    unique_pairs = {(c["titulo"], c["subtitulo"]) for c in catalog_out}
+    if len(unique_pairs) != EXPECTED_CUADROS:
+        raise AssertionError(
+            f"Duplicate (titulo, subtitulo) pairs remain: {len(unique_pairs)} != {EXPECTED_CUADROS}"
+        )
+
+    # Build sanitized search-index.json (uncapped so all municipalities/products remain searchable)
     etiquetas_path = DATOS_DIR / "etiquetas.parquet"
     etiq_rows = con.execute(
         f"SELECT paquete, columna, etiqueta FROM read_parquet('{str(etiquetas_path).replace(chr(39), chr(39)*2)}')"
@@ -845,7 +1006,6 @@ def main() -> int:
         else:
             val_str = sanitize_display_text(val_str)
 
-        # Strip any residual snake_case / code / forbidden jargon token
         if not val_str or contains_forbidden(val_str):
             continue
 
@@ -854,8 +1014,6 @@ def main() -> int:
         if norm_key in seen:
             continue
         cur_list = kw_by_pkg.setdefault(paquete, [])
-        if sum(len(x) + 1 for x in cur_list) > 1100:
-            continue
         seen.add(norm_key)
         cur_list.append(val_str)
 
@@ -916,18 +1074,16 @@ def main() -> int:
         )
 
     for entry in catalog_out:
-        paquete = next(
-            p for p, m in pkg_meta_by_paquete.items() if m["slug"] == entry["slug"]
-        )
+        paquete = paquete_by_code[entry["slug"]]
         kw_tokens = kw_by_pkg.get(paquete, [])
         kw_str = " ".join(kw_tokens)
-        if contains_forbidden(kw_str):
-            # Final defense: strip offending word
-            kw_str = " ".join(t for t in kw_str.split() if not contains_forbidden(t))
+        detail = f"{entry['area']} · {entry['subarea']} · {entry['periodo']} · {entry['territorio']}"
+        if entry["subtitulo"]:
+            detail = f"{entry['area']} · {entry['subarea']} · {entry['subtitulo']} · {entry['territorio']}"
         search_index.append(
             {
                 "label": entry["titulo"],
-                "detail": f"{entry['area']} · {entry['subarea']} · {entry['periodo']} · {entry['territorio']}",
+                "detail": detail,
                 "kind": entry["tipo"],
                 "href": f"datos/?cuadro={entry['slug']}",
                 "keywords": f"{entry['subarea']} {entry['territorio']} {entry['frecuencia']} {kw_str}".strip(),
@@ -1126,6 +1282,7 @@ def main() -> int:
                 "cuadro": "c03020102",
                 "titulo": "Tasa de desocupación trimestral nacional",
                 "unidad": "Porcentaje",
+                "nota": "2020 T2–T4 no disponibles; 2024 T3 ausente en la fuente; 2023 T3 usa la primera serie publicada (2,7% frente a 2,6%).",
                 "ultimo": emp_latest,
                 "puntos": empleo_series,
             },
@@ -1179,17 +1336,34 @@ def main() -> int:
         for r, v in con.execute(
             f"SELECT rama_actividad, valor FROM read_parquet('{pq_file('c01010102')}') "
             "WHERE anio = (SELECT MAX(anio) FROM read_parquet('" + pq_file("c01010102") + "')) "
-            "AND es_agregado = true AND valor IS NOT NULL "
-            "AND regexp_matches(rama_actividad, '^[0-9]+\\.') "
-            "ORDER BY valor DESC LIMIT 10"
+            "AND valor IS NOT NULL "
+            "AND regexp_matches(rama_actividad, '^[0-9]+\\.\\s') "
+            "ORDER BY valor DESC"
         ).fetchall()
     ]
+    if len(pib_ramas_2024) != 10 or len({r["rama"] for r in pib_ramas_2024}) != 10:
+        raise AssertionError(
+            f"Expected 10 distinct top-level GDP branches from c01010102, got {len(pib_ramas_2024)}: {pib_ramas_2024!r}"
+        )
+    exp_off_row = con.execute(
+        f"SELECT valor FROM read_parquet('{pq_file('c01020201')}') "
+        f"WHERE anio = {int(exp_latest_year)} AND concepto = 'TOTAL VALOR OFICIAL'"
+    ).fetchone()
+    if exp_off_row is None or exp_off_row[0] is None:
+        raise AssertionError(f"Missing TOTAL VALOR OFICIAL for c01020201 year {exp_latest_year}")
+    exp_off_val = round(float(exp_off_row[0]), 1)
+    exp_off_es = f"{exp_off_val:,.1f}".replace(",", "_").replace(".", ",").replace("_", ".")
     economia_view = {
         "kpis": [
             {"label": "Cuadros", "value": sum(1 for x in catalog_out if x["areaClave"] == "macroeconomico"), "delta": "6 subáreas macroeconómicas"},
             {"label": f"PIB {pib_latest['anio']}", "value": pib_latest["valor"], "unit": "%", "delta": "Crecimiento real anual", "tone": "accent"},
             {"label": f"Inflación {infl_latest['fecha']}", "value": infl_latest["valor"], "unit": "%", "delta": "Variación a doce meses", "tone": "danger"},
-            {"label": f"Exportaciones {exp_latest_year}", "value": exp_latest_total, "unit": "M$", "delta": "Valor oficial en millones"},
+            {
+                "label": f"Exportaciones {exp_latest_year}",
+                "value": exp_latest_total,
+                "unit": "M$",
+                "delta": f"Subtotal (total oficial {exp_off_es} M)",
+            },
         ],
         "subareas": area_subareas("macroeconomico"),
         "pibRamas": {
@@ -1220,13 +1394,39 @@ def main() -> int:
             "ORDER BY anio"
         ).fetchall()
     ]
+    # Reconcile annual official total rows (mes IS NULL, es_agregado = true) against sum of 12 monthly rows
+    turismo_recon = con.execute(
+        f"SELECT anio, "
+        "COUNT(*) FILTER (WHERE mes IS NULL AND es_agregado = true) AS n_tot, "
+        "COUNT(*) FILTER (WHERE mes IS NOT NULL AND es_agregado = false) AS n_mes, "
+        "SUM(CASE WHEN mes IS NULL AND es_agregado = true THEN valor ELSE 0 END) AS tot_val, "
+        "SUM(CASE WHEN mes IS NOT NULL AND es_agregado = false THEN valor ELSE 0 END) AS mes_sum "
+        f"FROM read_parquet('{pq_file('c02060101')}') "
+        "WHERE valor IS NOT NULL AND anio >= 2005 GROUP BY anio ORDER BY anio"
+    ).fetchall()
+    for yr, n_tot, n_mes, tot_val, mes_sum in turismo_recon:
+        if n_tot != 1 or n_mes != 12:
+            raise AssertionError(
+                f"c02060101 unexpected row structure for {yr}: n_tot={n_tot}, n_mes={n_mes}"
+            )
+        diff = abs(float(tot_val) - float(mes_sum))
+        if (yr >= 2007 and diff > 0) or diff > 2:
+            raise AssertionError(
+                f"c02060101 annual vs monthly mismatch for {yr}: tot={tot_val}, sum_mes={mes_sum}"
+            )
     turismo_series = [
         {"anio": int(a), "valor": round(float(v))}
         for a, v in con.execute(
-            f"SELECT anio, SUM(valor) FROM read_parquet('{pq_file('c02060101')}') "
-            "WHERE valor IS NOT NULL AND anio >= 2005 GROUP BY anio ORDER BY anio"
+            f"SELECT anio, valor FROM read_parquet('{pq_file('c02060101')}') "
+            "WHERE mes IS NULL AND es_agregado = true AND valor IS NOT NULL AND anio >= 2005 "
+            "ORDER BY anio"
         ).fetchall()
     ]
+    turismo_by_yr = {p["anio"]: p["valor"] for p in turismo_series}
+    if turismo_by_yr.get(2025) != 1_145_165 or turismo_by_yr.get(2006) != 512_433:
+        raise AssertionError(
+            f"c02060101 annual totals failed check: 2025={turismo_by_yr.get(2025)}, 2006={turismo_by_yr.get(2006)}"
+        )
     regalias_series = [
         {"anio": int(a), "valor": round(float(v) / 1000.0, 1)}
         for a, v in con.execute(
@@ -1253,7 +1453,11 @@ def main() -> int:
         "subareas": area_subareas("sectorial"),
         "litio": {"cuadro": "c02090101", "puntos": litio_series},
         "invofim": {"cuadro": "c02030101", "puntos": invofim_series},
-        "turismo": {"cuadro": "c02060101", "puntos": turismo_series},
+        "turismo": {
+            "cuadro": "c02060101",
+            "nota": "Cifras preliminares para 2023–2025.",
+            "puntos": turismo_series,
+        },
         "regalias": {"cuadro": "c02020108", "puntos": regalias_series},
         "agro": {"cuadro": "c02040105", "puntos": agro_top},
     }
@@ -1270,20 +1474,15 @@ def main() -> int:
     matricula_series = [
         {"anio": int(a), "valor": round(float(v))}
         for a, v in con.execute(
-            f"SELECT anio, SUM(valor) FROM read_parquet('{pq_file('c03030203')}') "
-            "WHERE municipio IS NULL AND departamento IS NULL AND valor IS NOT NULL "
-            "GROUP BY anio ORDER BY anio"
+            f"SELECT anio, valor FROM read_parquet('{pq_file('c03030203')}') "
+            "WHERE municipio IS NULL AND departamento IS NULL AND es_agregado = true "
+            "AND valor IS NOT NULL ORDER BY anio"
         ).fetchall()
     ]
-    if not matricula_series:
-        matricula_series = [
-            {"anio": int(a), "valor": round(float(v))}
-            for a, v in con.execute(
-                f"SELECT anio, SUM(valor) FROM read_parquet('{pq_file('c03030203')}') "
-                "WHERE es_agregado = false AND valor IS NOT NULL "
-                "GROUP BY anio ORDER BY anio"
-            ).fetchall()
-        ]
+    if len(matricula_series) != 26:
+        raise AssertionError(
+            f"Expected 26 annual total rows from c03030203, got {len(matricula_series)}"
+        )
     sociedad_view = {
         "kpis": [
             {"label": "Cuadros", "value": sum(1 for x in catalog_out if x["areaClave"] == "social"), "delta": "10 subáreas sociales"},
@@ -1311,6 +1510,24 @@ def main() -> int:
             return None
         return code_ine, CANONICAL_DEPTOS[code_ine]
 
+    def lookup_muni_ine(raw_d: str, canon_d: str, raw_m: str) -> str | None:
+        m_clean = str(raw_m).strip()
+        key = f"{raw_d}|{m_clean}"
+        if key not in muni_xw:
+            key = f"{canon_d}|{m_clean}"
+        if key not in muni_xw:
+            raise AssertionError(
+                f"Unmapped municipal key in municipios_a_ine.csv: raw=({raw_d!r}, {m_clean!r}), canon_d={canon_d!r}"
+            )
+        tgt, card = muni_xw[key]
+        if not tgt or card == "1:0":
+            return None
+        if tgt not in ine_munis:
+            raise AssertionError(
+                f"Crosswalk target {tgt!r} for {key!r} missing from ine-dpa/municipios.csv"
+            )
+        return ine_munis[tgt]
+
     def load_dept_metric(code: str, sql: str) -> dict[str, float]:
         out: dict[str, float] = {}
         for raw_d, val in con.execute(sql).fetchall():
@@ -1318,6 +1535,10 @@ def main() -> int:
             if mapped is None or val is None:
                 continue
             _, canon = mapped
+            if canon in out:
+                raise AssertionError(
+                    f"Duplicate canonical department {canon!r} in {code}: {out[canon]} vs {val}"
+                )
             out[canon] = float(val)
         if len(out) != 9:
             raise AssertionError(
@@ -1376,11 +1597,12 @@ def main() -> int:
             }
         )
 
-    # Municipal table combining Censo 2024 population (c03010104) joined via PR #1 crosswalk
+    # Municipal table combining Censo 2024 population (c03010104) joined via PR #1 crosswalk + INE DPA
     muni_rows = con.execute(
         f"SELECT departamento, municipio, valor FROM read_parquet('{pq_file('c03010104')}') "
         "WHERE anio = 2024 AND area_geografica IS NULL "
-        "AND municipio IS NOT NULL AND valor IS NOT NULL ORDER BY valor DESC"
+        "AND municipio IS NOT NULL AND valor IS NOT NULL "
+        "ORDER BY valor DESC, departamento ASC, municipio ASC"
     ).fetchall()
     municipios_out = []
     for raw_d, raw_m, val in muni_rows:
@@ -1388,13 +1610,14 @@ def main() -> int:
         if mapped_d is None:
             continue
         _, canon_d = mapped_d
-        m_clean = str(raw_m).strip()
-        key = f"{raw_d}|{m_clean}"
-        if key not in muni_xw:
-            key = f"{canon_d}|{m_clean}"
+        canon_m = lookup_muni_ine(str(raw_d).strip(), canon_d, str(raw_m))
+        if canon_m is None:
+            raise AssertionError(
+                f"Unexpected 1:0 aggregate municipality in c03010104: ({raw_d!r}, {raw_m!r})"
+            )
         municipios_out.append(
             {
-                "municipio": m_clean,
+                "municipio": canon_m,
                 "departamento": canon_d,
                 "poblacion": round(float(val)),
             }
@@ -1404,47 +1627,35 @@ def main() -> int:
             f"Expected 343 municipal total rows from c03010104 (2024), got {len(municipios_out)}"
         )
 
-    # Annual IDH transfers by municipality (c01030805/transferencias_anual.parquet)
+    # Annual IDH transfers by municipality (c01030805/transferencias_anual.parquet) via INE DPA crosswalk
     idh_muni_latest = con.execute(
         f"SELECT MAX(anio) FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}')"
+    ).fetchone()[0]
+    idh_muni_count_2025 = con.execute(
+        f"SELECT COUNT(DISTINCT (departamento, municipio)) FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}') "
+        f"WHERE anio = {int(idh_muni_latest)} AND variable = 'transferencia' "
+        "AND valor IS NOT NULL AND municipio != 'total' AND departamento != 'total'"
     ).fetchone()[0]
     idh_muni_rows = con.execute(
         f"SELECT departamento, municipio, valor FROM read_parquet('{pq_file('c01030805', 'transferencias_anual.parquet')}') "
         f"WHERE anio = {int(idh_muni_latest)} AND variable = 'transferencia' "
         "AND valor IS NOT NULL AND municipio != 'total' AND departamento != 'total' "
-        "ORDER BY valor DESC LIMIT 65"
+        "ORDER BY valor DESC, departamento ASC, municipio ASC LIMIT 65"
     ).fetchall()
-    muni_name_overrides = {
-        "santa_cruz_sierra": "Santa Cruz de la Sierra",
-        "alto_paz": "El Alto",
-        "la_paz": "La Paz",
-        "cochabamba": "Cochabamba",
-        "sucre": "Sucre",
-        "oruro": "Oruro",
-        "potosi": "Potosí",
-        "tarija": "Tarija",
-        "trinidad": "Trinidad",
-        "cobija": "Cobija",
-        "sacaba": "Sacaba",
-        "quillacollo": "Quillacollo",
-        "montero": "Montero",
-        "warnes": "Warnes",
-        "yacuiba": "Yacuiba",
-        "riberalta": "Riberalta",
-        "viacha": "Viacha",
-        "villa_tunari": "Villa Tunari",
-    }
     transferencias_muni = []
     for raw_d, raw_m, val in idh_muni_rows:
         mapped_d = norm_dept(raw_d)
         if mapped_d is None:
             continue
         _, canon_d = mapped_d
-        raw_ms = str(raw_m).strip()
-        friendly_m = muni_name_overrides.get(raw_ms) or humanize_identifier(raw_ms)
+        canon_m = lookup_muni_ine(str(raw_d).strip(), canon_d, str(raw_m))
+        if canon_m is None:
+            raise AssertionError(
+                f"Unexpected 1:0 aggregate municipality in c01030805 top transfers: ({raw_d!r}, {raw_m!r})"
+            )
         transferencias_muni.append(
             {
-                "municipio": friendly_m,
+                "municipio": canon_m,
                 "departamento": canon_d,
                 "monto": round(float(val), 2),
                 "anio": int(idh_muni_latest),
@@ -1452,6 +1663,44 @@ def main() -> int:
         )
         if len(transferencias_muni) >= 60:
             break
+
+    # Build municipios-map.json covering ALL Contable (departamento, municipio) pairs
+    municipios_map: dict[str, str] = {}
+    for pq_path in contable_muni_parquets:
+        pq_sql = str(pq_path).replace("'", "''")
+        pairs = con.execute(
+            f"SELECT DISTINCT departamento, municipio FROM read_parquet('{pq_sql}') "
+            "WHERE departamento IS NOT NULL AND municipio IS NOT NULL"
+        ).fetchall()
+        for raw_d, raw_m in pairs:
+            rd = str(raw_d).strip()
+            rm = str(raw_m).strip()
+            key = f"{rd}|{rm}"
+            if key in municipios_map:
+                continue
+            mapped_d = norm_dept(rd)
+            if mapped_d is None:
+                if rm.lower() == "total":
+                    municipios_map[key] = "Total"
+                    continue
+                raise AssertionError(
+                    f"Non-total municipality under aggregate department in {pq_path.name}: {key!r}"
+                )
+            _, canon_d = mapped_d
+            canon_m = lookup_muni_ine(rd, canon_d, rm)
+            if canon_m is None:
+                if rm.lower() == "total":
+                    municipios_map[key] = "Total"
+                else:
+                    raise AssertionError(
+                        f"Unexpected non-total 1:0 municipality in {pq_path.name}: {key!r}"
+                    )
+            else:
+                municipios_map[key] = canon_m
+    if len(municipios_map) != 360:
+        raise AssertionError(
+            f"Expected 360 distinct Contable (departamento, municipio) pairs, got {len(municipios_map)}"
+        )
 
     # Capital cities poverty lines (c03060401/por_ciudad.parquet — kept distinct from por_departamento!)
     city_rows = con.execute(
@@ -1477,6 +1726,7 @@ def main() -> int:
             rec["extrema"] = round(float(val), 1)
     ciudades_out = sorted(ciudades_map.values(), key=lambda r: -(r["moderada"] or 0))
 
+    omitted_idh = len(municipios_out) - int(idh_muni_count_2025)
     territorio_view = {
         "kpis": [
             {"label": "Departamentos", "value": 9, "delta": "212 cuadros departamentales"},
@@ -1495,6 +1745,12 @@ def main() -> int:
         "departamentos": departamentos_tabla,
         "municipios": municipios_out,
         "transferencias": transferencias_muni,
+        "notaTransferencias": (
+            f"Principales 60 de {int(idh_muni_count_2025)} municipios con registro en {int(idh_muni_latest)} "
+            f"({omitted_idh} autonomías indígenas no figuran desagregadas en la fuente)."
+            if omitted_idh > 0
+            else f"Principales 60 de {int(idh_muni_count_2025)} municipios con registro en {int(idh_muni_latest)}."
+        ),
         "ciudades": ciudades_out,
         "notaPib": "El Dossier de UDAPE no publica producto interno bruto por departamento. Esta vista compara indicadores demográficos, sociales y de conectividad efectivamente disponibles.",
     }
@@ -1520,9 +1776,11 @@ def main() -> int:
     assert_clean_structure(sectores_view, "sectores", ignore_keys)
     assert_clean_structure(sociedad_view, "sociedad", ignore_keys)
     assert_clean_structure(territorio_view, "territorio", ignore_keys)
+    assert_clean_structure(list(municipios_map.values()), "municipios_map", set())
 
     b_cat = write_json(OUT_DIR / "catalog.json", catalog_out)
     b_idx = write_json(OUT_DIR / "search-index.json", search_index)
+    b_muni = write_json(OUT_DIR / "municipios-map.json", dict(sorted(municipios_map.items())))
     write_json(OUT_DIR / "views" / "resumen.json", resumen_view)
     write_json(OUT_DIR / "views" / "economia.json", economia_view)
     write_json(OUT_DIR / "views" / "sectores.json", sectores_view)
@@ -1534,7 +1792,8 @@ def main() -> int:
     print(
         f"Sync OK: {len(catalog_out)} cuadros, {total_parquets} parquets, {total_rows:,} filas | "
         f"CSV={csv_bytes/1048576:.2f} MB, Parquet={pq_bytes/1048576:.2f} MB, "
-        f"catalog={b_cat/1024:.1f} KB, search-index={b_idx/1024:.1f} KB"
+        f"catalog={b_cat/1024:.1f} KB, search-index={b_idx/1024:.1f} KB, "
+        f"municipios-map={b_muni/1024:.1f} KB ({len(municipios_map)} pares)"
     )
     return 0
 
