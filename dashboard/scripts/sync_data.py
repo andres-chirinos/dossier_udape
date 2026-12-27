@@ -436,6 +436,8 @@ TITLE_TYPOS: list[tuple[str, str]] = [
     (r"\bhumanistico\b", "humanístico"),
     (r"\bMatricula\b", "Matrícula"),
     (r"\bmatricula\b", "matrícula"),
+    (r"\bPoblacion\b", "Población"),
+    (r"\bpoblacion\b", "población"),
     (r"\bsegun\b", "según"),
     (r"\batentidos\b", "atendidos"),
     (r"\brecaidas\b", "recaídas"),
@@ -545,7 +547,7 @@ ACTIVIDAD_SHORT_LABELS: dict[str, str] = {
 }
 
 TOTAL_ROTULO_RE = re.compile(
-    r"\b(total|subtotal|resultado|utilidad|d[eé]ficit|super[aá]vit|ahorro|saldo|flujo neto|pasivo y patrimonio|patrimonio neto)\b",
+    r"\b(total|subtotal|resultado|utilidad|d[eé]ficit|super[aá]vit|ahorro\s+(?:corriente|neto|p[uú]blico|interno|externo|nacional|total)|saldo|flujo neto|pasivo y patrimonio|patrimonio neto)\b",
     re.IGNORECASE,
 )
 
@@ -646,6 +648,8 @@ def compute_accounting_levels(
 
     excluded_prefixes = ("sup_def_", "def_", "saldo_", "resultado_", "ahorro_", "brecha_")
     balance_lhs = {"activo", "total_activo", "activos"}
+    cross_block_lhs = balance_lhs | {"oferta_final"}
+    cross_block_rhs = {"demanda_final", "pasivo_patrimonio"}
 
     for ident in x_idents:
         formula = str(ident.get("formula") or "").strip()
@@ -665,7 +669,11 @@ def compute_accounting_levels(
         ):
             continue
         rhs_tokens = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", rhs_raw)
-        if len(rhs_tokens) < 2:
+        if not rhs_tokens:
+            continue
+        if len(rhs_tokens) == 1 and (
+            lhs_low in cross_block_lhs or rhs_tokens[0].lower() in cross_block_rhs
+        ):
             continue
         rhs_low_set = {t.lower() for t in rhs_tokens}
         if lhs_low in balance_lhs and any(
@@ -2690,6 +2698,7 @@ def main() -> int:
             "seq_blue",
             "SELECT anio, departamento, valor FROM read_parquet('{pq}') "
             "WHERE departamento IS NOT NULL AND valor IS NOT NULL",
+            nacional_label="Suma departamental",
             nota="Cifras preliminares para 2023–2025.",
             titulo_override="Líneas móviles activas por departamento",
         ),
