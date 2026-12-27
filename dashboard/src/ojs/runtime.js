@@ -70,11 +70,29 @@ export function createOjsModule() {
   return { runtime, main, Plot, d3 };
 }
 
+const _chartVars = new WeakMap();
+
 export function defineChart(main, name, target, fn, deps = []) {
   const el = resolveEl(target);
   if (!el) return null;
+  let modMap = _chartVars.get(main);
+  if (!modMap) {
+    modMap = new Map();
+    _chartVars.set(main, modMap);
+  }
+  const prev = modMap.get(name);
+  if (prev) {
+    prev.variable.delete();
+    prev.host.remove();
+    modMap.delete(name);
+  }
   el.innerHTML = '';
-  return main.variable(Inspector.into(el)()).define(name, deps, fn);
+  const host = document.createElement('div');
+  host.className = 'chart-mount';
+  el.appendChild(host);
+  const variable = main.variable(Inspector.into(host)()).define(name, deps, fn);
+  modMap.set(name, { variable, host });
+  return variable;
 }
 
 export function defineResponsiveWidth(main, target, minWidth = 280, maxWidth = 1120) {
@@ -271,6 +289,247 @@ function lookupDeptoVal(valuesByDepto, depto) {
   return null;
 }
 
+export function fmtCompactEs(v) {
+  const n = toNum(v);
+  if (n === null) return '—';
+  if (n === 0) return '0';
+  const abs = Math.abs(n);
+  if (abs >= 1e6) {
+    const val = n / 1e6;
+    const digits = abs >= 1e7 || Number.isInteger(val) ? 0 : 1;
+    return `${fmtDec(val, digits)}M`;
+  }
+  if (abs >= 1000) {
+    const val = n / 1000;
+    const digits = abs >= 1e4 || Math.abs(val - Math.round(val)) < 1e-6 ? 0 : 1;
+    return `${fmtDec(val, digits)}k`;
+  }
+  return fmtInt(n);
+}
+
+function estimateTickLabelWidth(label) {
+  return String(label ?? '').length * 8 + 6;
+}
+
+function greedyFilterTicks(candidates, xPx, formatTick, minGapPx, minSpacingPx = 0) {
+  const kept = [];
+  let lastX = -Infinity;
+  let lastW = 0;
+  for (const val of candidates) {
+    const x = xPx(val);
+    const w = estimateTickLabelWidth(formatTick(val));
+    if (kept.length === 0) {
+      kept.push(val);
+      lastX = x;
+      lastW = w;
+      continue;
+    }
+    const minDist = Math.max(minSpacingPx, (lastW + w) / 2 + minGapPx);
+    if (x - lastX >= minDist) {
+      kept.push(val);
+      lastX = x;
+      lastW = w;
+    }
+  }
+  return kept;
+}
+
+export function computeYearTicks(
+  years,
+  plotWidth,
+  { minSpacingPx = 50, includeLast = true } = {},
+) {
+  const unique = [...new Set((years || []).map((y) => Number(y)).filter((y) => Number.isFinite(y)))]
+    .map((y) => Math.round(y))
+    .sort((a, b) => a - b);
+  if (unique.length <= 1) return unique;
+
+  const minY = unique[0];
+  const maxY = unique[unique.length - 1];
+  const span = Math.max(1, maxY - minY);
+  const effWidth = Math.max(80, Number(plotWidth) || 240);
+  const xPx = (y) => ((y - minY) / span) * effWidth;
+  const maxTicks = Math.max(2, Math.floor(effWidth / minSpacingPx));
+
+  // For short sparse series (e.g. census years [1976, 1992, 2001, 2012, 2024]), filter exact years directly
+  if (unique.length <= 6) {
+    const kept = greedyFilterTicks(unique, xPx, (y) => String(y), 12, minSpacingPx);
+    if (includeLast && kept[kept.length - 1] !== maxY) {
+      const lastDist = kept.length ? xPx(maxY) - xPx(kept[kept.length - 1]) : Infinity;
+      if (lastDist >= minSpacingPx) kept.push(maxY);
+      else if (kept.length >= 2 && xPx(maxY) - xPx(kept[kept.length - 2]) >= minSpacingPx) {
+        kept[kept.length - 1] = maxY;
+      } else if (kept.length === 1) {
+        kept.push(maxY);
+      }
+    }
+    return kept;
+  }
+
+  const steps = [1, 2, 5, 10, 20, 25, 50, 100];
+  let candidates = [];
+  for (const step of steps) {
+    const arr = [];
+    const first = Math.ceil(minY / step) * step;
+    for (let y = first; y <= maxY; y += step) arr.push(y);
+    if (arr.length <= maxTicks) {
+      candidates = arr;
+      break;
+    }
+  }
+  if (!candidates.length) candidates = [minY, maxY];
+
+  let kept = greedyFilterTicks(candidates, xPx, (y) => String(y), 12, minSpacingPx);
+  if (!kept.length) kept = [minY];
+
+  if (includeLast && kept[kept.length - 1] !== maxY) {
+    const last = kept[kept.length - 1];
+    if (xPx(maxY) - xPx(last) >= minSpacingPx) {
+      kept.push(maxY);
+    } else if (kept.length >= 2 && xPx(maxY) - xPx(kept[kept.length - 2]) >= minSpacingPx) {
+      kept[kept.length - 1] = maxY;
+    } else if (kept.length === 1 && effWidth >= minSpacingPx) {
+      kept.push(maxY);
+    }
+  }
+
+  // Final pairwise safety pass (never return overlapping adjacent years)
+  return greedyFilterTicks(kept, xPx, (y) => String(y), 12, minSpacingPx);
+}
+
+export function computeNumericXTicks(
+  minVal,
+  maxVal,
+  plotWidth,
+  formatTick = (d) => fmtInt(d),
+  { minGapPx = 14, maxTicks = 6, includeZero = false } = {},
+) {
+  const lo = toNum(minVal);
+  const hi = toNum(maxVal);
+  if (lo === null || hi === null || hi <= lo) return lo === null ? [] : [lo];
+
+  const effWidth = Math.max(80, Number(plotWidth) || 240);
+  const span = hi - lo;
+  const xPx = (v) => ((v - lo) / span) * effWidth;
+  const fits = (arr) => {
+    for (let i = 1; i < arr.length; i += 1) {
+      const wA = estimateTickLabelWidth(formatTick(arr[i - 1]));
+      const wB = estimateTickLabelWidth(formatTick(arr[i]));
+      if (xPx(arr[i]) - xPx(arr[i - 1]) - (wA + wB) / 2 < minGapPx) return false;
+    }
+    return true;
+  };
+
+  const upperN = Math.min(maxTicks, Math.max(2, Math.floor(effWidth / 44)));
+  for (let n = upperN; n >= 2; n -= 1) {
+    let ticks = d3.ticks(lo, hi, n).filter((t) => t >= lo - 1e-9 && t <= hi + 1e-9);
+    if (includeZero && lo < 0 && hi > 0 && !ticks.includes(0)) {
+      ticks = [...ticks, 0].sort((a, b) => a - b);
+    }
+    if (ticks.length >= 2 && fits(ticks)) return ticks;
+  }
+
+  const fallback =
+    includeZero && lo < 0 && hi > 0 ? [lo, 0, hi] : [lo, hi];
+  const filtered = greedyFilterTicks(fallback, xPx, formatTick, minGapPx);
+  return filtered.length ? filtered : [lo];
+}
+
+export function computeDateTicks(
+  minDate,
+  maxDate,
+  plotWidth,
+  { minSpacingPx = 62, maxTicks = 8, formatTick = (d) => String(d.getFullYear()) } = {},
+) {
+  const d0 = minDate instanceof Date ? minDate : new Date(minDate);
+  const d1 = maxDate instanceof Date ? maxDate : new Date(maxDate);
+  const t0 = d0.getTime();
+  const t1 = d1.getTime();
+  if (!Number.isFinite(t0) || !Number.isFinite(t1)) return [];
+  if (t1 <= t0) return [d0];
+
+  const effWidth = Math.max(80, Number(plotWidth) || 240);
+  const maxCount = Math.max(2, Math.min(maxTicks, Math.floor(effWidth / minSpacingPx)));
+  const candidates = d3.scaleTime().domain([d0, d1]).ticks(maxCount);
+  const span = t1 - t0;
+  const xPx = (d) => ((d.getTime() - t0) / span) * effWidth;
+  return greedyFilterTicks(candidates, xPx, formatTick, 14, minSpacingPx);
+}
+
+export function renderSubareaCards(containerId, subareas, areaKey) {
+  const host = typeof containerId === 'string' ? document.getElementById(containerId) : containerId;
+  if (!host) return;
+  const base = getBaseUrl();
+  host.innerHTML = '';
+
+  for (const sub of subareas || []) {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const header = document.createElement('div');
+    header.className = 'card-header';
+    const heading = document.createElement('div');
+    heading.className = 'card-heading';
+    const h3 = document.createElement('h3');
+    h3.className = 'card-title';
+    h3.textContent = sub.nombre;
+    const desc = document.createElement('p');
+    desc.className = 'card-desc';
+    desc.textContent = `${fmtInt(sub.cuadros)} cuadros · ${sub.periodo}`;
+    heading.append(h3, desc);
+
+    const linkAll = document.createElement('a');
+    linkAll.className = 'btn';
+    linkAll.href = `${base}datos/?area=${encodeURIComponent(areaKey)}&subarea=${encodeURIComponent(sub.clave)}`;
+    linkAll.textContent = 'Explorar';
+    header.append(heading, linkAll);
+    card.appendChild(header);
+
+    const ul = document.createElement('ul');
+    ul.className = 'series-link-list';
+    for (const item of sub.destacados || []) {
+      const li = document.createElement('li');
+      li.className = 'series-link-item';
+      const a = document.createElement('a');
+      a.className = 'series-link-title';
+      a.href = `${base}datos/?cuadro=${encodeURIComponent(item.slug)}`;
+      a.textContent = item.titulo;
+      const meta = document.createElement('span');
+      meta.className = 'series-link-meta';
+      meta.textContent = [item.periodo, item.unidad, item.territorio].filter(Boolean).join(' · ');
+      li.append(a, meta);
+      ul.appendChild(li);
+    }
+    card.appendChild(ul);
+    host.appendChild(card);
+  }
+}
+
+export function initScrollHints(scroller) {
+  const el = resolveEl(scroller);
+  if (!el || typeof IntersectionObserver === 'undefined') return;
+  if (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline', 'scroll()')) return;
+  const first = el.firstElementChild;
+  const last = el.lastElementChild;
+  if (!first || !last) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        if (target === first) el.classList.toggle('more-start', intersectionRatio < 1);
+        if (target === last) el.classList.toggle('more-end', intersectionRatio < 1);
+      }
+    },
+    { root: el, threshold: 1, rootMargin: '1px' },
+  );
+  observer.observe(first);
+  observer.observe(last);
+}
+
+const CHOROPLETH_PALETTES = {
+  seq_blue: ['#EBF2F6', '#1D4E6E'],
+  seq_danger: ['#F9ECEA', '#B84A39'],
+};
+
 export function renderBoliviaChoropleth(container, options = {}) {
   const host = resolveEl(container);
   const {
@@ -280,9 +539,15 @@ export function renderBoliviaChoropleth(container, options = {}) {
     legendLabel = 'Valor departamental',
     selectedDepto = null,
     onSelect = null,
-    colorRange = ['#EBF2F6', '#1D4E6E'],
+    onSelectDepto = null,
+    palette = null,
+    colorRange = null,
+    domain = null,
     emptyLabel = 'Sin dato',
   } = options;
+
+  const resolvedRange =
+    (palette && CHOROPLETH_PALETTES[palette]) || colorRange || CHOROPLETH_PALETTES.seq_blue;
 
   const wrap = document.createElement('div');
   wrap.className = 'choropleth-wrap';
@@ -304,18 +569,35 @@ export function renderBoliviaChoropleth(container, options = {}) {
   tooltip.hidden = true;
   tooltip.setAttribute('aria-live', 'polite');
 
-  const values = geojson.features
-    .map((f) => lookupDeptoVal(valuesByDepto, f.properties?.departamento))
-    .filter((v) => v !== null);
+  const lookupFeatureVal = (props) => {
+    const byName = lookupDeptoVal(valuesByDepto, props?.departamento);
+    if (byName !== null) return byName;
+    return lookupDeptoVal(valuesByDepto, props?.codigo_ine);
+  };
 
-  const minVal = values.length ? d3.min(values) : 0;
-  const maxVal = values.length ? d3.max(values) : 1;
-  const domainMax = maxVal === minVal ? minVal + 1 : maxVal;
+  const values = geojson.features
+    .map((f) => lookupFeatureVal(f.properties))
+    .filter((v) => v !== null);
+  const hasEmpty = values.length < geojson.features.length;
+
+  const rawMin = Array.isArray(domain) && toNum(domain[0]) !== null
+    ? toNum(domain[0])
+    : values.length
+      ? d3.min(values)
+      : 0;
+  const rawMax = Array.isArray(domain) && toNum(domain[1]) !== null
+    ? toNum(domain[1])
+    : values.length
+      ? d3.max(values)
+      : 1;
+  const domainMin = rawMin;
+  const domainMax = rawMax <= rawMin ? rawMin + 1 : rawMax;
 
   const colorScale = d3
     .scaleSequential()
-    .domain([minVal, domainMax])
-    .interpolator(d3.interpolateRgb(colorRange[0], colorRange[1]));
+    .domain([domainMin, domainMax])
+    .clamp(true)
+    .interpolator(d3.interpolateRgb(resolvedRange[0], resolvedRange[1]));
 
   // Rewind RFC 7946 counter-clockwise rings so d3-geo projects Bolivia instead of the globe complement
   function rewindFeature(feature) {
@@ -376,11 +658,19 @@ export function renderBoliviaChoropleth(container, options = {}) {
     tooltip.hidden = false;
   }
 
+  function emitSelect(depto, codigo) {
+    if (onSelectDepto) onSelectDepto(codigo);
+    if (onSelect) onSelect(depto, codigo);
+  }
+
   for (const feature of rewoundGeojson.features) {
     const depto = feature.properties?.departamento || '';
-    const val = lookupDeptoVal(valuesByDepto, depto);
+    const codigo = feature.properties?.codigo_ine || '';
+    const val = lookupFeatureVal(feature.properties);
     const fill = val !== null ? colorScale(val) : '#ECEAE4';
-    const isSelected = selectedDepto && selectedDepto === depto;
+    const isSelected = Boolean(
+      selectedDepto && (selectedDepto === depto || selectedDepto === codigo),
+    );
 
     const path = mapGroup
       .append('path')
@@ -389,6 +679,7 @@ export function renderBoliviaChoropleth(container, options = {}) {
       .attr('fill', fill)
       .attr('class', `choropleth-path${isSelected ? ' is-selected' : ''}`)
       .attr('data-departamento', depto)
+      .attr('data-codigo', codigo)
       .attr('role', 'button')
       .attr('tabindex', '0')
       .attr('aria-label', `${depto}: ${val !== null ? formatValue(val) : emptyLabel}`)
@@ -403,13 +694,11 @@ export function renderBoliviaChoropleth(container, options = {}) {
       .on('blur', () => {
         tooltip.hidden = true;
       })
-      .on('click', () => {
-        if (onSelect) onSelect(depto);
-      })
+      .on('click', () => emitSelect(depto, codigo))
       .on('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          if (onSelect) onSelect(depto);
+          emitSelect(depto, codigo);
         }
       });
   }
@@ -436,19 +725,32 @@ export function renderBoliviaChoropleth(container, options = {}) {
 
   const legend = document.createElement('div');
   legend.className = 'choropleth-legend';
+  const legendTop = document.createElement('div');
+  legendTop.className = 'choropleth-legend-header';
   const legendTitle = document.createElement('span');
   legendTitle.textContent = legendLabel;
+  legendTop.appendChild(legendTitle);
+  if (hasEmpty) {
+    const emptyBadge = document.createElement('span');
+    emptyBadge.className = 'choropleth-empty-key';
+    const sw = document.createElement('span');
+    sw.className = 'choropleth-empty-swatch';
+    const tx = document.createElement('span');
+    tx.textContent = emptyLabel;
+    emptyBadge.append(sw, tx);
+    legendTop.appendChild(emptyBadge);
+  }
   const bar = document.createElement('div');
   bar.className = 'choropleth-legend-bar';
-  bar.style.background = `linear-gradient(to right, ${colorRange[0]}, ${colorRange[1]})`;
+  bar.style.background = `linear-gradient(to right, ${resolvedRange[0]}, ${resolvedRange[1]})`;
   const ticks = document.createElement('div');
   ticks.className = 'choropleth-legend-ticks';
   const minSpan = document.createElement('span');
-  minSpan.textContent = values.length ? formatValue(minVal) : emptyLabel;
+  minSpan.textContent = values.length || domain ? formatValue(domainMin) : emptyLabel;
   const maxSpan = document.createElement('span');
-  maxSpan.textContent = values.length ? formatValue(maxVal) : emptyLabel;
+  maxSpan.textContent = values.length || domain ? formatValue(rawMax) : emptyLabel;
   ticks.append(minSpan, maxSpan);
-  legend.append(legendTitle, bar, ticks);
+  legend.append(legendTop, bar, ticks);
   wrap.appendChild(legend);
 
   if (host) {
@@ -601,7 +903,7 @@ export function renderEditorialTable(container, options = {}) {
       if (cls) tr.classList.add(cls);
     }
     if (onRowClick) {
-      tr.style.cursor = 'pointer';
+      tr.classList.add('is-clickable');
       tr.addEventListener('click', (event) => {
         if (event.target.closest('a, button')) return;
         onRowClick(row);
@@ -648,6 +950,8 @@ export function renderEditorialTable(container, options = {}) {
 export function initTabs(root) {
   const container = resolveEl(root);
   if (!container) return;
+  const tablist = container.querySelector('[role="tablist"]');
+  if (tablist) initScrollHints(tablist);
   const tabs = [...container.querySelectorAll('[role="tab"]')];
   const panels = [...container.querySelectorAll('[role="tabpanel"]')];
 
@@ -667,7 +971,7 @@ export function initTabs(root) {
         panel.removeAttribute('tabindex');
       }
     }
-    targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
   }
 
   for (const tab of tabs) {

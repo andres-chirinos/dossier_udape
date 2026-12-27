@@ -23,9 +23,9 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     cols={4}
     items={[
       { label: 'Cuadros', value: '284', delta: '6 subáreas macroeconómicas', id: 'kpi-eco-cuadros' },
-      { label: 'PIB', value: '—', delta: 'Variación real anual', tone: 'accent', id: 'kpi-eco-pib' },
-      { label: 'Inflación', value: '—', delta: 'Variación a doce meses', tone: 'danger', id: 'kpi-eco-inflacion' },
-      { label: 'Exportaciones', value: '—', delta: 'Valor oficial en millones', id: 'kpi-eco-exp' },
+      { label: 'PIB', value: '—', delta: 'Variación real (base 2017)', tone: 'accent', id: 'kpi-eco-pib' },
+      { label: 'Deuda', value: '—', delta: 'Externa de mediano y largo plazo', tone: 'danger', id: 'kpi-eco-deuda' },
+      { label: 'Tributos', value: '—', delta: 'Recaudación de renta interna', id: 'kpi-eco-tributos' },
     ]}
   />
 
@@ -34,57 +34,70 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
       <div class="card-header">
         <div class="card-heading">
           <h2 class="card-title">Actividades</h2>
-          <p class="card-desc">Variación real por rama de actividad en el último año disponible.</p>
+          <p class="card-desc">Variación real por rama de actividad económica (base 2017).</p>
         </div>
+        <span class="card-meta" id="eco-meta-actividades">—</span>
       </div>
-      <div id="eco-chart-ramas" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <div id="eco-chart-actividades" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
         <span>Cuentas nacionales</span>
-        <a href={`${base}datos/?cuadro=c01010102`}>Abrir cuadro →</a>
+        <a href={`${base}datos/?cuadro=c01010130`}>Abrir cuadro →</a>
       </p>
     </article>
 
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
-          <h2 class="card-title">Fiscal</h2>
-          <p class="card-desc">Evolución de ingresos, egresos y saldo del sector público no financiero.</p>
+          <h2 class="card-title">Deuda</h2>
+          <p class="card-desc">Deuda externa por acreedor e interna del Tesoro General.</p>
         </div>
+        <span class="card-meta" id="eco-meta-deuda">—</span>
       </div>
-      <div id="eco-legend-fiscal"></div>
-      <div id="eco-chart-fiscal" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <div id="eco-legend-deuda"></div>
+      <div id="eco-chart-deuda" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span id="eco-note-deuda">Millones de dólares</span>
+        <span>
+          <a href={`${base}datos/?cuadro=c01020401`}>Externa →</a>
+          {' · '}
+          <a href={`${base}datos/?cuadro=c01030901`}>Interna →</a>
+        </span>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Tributos</h2>
+          <p class="card-desc">Recaudación anual de renta interna por tipo de impuesto.</p>
+        </div>
+        <span class="card-meta" id="eco-meta-tributos">—</span>
+      </div>
+      <div id="eco-legend-tributos"></div>
+      <div id="eco-chart-tributos" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span id="eco-note-tributos">Millones de bolivianos</span>
+        <a href={`${base}datos/?cuadro=c01030401`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Finanzas</h2>
+          <p class="card-desc">Cartera de créditos y depósitos del sistema financiero.</p>
+        </div>
+        <span class="card-meta" id="eco-meta-finanzas">—</span>
+      </div>
+      <div id="eco-legend-finanzas"></div>
+      <div id="eco-chart-finanzas" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
         <span>Millones de bolivianos</span>
-        <a href={`${base}datos/?cuadro=c01030101`}>Abrir cuadro →</a>
-      </p>
-    </article>
-
-    <article class="card span-6">
-      <div class="card-header">
-        <div class="card-heading">
-          <h2 class="card-title">Precios</h2>
-          <p class="card-desc">Inflación general acumulada a doce meses (serie mensual).</p>
-        </div>
-      </div>
-      <div id="eco-chart-inflacion" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
-      <p class="card-footer-note">
-        <span>Índice de precios al consumidor</span>
-        <a href={`${base}datos/?cuadro=c01050304`}>Abrir cuadro →</a>
-      </p>
-    </article>
-
-    <article class="card span-6">
-      <div class="card-header">
-        <div class="card-heading">
-          <h2 class="card-title">Externo</h2>
-          <p class="card-desc">Composición de exportaciones tradicionales y no tradicionales.</p>
-        </div>
-      </div>
-      <div id="eco-legend-externo"></div>
-      <div id="eco-chart-externo" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
-      <p class="card-footer-note">
-        <span>Millones de dólares</span>
-        <a href={`${base}datos/?cuadro=c01020201`}>Abrir cuadro →</a>
+        <span>
+          <a href={`${base}datos/?cuadro=c01060101`}>Cartera →</a>
+          {' · '}
+          <a href={`${base}datos/?cuadro=c01060102`}>Depósitos →</a>
+        </span>
       </p>
     </article>
   </section>

@@ -23,9 +23,9 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     cols={4}
     items={[
       { label: 'Cuadros', value: '352', delta: '10 subáreas sociales', id: 'kpi-soc-cuadros' },
-      { label: 'Pobreza', value: '—', delta: 'Moderada nacional', tone: 'warn', id: 'kpi-soc-pobreza' },
-      { label: 'Gini', value: '—', delta: 'Desigualdad de ingreso', id: 'kpi-soc-gini' },
-      { label: 'Matrícula', value: '—', delta: 'Educación regular', tone: 'accent', id: 'kpi-soc-matricula' },
+      { label: 'Gini', value: '—', delta: 'Desigualdad de ingreso nacional', tone: 'warn', id: 'kpi-soc-gini' },
+      { label: 'Salario', value: '—', delta: 'Salario mínimo nacional mensual', id: 'kpi-soc-salario' },
+      { label: 'Matrícula', value: '—', delta: 'Educación regular total', tone: 'accent', id: 'kpi-soc-matricula' },
     ]}
   />
 
@@ -33,43 +33,31 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
-          <h2 class="card-title">Pobreza</h2>
-          <p class="card-desc">Incidencia moderada y extrema por método de línea de pobreza.</p>
-        </div>
-      </div>
-      <div id="soc-legend-pobreza"></div>
-      <div id="soc-chart-pobreza" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
-      <p class="card-footer-note">
-        <span>Porcentaje de población</span>
-        <a href={`${base}datos/?cuadro=c03060101`}>Abrir cuadro →</a>
-      </p>
-    </article>
-
-    <article class="card span-6">
-      <div class="card-header">
-        <div class="card-heading">
           <h2 class="card-title">Desigualdad</h2>
-          <p class="card-desc">Índice de Gini de concentración del ingreso a escala nacional.</p>
+          <p class="card-desc">Índice de Gini nacional por serie metodológica de canasta alimentaria.</p>
         </div>
+        <span class="card-meta" id="soc-meta-desigualdad">—</span>
       </div>
-      <div id="soc-chart-gini" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <div id="soc-legend-desigualdad"></div>
+      <div id="soc-chart-desigualdad" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
-        <span>Escala de 0 a 1</span>
-        <a href={`${base}datos/?cuadro=c03060101`}>Abrir cuadro →</a>
+        <span id="soc-note-desigualdad">Escala de 0 a 1</span>
+        <a href={`${base}datos/?cuadro=c03060102`}>Abrir cuadro →</a>
       </p>
     </article>
 
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
-          <h2 class="card-title">Salud</h2>
-          <p class="card-desc">Cobertura nacional de partos institucionales.</p>
+          <h2 class="card-title">Salarios</h2>
+          <p class="card-desc">Evolución anual del salario mínimo nacional nominal.</p>
         </div>
+        <span class="card-meta" id="soc-meta-salarios">—</span>
       </div>
-      <div id="soc-chart-salud" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <div id="soc-chart-salarios" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
-        <span>Porcentaje de nacimientos</span>
-        <a href={`${base}datos/?cuadro=c03040101`}>Abrir cuadro →</a>
+        <span>Bolivianos mensuales</span>
+        <a href={`${base}datos/?cuadro=c03020201`}>Abrir cuadro →</a>
       </p>
     </article>
 
@@ -79,11 +67,27 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
           <h2 class="card-title">Educación</h2>
           <p class="card-desc">Evolución anual de estudiantes matriculados en educación regular.</p>
         </div>
+        <span class="card-meta" id="soc-meta-educacion">—</span>
       </div>
-      <div id="soc-chart-matricula" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <div id="soc-chart-educacion" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
         <span>Total subsistema regular</span>
         <a href={`${base}datos/?cuadro=c03030203`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Vacunación</h2>
+          <p class="card-desc">Cobertura de vacuna pentavalente (tercera dosis en menores de 1 año).</p>
+        </div>
+        <span class="card-meta" id="soc-meta-vacunacion">—</span>
+      </div>
+      <div id="soc-chart-vacunacion" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span id="soc-note-vacunacion">Porcentaje menores de 1 año</span>
+        <a href={`${base}datos/?cuadro=c03040302`}>Abrir cuadro →</a>
       </p>
     </article>
   </section>

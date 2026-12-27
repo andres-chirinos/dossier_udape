@@ -23,9 +23,9 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     cols={4}
     items={[
       { label: 'Cuadros', value: '69', delta: '9 subáreas productivas', id: 'kpi-sec-cuadros' },
-      { label: 'Litio', value: '—', delta: 'Carbonato grado técnico', tone: 'accent', id: 'kpi-sec-litio' },
+      { label: 'Minería', value: '—', delta: 'Valor de producción mineral', tone: 'accent', id: 'kpi-sec-mineria' },
+      { label: 'Litio', value: '—', delta: 'Carbonato grado técnico', id: 'kpi-sec-litio' },
       { label: 'Regalías', value: '—', delta: 'Hidrocarburos (11% + 1%)', id: 'kpi-sec-regalias' },
-      { label: 'Visitantes', value: '—', delta: 'Ingreso anual extranjeros', id: 'kpi-sec-turismo' },
     ]}
   />
 
@@ -36,6 +36,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
           <h2 class="card-title">Hidrocarburos</h2>
           <p class="card-desc">Liquidación total anual de regalías y participaciones (11% + 1%).</p>
         </div>
+        <span class="card-meta" id="sec-meta-regalias">—</span>
       </div>
       <div id="sec-chart-regalias" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
@@ -47,9 +48,26 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
+          <h2 class="card-title">Minería</h2>
+          <p class="card-desc">Valor anual de la producción nacional por mineral principal.</p>
+        </div>
+        <span class="card-meta" id="sec-meta-mineria">—</span>
+      </div>
+      <div id="sec-legend-mineria"></div>
+      <div id="sec-chart-mineria" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Millones de dólares</span>
+        <a href={`${base}datos/?cuadro=c02080107`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
           <h2 class="card-title">Evaporíticos</h2>
           <p class="card-desc">Producción nacional anual de carbonato de litio grado técnico.</p>
         </div>
+        <span class="card-meta" id="sec-meta-litio">—</span>
       </div>
       <div id="sec-chart-litio" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">
@@ -61,23 +79,10 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     <article class="card span-6">
       <div class="card-header">
         <div class="card-heading">
-          <h2 class="card-title">Industria</h2>
-          <p class="card-desc">Índice de volumen físico de la industria manufacturera (base 2017).</p>
-        </div>
-      </div>
-      <div id="sec-chart-invofim" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
-      <p class="card-footer-note">
-        <span>Base 2017 = 100</span>
-        <a href={`${base}datos/?cuadro=c02030101`}>Abrir cuadro →</a>
-      </p>
-    </article>
-
-    <article class="card span-6">
-      <div class="card-header">
-        <div class="card-heading">
           <h2 class="card-title">Agropecuario</h2>
           <p class="card-desc">Principales cultivos por volumen de producción en el último año.</p>
         </div>
+        <span class="card-meta" id="sec-meta-agro">—</span>
       </div>
       <div id="sec-chart-agro" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
       <p class="card-footer-note">

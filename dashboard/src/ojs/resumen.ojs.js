@@ -2,10 +2,13 @@ import {
   PALETTE,
   PLOT_STYLE,
   Plot,
+  computeDateTicks,
+  computeYearTicks,
   createOjsModule,
   defineChart,
   defineResponsiveWidth,
   fetchJson,
+  fmtCompactEs,
   fmtDec,
   fmtInt,
   fmtPct,
@@ -42,7 +45,7 @@ export async function mountResumen() {
   const data = await fetchJson('data/views/resumen.json');
   populateKpis(data.kpis);
 
-  const { s } = { s: data.series };
+  const s = data.series;
   populateMeta('meta-pib', `${fmtPct(s.pib.ultimo.valor, 2)} en ${s.pib.ultimo.anio}`);
   populateMeta('meta-inflacion', `${fmtPct(s.inflacion.ultimo.valor, 1)} en ${fmtYearMonthEs(s.inflacion.ultimo.fecha)}`);
   populateMeta('meta-fiscal', `${fmtInt(s.fiscal.ultimo.valor)} millones (${s.fiscal.ultimo.anio})`);
@@ -53,27 +56,27 @@ export async function mountResumen() {
 
   const { main } = createOjsModule();
   const refHost = document.getElementById('chart-pib');
-  defineResponsiveWidth(main, refHost, 280, 540);
+  defineResponsiveWidth(main, refHost, 260, 560);
 
   const pibYears = s.pib.puntos.map((d) => d.anio);
-
   defineChart(
     main,
     'pibChart',
     '#chart-pib',
     (width) => {
-      const pibTicks =
-        width < 380
-          ? pibYears.filter((y, i) => y % 10 === 0 || i === pibYears.length - 1)
-          : pibYears.filter((y, i) => y % 5 === 0 || i === pibYears.length - 1);
+      const marginLeft = 42;
+      const marginRight = 18;
+      const plotWidth = Math.max(80, width - marginLeft - marginRight);
+      const pibTicks = computeYearTicks(pibYears, plotWidth, { minSpacingPx: 50, includeLast: true });
       return Plot.plot({
         width,
         height: 250,
-        marginLeft: 42,
-        marginBottom: 32,
+        marginLeft,
+        marginRight,
+        marginBottom: 34,
         marginTop: 14,
         style: PLOT_STYLE,
-        y: { grid: true, label: '% anual', tickFormat: (d) => `${d}%` },
+        y: { grid: true, label: '% anual', tickFormat: (d) => `${fmtInt(d)}%` },
         x: { label: null, ticks: pibTicks, tickFormat: 'd' },
         marks: [
           Plot.ruleY([0], { stroke: PALETTE.inkMuted, strokeWidth: 1 }),
@@ -89,32 +92,39 @@ export async function mountResumen() {
     ['width'],
   );
 
+  const inflacionPts = s.inflacion.puntos.map((d) => ({
+    ...d,
+    date: new Date(d.anio, d.mes - 1, 1),
+  }));
+  const inflMinDate = inflacionPts[0]?.date;
+  const inflMaxDate = inflacionPts[inflacionPts.length - 1]?.date;
   defineChart(
     main,
     'inflacionChart',
     '#chart-inflacion',
     (width) => {
-      const pts = s.inflacion.puntos.map((d) => ({
-        ...d,
-        date: new Date(d.anio, d.mes - 1, 1),
-      }));
+      const marginLeft = 42;
+      const marginRight = 18;
+      const plotWidth = Math.max(80, width - marginLeft - marginRight);
+      const ticks = computeDateTicks(inflMinDate, inflMaxDate, plotWidth, { minSpacingPx: 62 });
       return Plot.plot({
         width,
         height: 250,
-        marginLeft: 42,
-        marginBottom: 32,
+        marginLeft,
+        marginRight,
+        marginBottom: 34,
         marginTop: 14,
         style: PLOT_STYLE,
-        y: { grid: true, label: '% 12 meses', tickFormat: (d) => `${d}%` },
-        x: { label: null },
+        y: { grid: true, label: '% 12 meses', tickFormat: (d) => `${fmtInt(d)}%` },
+        x: { label: null, ticks, tickFormat: (d) => String(d.getFullYear()) },
         marks: [
           Plot.ruleY([0], { stroke: PALETTE.borderStrong }),
-          Plot.areaY(pts, {
+          Plot.areaY(inflacionPts, {
             x: 'date',
             y: 'valor',
             fill: PALETTE.dangerSoft,
           }),
-          Plot.lineY(pts, {
+          Plot.lineY(inflacionPts, {
             x: 'date',
             y: 'valor',
             stroke: PALETTE.danger,
@@ -133,6 +143,7 @@ export async function mountResumen() {
   );
 
   const fiscalVals = s.fiscal.puntos.map((d) => d.valor);
+  const fiscalYears = s.fiscal.puntos.map((d) => d.anio);
   const fiscalMin = Math.floor(Math.min(...fiscalVals, -50000) / 50000) * 50000;
   const fiscalMax = Math.max(...fiscalVals, 150000);
   const fiscalTicks = [];
@@ -153,11 +164,16 @@ export async function mountResumen() {
     main,
     'fiscalChart',
     '#chart-fiscal',
-    (width) =>
-      Plot.plot({
+    (width) => {
+      const marginLeft = 56;
+      const marginRight = 20;
+      const plotWidth = Math.max(80, width - marginLeft - marginRight);
+      const xTicks = computeYearTicks(fiscalYears, plotWidth, { minSpacingPx: 50, includeLast: true });
+      return Plot.plot({
         width,
         height: 250,
-        marginLeft: 56,
+        marginLeft,
+        marginRight,
         marginBottom: 36,
         marginTop: 22,
         style: PLOT_STYLE,
@@ -166,9 +182,9 @@ export async function mountResumen() {
           domain: [fiscalMin, Math.ceil(fiscalMax / 10000) * 10000],
           ticks: fiscalTicks,
           label: 'Millones de bolivianos',
-          tickFormat: (d) => (d === 0 ? '0' : `${Math.round(d / 1000)}k`),
+          tickFormat: fmtCompactEs,
         },
-        x: { label: null, tickFormat: 'd', tickPadding: 6 },
+        x: { label: null, ticks: xTicks, tickFormat: 'd', tickPadding: 6 },
         color: {
           domain: ['Ingresos', 'Egresos', 'Saldo global'],
           range: [PALETTE.accent, PALETTE.warn, PALETTE.danger],
@@ -183,10 +199,14 @@ export async function mountResumen() {
             tip: { format: { x: 'd', y: (d) => `${fmtInt(d)} M` } },
           }),
         ],
-      }),
+      });
+    },
     ['width'],
   );
 
+  const externoYears = s.externo.puntos.map((d) => d.anio);
+  const externoMinY = Math.min(...externoYears);
+  const externoMaxY = Math.max(...externoYears);
   const externoLegend = document.getElementById('legend-externo');
   if (externoLegend) {
     externoLegend.innerHTML = '';
@@ -201,11 +221,16 @@ export async function mountResumen() {
     main,
     'externoChart',
     '#chart-externo',
-    (width) =>
-      Plot.plot({
+    (width) => {
+      const marginLeft = 56;
+      const marginRight = 20;
+      const plotWidth = Math.max(80, width - marginLeft - marginRight);
+      const xTicks = computeYearTicks(externoYears, plotWidth, { minSpacingPx: 50, includeLast: true });
+      return Plot.plot({
         width,
         height: 250,
-        marginLeft: 56,
+        marginLeft,
+        marginRight,
         marginBottom: 38,
         marginTop: 26,
         style: PLOT_STYLE,
@@ -213,12 +238,12 @@ export async function mountResumen() {
           grid: true,
           nice: true,
           label: 'Millones de dólares',
-          tickFormat: (d) => (d === 0 ? '0' : `${Math.round(d / 1000)}k`),
+          tickFormat: fmtCompactEs,
         },
         x: {
           label: null,
-          domain: [1978.5, 2025.5],
-          ticks: [1980, 1990, 2000, 2010, 2020, 2025],
+          domain: [externoMinY - 0.5, externoMaxY + 0.5],
+          ticks: xTicks,
           tickFormat: 'd',
           tickPadding: 6,
         },
@@ -238,10 +263,12 @@ export async function mountResumen() {
             }),
           ),
         ],
-      }),
+      });
+    },
     ['width'],
   );
 
+  const pobrezaYears = s.pobreza.puntos.map((d) => d.anio);
   const pobLegend = document.getElementById('legend-pobreza');
   if (pobLegend) {
     pobLegend.innerHTML = '';
@@ -256,16 +283,21 @@ export async function mountResumen() {
     main,
     'pobrezaChart',
     '#chart-pobreza',
-    (width) =>
-      Plot.plot({
+    (width) => {
+      const marginLeft = 42;
+      const marginRight = 18;
+      const plotWidth = Math.max(80, width - marginLeft - marginRight);
+      const xTicks = computeYearTicks(pobrezaYears, plotWidth, { minSpacingPx: 50, includeLast: true });
+      return Plot.plot({
         width,
         height: 250,
-        marginLeft: 42,
-        marginBottom: 32,
+        marginLeft,
+        marginRight,
+        marginBottom: 34,
         marginTop: 14,
         style: PLOT_STYLE,
-        y: { grid: true, domain: [0, 55], label: '% personas', tickFormat: (d) => `${d}%` },
-        x: { label: null, tickFormat: 'd' },
+        y: { grid: true, domain: [0, 55], label: '% personas', tickFormat: (d) => `${fmtInt(d)}%` },
+        x: { label: null, ticks: xTicks, tickFormat: 'd' },
         color: {
           domain: ['Moderada', 'Extrema'],
           range: [PALETTE.warn, PALETTE.danger],
@@ -285,41 +317,49 @@ export async function mountResumen() {
             tip: { format: { x: 'd', y: (d) => `${fmtDec(d, 1)}%` } },
           }),
         ],
-      }),
+      });
+    },
     ['width'],
   );
 
+  const empleoPts = s.empleo.puntos.map((d) => ({
+    ...d,
+    date: new Date(d.anio, (d.trimestre - 1) * 3, 1),
+  }));
+  const empMinDate = empleoPts[0]?.date;
+  const empMaxDate = empleoPts[empleoPts.length - 1]?.date;
   defineChart(
     main,
     'empleoChart',
     '#chart-empleo',
     (width) => {
-      const pts = s.empleo.puntos.map((d) => ({
-        ...d,
-        date: new Date(d.anio, (d.trimestre - 1) * 3, 1),
-      }));
+      const marginLeft = 42;
+      const marginRight = 18;
+      const plotWidth = Math.max(80, width - marginLeft - marginRight);
+      const ticks = computeDateTicks(empMinDate, empMaxDate, plotWidth, { minSpacingPx: 62 });
       return Plot.plot({
         width,
         height: 250,
-        marginLeft: 42,
-        marginBottom: 32,
+        marginLeft,
+        marginRight,
+        marginBottom: 34,
         marginTop: 14,
         style: PLOT_STYLE,
-        y: { grid: true, label: '% desocupación', tickFormat: (d) => `${d}%` },
-        x: { label: null },
+        y: { grid: true, label: '% desocupación', tickFormat: (d) => `${fmtInt(d)}%` },
+        x: { label: null, ticks, tickFormat: (d) => String(d.getFullYear()) },
         marks: [
-          Plot.areaY(pts, {
+          Plot.areaY(empleoPts, {
             x: 'date',
             y: 'valor',
             fill: PALETTE.accentSoft,
           }),
-          Plot.lineY(pts, {
+          Plot.lineY(empleoPts, {
             x: 'date',
             y: 'valor',
             stroke: PALETTE.accent,
             strokeWidth: 2,
           }),
-          Plot.dot(pts, {
+          Plot.dot(empleoPts, {
             x: 'date',
             y: 'valor',
             fill: PALETTE.accent,

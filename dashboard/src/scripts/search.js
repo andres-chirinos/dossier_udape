@@ -116,9 +116,15 @@ export function initSearchDialog() {
     const norm = normalizeQuery(query);
     if (!norm) {
       const defaults = [];
-      for (const kind of ['Sección', 'Departamento', 'Estándar', 'Contable']) {
-        const subset = indexData.filter((e) => e.kind === kind).slice(0, kind === 'Sección' ? 6 : 4);
-        defaults.push(...subset);
+      const quotas = [
+        ['Sección', 6],
+        ['Departamento', 3],
+        ['Anual', 4],
+        ['Mensual', 3],
+        ['Trimestral', 2],
+      ];
+      for (const [kind, limit] of quotas) {
+        defaults.push(...indexData.filter((e) => e.kind === kind).slice(0, limit));
       }
       return defaults.slice(0, 18);
     }
