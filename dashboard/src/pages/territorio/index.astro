@@ -1,0 +1,109 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import KpiStrip from '../../components/KpiStrip.astro';
+---
+
+<EditorialLayout
+  title="Territorio"
+  description="Mapa departamental de Bolivia y comparativa entre departamentos, municipios y ciudades capitales."
+  activeRoute="/territorio/"
+>
+  <PageHeader
+    eyebrow="Desglose geográfico"
+    title="Territorio"
+    subtitle="Comparativa interactiva por departamento, municipio y ciudad capital con datos verificados sin conexión."
+    source="UDAPE"
+  />
+
+  <KpiStrip
+    cols={4}
+    items={[
+      { label: 'Departamentos', value: '9', delta: '212 cuadros departamentales', id: 'kpi-ter-deptos' },
+      { label: 'Municipios', value: '—', delta: '57 cuadros municipales', id: 'kpi-ter-munis' },
+      { label: 'Ciudades', value: '—', delta: '72 cuadros urbanos', id: 'kpi-ter-ciudades' },
+      { label: 'Población', value: '—', delta: 'Censo 2024', tone: 'accent', id: 'kpi-ter-pob' },
+    ]}
+  />
+
+  <div class="callout callout-subtle" id="ter-nota-pib" style="margin-bottom: 16px;">
+    El Dossier de UDAPE no publica producto interno bruto por departamento. Esta vista compara indicadores demográficos, sociales y de conectividad disponibles.
+  </div>
+
+  <section class="control-bar" aria-label="Selector de indicador territorial">
+    <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
+      <span style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted);">Indicador</span>
+      <div id="ter-metric-chips" class="chip-row"></div>
+    </div>
+  </section>
+
+  <section class="grid-12" aria-label="Mapa y barras departamentales">
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Mapa</h2>
+          <p class="card-desc">Seleccione un departamento para filtrar los municipios.</p>
+        </div>
+        <a id="ter-map-source-link" class="card-meta" href="#">Abrir cuadro →</a>
+      </div>
+      <div id="ter-selected-info" class="callout" hidden></div>
+      <div id="ter-map"><div class="loading-state">Cargando mapa...</div></div>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Ranking</h2>
+          <p class="card-desc">Comparación ordenada entre los nueve departamentos.</p>
+        </div>
+        <span class="card-meta" id="ter-bar-meta">—</span>
+      </div>
+      <div id="ter-bar-chart" class="chart-host"><div class="loading-state">Cargando gráfico...</div></div>
+    </article>
+  </section>
+
+  <section class="section-spacer card" id="ter-tabs" aria-label="Comparativas territoriales">
+    <div class="tablist" role="tablist" aria-label="Nivel territorial">
+      <button type="button" role="tab" id="ter-tab-deptos" class="tab-btn" aria-selected="true" tabindex="0">Departamentos</button>
+      <button type="button" role="tab" id="ter-tab-munis" class="tab-btn" aria-selected="false" tabindex="-1">Municipios</button>
+      <button type="button" role="tab" id="ter-tab-transf" class="tab-btn" aria-selected="false" tabindex="-1">Transferencias</button>
+      <button type="button" role="tab" id="ter-tab-ciudades" class="tab-btn" aria-selected="false" tabindex="-1">Ciudades</button>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="ter-tab-deptos" tabindex="0">
+      <div class="tab-panel-inner" id="ter-depto-table"></div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="ter-tab-munis" hidden>
+      <div class="tab-panel-inner">
+        <div class="control-bar" style="margin-bottom:12px;">
+          <div class="field field-wide">
+            <label for="ter-muni-search">Buscar municipio</label>
+            <input id="ter-muni-search" type="search" placeholder="Ej. Sucre, Azurduy, El Alto..." />
+          </div>
+          <div class="field">
+            <label for="ter-muni-depto">Departamento</label>
+            <select id="ter-muni-depto">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <span class="card-meta" id="ter-muni-count">—</span>
+        </div>
+        <div id="ter-muni-table"></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="ter-tab-transf" hidden>
+      <div class="tab-panel-inner" id="ter-transf-table"></div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="ter-tab-ciudades" hidden>
+      <div class="tab-panel-inner" id="ter-ciudades-table"></div>
+    </div>
+  </section>
+
+  <script>
+    import { mountTerritorio } from '../../ojs/territorio.ojs.js';
+    mountTerritorio();
+  </script>
+</EditorialLayout>
