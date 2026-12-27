@@ -171,6 +171,85 @@ async function assertNoXAxisTickOverlap(page, label, minGapPx = 1) {
   ).toEqual([]);
 }
 
+async function assertYAxisLabelClearance(page, chartIds, label, minGapPx = 4) {
+  const result = await page.evaluate(
+    ({ ids, minGap }) => {
+      const checked = [];
+      const failures = [];
+      for (const id of ids) {
+        const svg = document.querySelector(`#${id} svg`);
+        if (!svg) {
+          failures.push({ id, reason: 'missing svg' });
+          continue;
+        }
+        const yLabel =
+          svg.querySelector('g[aria-label="y-axis label"] text') ||
+          [...svg.querySelectorAll('text')].find((t) => (t.textContent || '').trim().startsWith('↑'));
+        const ticks = [...svg.querySelectorAll('g[aria-label="y-axis tick label"] text')].filter(
+          (t) => (t.textContent || '').trim() && t.getBoundingClientRect().height > 0,
+        );
+        if (!yLabel || !ticks.length) {
+          failures.push({ id, reason: 'missing yLabel or ticks', hasLabel: Boolean(yLabel), tickCount: ticks.length });
+          continue;
+        }
+        const yRect = yLabel.getBoundingClientRect();
+        const topTick = ticks.reduce((best, cur) =>
+          cur.getBoundingClientRect().top < best.getBoundingClientRect().top ? cur : best,
+        );
+        const topRect = topTick.getBoundingClientRect();
+        const gap = topRect.top - yRect.bottom;
+        checked.push({ id, gap: Number(gap.toFixed(2)) });
+        if (gap < minGap) {
+          failures.push({
+            id,
+            yLabel: (yLabel.textContent || '').trim(),
+            topTick: (topTick.textContent || '').trim(),
+            gap: Number(gap.toFixed(2)),
+          });
+        }
+      }
+      return { checked, failures };
+    },
+    { ids: chartIds, minGap: minGapPx },
+  );
+  expect(result.checked.length, `Y-axis clearance checked count on ${label}`).toBe(chartIds.length);
+  expect(
+    result.failures,
+    `Y-axis label clearance failures on ${label}: ${JSON.stringify(result.failures)}`,
+  ).toEqual([]);
+}
+
+async function assertYAxisTicksNotClipped(page, selector, label, minLeftPadPx = 2) {
+  const result = await page.evaluate(
+    ({ sel, minPad }) => {
+      const svg = document.querySelector(`${sel} svg`);
+      if (!svg) return { count: 0, failures: [{ reason: 'missing svg' }] };
+      const svgRect = svg.getBoundingClientRect();
+      const texts = [...svg.querySelectorAll('g[aria-label="y-axis tick label"] text')].filter(
+        (t) => (t.textContent || '').trim() && t.getBoundingClientRect().width > 0,
+      );
+      const failures = [];
+      for (const t of texts) {
+        const r = t.getBoundingClientRect();
+        const clearance = r.left - svgRect.left;
+        if (clearance < minPad) {
+          failures.push({
+            text: (t.textContent || '').trim(),
+            clearance: Number(clearance.toFixed(2)),
+          });
+        }
+      }
+      return { count: texts.length, failures };
+    },
+    { sel: selector, minPad: minLeftPadPx },
+  );
+  expect(result.count, `Y-axis ticks count on ${label}`).toBeGreaterThan(0);
+  expect(
+    result.failures,
+    `Y-axis tick left-edge clipping on ${label}: ${JSON.stringify(result.failures)}`,
+  ).toEqual([]);
+}
+
 async function assertSubareasEditorial(page, containerSelector, areaLabel) {
   const audit = await page.evaluate((sel) => {
     const cards = [...document.querySelectorAll(`${sel} .card`)];
@@ -338,6 +417,14 @@ test('all 6 routes pass HTTP 200, fonts, single-word headings, jargon scan, cura
 
     await assertNoHorizontalOverflow(page, `${route.path} 1440x900`);
     await assertNoXAxisTickOverlap(page, `${route.path} 1440x900`, 1);
+    if (route.path === '/') {
+      await assertYAxisLabelClearance(
+        page,
+        ['chart-pib', 'chart-inflacion', 'chart-fiscal', 'chart-externo', 'chart-pobreza', 'chart-empleo'],
+        '/ 1440x900',
+        4,
+      );
+    }
 
     const slug = route.path === '/' ? 'resumen' : route.path.replace(/\//g, '');
     await page.screenshot({
@@ -350,6 +437,14 @@ test('all 6 routes pass HTTP 200, fonts, single-word headings, jargon scan, cura
     await page.waitForTimeout(350);
     await assertNoHorizontalOverflow(page, `${route.path} 390x844`);
     await assertNoXAxisTickOverlap(page, `${route.path} 390x844`, 1);
+    if (route.path === '/') {
+      await assertYAxisLabelClearance(
+        page,
+        ['chart-pib', 'chart-inflacion', 'chart-fiscal', 'chart-externo', 'chart-pobreza', 'chart-empleo'],
+        '/ 390x844',
+        4,
+      );
+    }
 
     if (route.path === '/territorio/') {
       const mobileTer = await page.evaluate(() => {
@@ -376,6 +471,22 @@ test('all 6 routes pass HTTP 200, fonts, single-word headings, jargon scan, cura
         path: path.join(SCREENSHOT_DIR, `${slug}-mobile.png`),
         fullPage: true,
       });
+    }
+
+    if (route.path === '/' || route.path === '/economia/') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.waitForTimeout(300);
+      await assertNoHorizontalOverflow(page, `${route.path} 360x740`);
+      if (route.path === '/') {
+        await assertYAxisLabelClearance(
+          page,
+          ['chart-pib', 'chart-inflacion', 'chart-fiscal', 'chart-externo', 'chart-pobreza', 'chart-empleo'],
+          '/ 360x740',
+          4,
+        );
+      } else if (route.path === '/economia/') {
+        await assertYAxisTicksNotClipped(page, '#eco-chart-actividades', '/economia/ 360x740', 2);
+      }
     }
   }
 
@@ -407,6 +518,18 @@ test('Territorio 6-ámbito atlas, year slider, La Paz cross-filtering, trend evo
     .locator('#ter-ambito-tabs [role="tab"]')
     .evaluateAll((els) => els.map((e) => e.id));
   expect(ambitoTabIds).toHaveLength(6);
+
+  // Keyboard roving-tabindex focus retention (Ámbito tabs + Indicador chips)
+  await page.locator('#ter-ambito-fiscal').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#ter-ambito-demografia')).toBeFocused();
+  await expect(page.locator('#ter-ambito-demografia')).toHaveAttribute('aria-selected', 'true');
+  const densidadChip = page.locator('#ter-chip-densidad');
+  await densidadChip.focus();
+  await page.keyboard.press('Enter');
+  await expect(densidadChip).toBeFocused();
+  await expect(densidadChip).toHaveAttribute('aria-pressed', 'true');
+
   let totalChips = 0;
   for (const id of ambitoTabIds) {
     await page.locator(`#${id}`).click();
@@ -655,11 +778,29 @@ test('Datos integrated viewer verifies ?c= redirect, single-scroll layout, 3 dow
   expect(metaText).toContain('Anual');
   expect(metaText).toContain('Unidad según serie');
 
-  // Serie translated in BOTH <select> and table cells
+  // Serie translated in BOTH <select> and table cells, with ample desktop width (zero truncation)
   const serieSel = page.locator('#viewer-extra-dims select[data-dim-key="serie"]');
   await expect(serieSel.locator('option[value="2"]')).toHaveText(
     'Serie 2 (2016–2025, canasta 2015–2016)',
   );
+  const serieMetrics = await serieSel.evaluate((el) => {
+    const cs = window.getComputedStyle(el);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = el.selectedOptions[0]?.textContent || '';
+    const textWidth = ctx.measureText(text).width;
+    return {
+      text,
+      clientWidth: el.clientWidth,
+      textWidth: Number(textWidth.toFixed(1)),
+      clearance: Number((el.clientWidth - textWidth).toFixed(1)),
+    };
+  });
+  expect(
+    serieMetrics.clearance,
+    `Serie select clearance too tight: ${JSON.stringify(serieMetrics)}`,
+  ).toBeGreaterThanOrEqual(32);
   await expect(page.locator('#viewer-table-host tbody tr').first()).toContainText(
     'Serie 2 (2016–2025, canasta 2015–2016)',
   );
@@ -877,6 +1018,14 @@ test('Datos integrated viewer verifies ?c= redirect, single-scroll layout, 3 dow
   expect(balHier.subWeight).toBeGreaterThanOrEqual(600);
   expect(balHier.subBorder).toBe('1px');
 
+  const ahorroRow = page
+    .locator('#viewer-balance-host tbody tr')
+    .filter({ hasText: 'Obligaciones con el público por cuentas de ahorro' });
+  await expect(ahorroRow).toHaveCount(1);
+  const ahorroClass = (await ahorroRow.getAttribute('class')) || '';
+  expect(ahorroClass).not.toContain('is-subtotal');
+  expect(ahorroClass).not.toContain('is-total');
+
   await assertSingleWordHeadings(page, 'datos c01060202');
   await assertNoXAxisTickOverlap(page, 'datos c01060202 1440x900', 1);
   expect(findJargonLeaks(await page.evaluate(() => document.body.innerText))).toEqual([]);
@@ -900,8 +1049,27 @@ test('Datos integrated viewer verifies ?c= redirect, single-scroll layout, 3 dow
   await assertNoXAxisTickOverlap(page, 'datos c01060202 390x844', 1);
   await assertNoHorizontalOverflow(page, 'datos c01060202 390x844');
 
-  // (l) Revision notice cuadro c01060802 + mobile viewer screenshot
+  // (k2) Single-term identity child nesting regression: c01030203/operaciones
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/datos/?cuadro=c01030203', { waitUntil: 'networkidle' });
+  await expect(page.locator('#viewer-balance-host table')).toBeVisible();
+  const c01030203Nest = await page.evaluate(() => {
+    const trs = [...document.querySelectorAll('#viewer-balance-host tbody tr')];
+    const byName = (lbl) => trs.find((tr) => tr.cells[0]?.textContent?.trim() === lbl);
+    const top = byName('Superávit (déficit) global');
+    const parent = byName('Transferencias de capital otorgadas');
+    const child = byName('Transferencias de capital a el resto del gobierno central');
+    return {
+      topPad: top ? parseFloat(getComputedStyle(top.cells[0]).paddingInlineStart) : null,
+      parentPad: parent ? parseFloat(getComputedStyle(parent.cells[0]).paddingInlineStart) : null,
+      childPad: child ? parseFloat(getComputedStyle(child.cells[0]).paddingInlineStart) : null,
+    };
+  });
+  expect(c01030203Nest.topPad).not.toBeNull();
+  expect(c01030203Nest.parentPad).toBeGreaterThan(c01030203Nest.topPad);
+  expect(c01030203Nest.childPad).toBeGreaterThan(c01030203Nest.parentPad);
+
+  // (l) Revision notice cuadro c01060802 + mobile viewer screenshot
   await page.goto('/datos/?cuadro=c01060802', { waitUntil: 'networkidle' });
   await expect(page.locator('#viewer-revision-callout')).toBeVisible();
   await expect(page.locator('#viewer-revision-callout')).toContainText('revisión de fuente');
