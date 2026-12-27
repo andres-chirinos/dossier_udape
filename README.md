@@ -112,7 +112,7 @@ El código y los paquetes se publican bajo [licencia MIT](LICENSE). Las cifras p
 Este fork incorpora un paquete de conocimiento **ODKN v0.4 / OKF v0.3** en [`knowledge/`](knowledge/index.md) generado de forma determinista y *fail-fast* por [`scripts/odkn/`](scripts/odkn/build.py), manteniendo `datos/`, `codigo/` y `requirements.txt` intactos.
 
 - **URI canónica (`base_uri`)**: `https://www.andreschirinos.com/dossier_udape/knowledge/`
-- **Alcance**: `1` catálogo maestro (`dim_cuadros`) + `25` datasets por subárea (`705` cuadros, `768` recursos Parquet referenciados por URL + SHA-256 sin duplicarlos), `7` clasificaciones, `6` crosswalks XKOS hacia `datos-bo/ine-dpa` (con preservación explícita `1:0` y llaves compuestas para homónimos), `14` variables *Contract-First*, `6` conceptos, `8` reglas de calidad (`c01060802`, `es_agregado`, `oculta_en_fuente`, `x-identidades`, `serie`, duplicados, `1:0`, países) y `3` cómputos DuckDB (`all_varchar=true`, `LEFT JOIN`).
+- **Alcance**: `1` catálogo maestro (`dim_cuadros`) + `25` datasets por subárea (`705` cuadros, `768` recursos Parquet referenciados por URL + SHA-256 sin duplicarlos), `7` clasificaciones, `6` crosswalks XKOS hacia `datos-bo/ine-dpa` (con preservación explícita `1:0` y llaves compuestas para homónimos y multi-tabla), `14` variables *Contract-First*, `6` conceptos, `9` reglas de calidad (`c01060802`, `es_agregado`, `oculta_en_fuente`, `x-identidades`, `serie`, duplicados, `1:0`, normalización municipal, países) y `3` cómputos DuckDB (`all_varchar=true`, `LEFT JOIN`, parámetros nombrados `$param`).
 - **Estado de confianza Plane 2 (`.odkn/`)**: `status: draft`, `tlp_ceiling: TLP:CLEAR`, `trust_policy: gradual`, **cero `verified[]` firmados por agente**; sidecars `access` (`0.4`), `policy` (`0.3`, `authoritative: false`), `drift` y `manifest.json` (`0.3`).
 - **Atribución y licencia**: metadatos y generador bajo licencia **MIT**; cifras oficiales atribuidas a **UDAPE** (`https://dossier.udape.gob.bo/`) y extracción base atribuida a **`mauforonda/dossier_udape`** (`https://github.com/mauforonda/dossier_udape`). Referencias territoriales `datos-bo/ine-dpa` fijadas al commit `8830db25da58e3a85af8944520c7d6cb309581a2` (normalizadas de CRLF a LF UTF-8 sin BOM).
 
@@ -124,32 +124,33 @@ uv sync
 .venv/bin/python scripts/vendor/validate.py --strict knowledge
 .venv/bin/odkn validate --check-crosswalk --strict --json knowledge
 .venv/bin/odkn schema-index --check knowledge
-.venv/bin/odkn profile knowledge --json
+.venv/bin/odkn profile --now 2026-12-27T05:30:00Z knowledge --json
 .venv/bin/odkn verify --all --min-trust discovery knowledge
 .venv/bin/pytest -q
 ```
 
 ### Entrada lista para `datos-bo/bundles.yaml`
 
-Reemplace `<COMMIT_SHA>` por el SHA de 40 caracteres en `main` tras fusionar el PR:
+Pegue el bloque bajo `external:` y reemplace `<COMMIT_SHA>` por el SHA de 40 caracteres en `main` tras fusionar el PR:
 
 ```yaml
-- id: dossier-udape
-  title: Dossier de Estadísticas de UDAPE (Bolivia)
-  repo: https://github.com/andres-chirinos/dossier_udape.git
-  sha: "<COMMIT_SHA>"
-  subpath: knowledge
-  status: active
-  max_size_mb: 50
-  attributions:
-    - name: UDAPE
-      role: publisher
-      uri: https://dossier.udape.gob.bo/
-    - name: Mauricio Foronda (mauforonda/dossier_udape)
-      role: contributor
-      uri: https://github.com/mauforonda/dossier_udape
-    - name: Andres Chirinos
-      role: curator
-      uri: https://github.com/andres-chirinos/dossier_udape
-  notes: "ODKN v0.4 / OKF v0.3 sobre los 705 cuadros (1,543,766 filas) en datos/, sin duplicar Parquet; CSV UTF-8 sin BOM ni CRLF, status draft, TLP:CLEAR."
+external:
+  - id: dossier-udape
+    title: Dossier de Estadísticas de UDAPE (Bolivia)
+    repo: https://github.com/andres-chirinos/dossier_udape.git
+    sha: "<COMMIT_SHA>"
+    subpath: knowledge
+    status: active
+    max_size_mb: 50
+    attributions:
+      - name: UDAPE
+        role: publisher
+        uri: https://dossier.udape.gob.bo/
+      - name: Mauricio Foronda (mauforonda/dossier_udape)
+        role: contributor
+        uri: https://github.com/mauforonda/dossier_udape
+      - name: Andres Chirinos
+        role: curator
+        uri: https://github.com/andres-chirinos/dossier_udape
+    notes: "ODKN v0.4 / OKF v0.3 sobre los 705 cuadros (1,543,766 filas) en datos/, sin duplicar Parquet; CSV UTF-8 sin BOM ni CRLF, status draft, TLP:CLEAR."
 ```
