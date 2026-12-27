@@ -1,0 +1,45 @@
+source_code,target_code,valid_from,valid_to,cardinality,rule_ref
+Alemania,DEU,2012-01-01,,1:1,
+Argentina,ARG,2012-01-01,,1:1,
+Australia,AUS,2012-01-01,,1:1,
+Bolivia (Reimportaciones),BOL,2012-01-01,,1:1,/rules/normalizacion_paises.md
+Brasil,BRA,2012-01-01,,1:1,
+Bélgica,BEL,2012-01-01,,1:1,
+COMUNIDAD ANDINA,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Canadá,CAN,2012-01-01,,1:1,
+Chile,CHL,2012-01-01,,1:1,
+China,CHN,2012-01-01,,1:1,
+Colombia,COL,2012-01-01,,1:1,
+"Corea (Sur), República de",KOR,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Corea del Sur,KOR,2012-01-01,,N:1,/rules/normalizacion_paises.md
+EFECTOS PERSONALES,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Ecuador,ECU,2012-01-01,,1:1,
+España,ESP,2012-01-01,,1:1,
+Estados Unidos,USA,2012-01-01,,1:1,
+Francia,FRA,2012-01-01,,1:1,
+Holanda,NLD,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Inglaterra,GBR,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Italia,ITA,2012-01-01,,1:1,
+Japón,JPN,2012-01-01,,1:1,
+MERCOSUR,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+México,MEX,2012-01-01,,1:1,
+NAFTA,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Paraguay,PRY,2012-01-01,,1:1,
+Paíaes Bajos (Holanda),NLD,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Países Bajos,NLD,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Países Bajos (Holanda),NLD,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Perú,PER,2012-01-01,,1:1,
+REEXPORTACIONES,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+RESTO DEL MUNDO,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Reino Unido,GBR,2012-01-01,,N:1,/rules/normalizacion_paises.md
+Resto,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Resto de Países,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Resto de los países,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+SUB-TOTAL,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Suecia,SWE,2012-01-01,,1:1,
+Suiza,CHE,2012-01-01,,1:1,
+TOTAL VALOR OFICIAL,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+UNIÓN EUROPEA,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Uruguay,URY,2012-01-01,,1:1,
+Venezuela,VEN,2012-01-01,,1:1,

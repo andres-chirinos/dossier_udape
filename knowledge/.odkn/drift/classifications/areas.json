@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T05:30:00Z",
+  "concept_id": "classifications/areas",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 151,
+        "profiled_at": "2026-12-27T05:30:00Z",
+        "row_count": 3
+      },
+      "target_ref": "classifications/areas.csv",
+      "target_sha256": "a73035d6fb5f7970b7d08bc698114e037a1567c8e6988121c2819564113b6719"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

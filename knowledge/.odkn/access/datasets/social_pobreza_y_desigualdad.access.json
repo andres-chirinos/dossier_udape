@@ -1,0 +1,342 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/social_pobreza_y_desigualdad",
+  "resources": [
+    {
+      "id": "c03060101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_area__1996_2025/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5591
+    },
+    {
+      "id": "c03060102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_area__1996_2025_2/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7011
+    },
+    {
+      "id": "c03060103-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_fgt_foster_greer_thorbecke_estimados/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6489
+    },
+    {
+      "id": "c03060201-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__1996_1996/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9598
+    },
+    {
+      "id": "c03060202-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__1997_1997/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9571
+    },
+    {
+      "id": "c03060203-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__1999_1999/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9121
+    },
+    {
+      "id": "c03060204-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2000_2000/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9006
+    },
+    {
+      "id": "c03060205-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2001_2001/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8964
+    },
+    {
+      "id": "c03060206-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2002_2002/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8956
+    },
+    {
+      "id": "c03060207-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2003_2004/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8629
+    },
+    {
+      "id": "c03060208-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2005_2005/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8649
+    },
+    {
+      "id": "c03060209-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2006_2006/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8649
+    },
+    {
+      "id": "c03060210-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2007_2007/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8677
+    },
+    {
+      "id": "c03060211-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2008_2008/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8593
+    },
+    {
+      "id": "c03060212-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2009_2009/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8516
+    },
+    {
+      "id": "c03060213-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2011_2011/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9559
+    },
+    {
+      "id": "c03060214-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2012_2012/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9705
+    },
+    {
+      "id": "c03060215-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2013_2013/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9390
+    },
+    {
+      "id": "c03060216-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2014_2014/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9322
+    },
+    {
+      "id": "c03060217-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2015_2015/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9355
+    },
+    {
+      "id": "c03060218-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2016_2016/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12481
+    },
+    {
+      "id": "c03060219-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2017_2017/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12553
+    },
+    {
+      "id": "c03060220-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2018_2018/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12274
+    },
+    {
+      "id": "c03060221-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2019_2019/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9705
+    },
+    {
+      "id": "c03060222-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2020_2020/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9418
+    },
+    {
+      "id": "c03060223-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2021_2021/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9153
+    },
+    {
+      "id": "c03060224-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2022_2022/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9238
+    },
+    {
+      "id": "c03060225-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2023_2023/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9180
+    },
+    {
+      "id": "c03060226-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2024_2024/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9174
+    },
+    {
+      "id": "c03060227-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2025_2025/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9283
+    },
+    {
+      "id": "c03060301-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_total/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4336
+    },
+    {
+      "id": "c03060401-por-departamento-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/lineas_pobreza_pobreza_extrema_departamento_area_ciudad/por_departamento.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4960
+    },
+    {
+      "id": "c03060401-por-ciudad-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/lineas_pobreza_pobreza_extrema_departamento_area_ciudad/por_ciudad.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3155
+    },
+    {
+      "id": "c03060501-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/porcentaje_necesidades_basicas_insatisfechas_censo_departamento_area/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2960
+    },
+    {
+      "id": "c03060502-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_desarrollo_humano_componente_departamento/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3651
+    },
+    {
+      "id": "c03060503-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_desarrollo_humano_relativo_genero_departamento/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3434
+    },
+    {
+      "id": "c03060504-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indice_desarrollo_humano_componentes_municipio_o_territorio_indigena/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10671
+    },
+    {
+      "id": "c03060601-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/distribucion_poblacion_estratos_ingresos/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2290
+    },
+    {
+      "id": "c03060701-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_municipio_o_territorio_indigena_originario/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 25502
+    },
+    {
+      "id": "c03060801-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/necesidades_basicas_insatisfechas_nbi_situacion_pobreza_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 40369
+    },
+    {
+      "id": "c03060802-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/necesidades_basicas_insatisfechas_ano_componente_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18318
+    },
+    {
+      "id": "c03060901-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/pobreza_estimada_metodo_linea_pobreza_grupo_etario_area_geografica/datos.parquet",
+      "contract_ref": "datasets/social_pobreza_y_desigualdad.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14427
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+profile: data-package
+name: ine_dpa_provincias
+title: Provincias de Bolivia (INE DPA)
+resources:
+- name: ine_dpa_provincias
+  path: ine_dpa_provincias.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: codigo_ine
+      type: string
+    - name: provincia
+      type: string
+    - name: codigo_departamento
+      type: string
+    - name: departamento
+      type: string
+    - name: valid_from
+      type: string
+    - name: valid_to
+      type: string
+    primaryKey:
+    - codigo_ine

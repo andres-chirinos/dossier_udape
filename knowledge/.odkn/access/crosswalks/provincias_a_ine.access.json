@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "crosswalks/provincias_a_ine",
+  "resources": [
+    {
+      "id": "provincias-a-ine-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "crosswalks/provincias_a_ine.csv",
+      "contract_ref": "crosswalks/provincias_a_ine.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6493
+    },
+    {
+      "id": "provincias-a-ine-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "crosswalks/provincias_a_ine.parquet",
+      "contract_ref": "crosswalks/provincias_a_ine.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4497
+    }
+  ]
+}

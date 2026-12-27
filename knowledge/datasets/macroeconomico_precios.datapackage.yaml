@@ -1,0 +1,1952 @@
+profile: data-package
+name: macroeconomico_precios
+title: 'UDAPE — Área Macroeconómica: Precios e Inflación'
+resources:
+- name: c01050101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_mensual__base_1991/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050101 — Índice de precios al consumidor mensual
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1991). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050101
+  x-udape-filas: 368
+  x-udape-sha256: 30e5e7791c80ab081299e5df531a52b87a0eb722ad63ff761089bd5a2e1aec08
+- name: c01050102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_mensual__pct__1980_2008/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050102 — Inflación general mensual
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050102
+  x-udape-filas: 367
+  x-udape-sha256: 86f49bba3ba854b36b757245a0af3781128be61b2c0391e2303fef2b5a1012d6
+- name: c01050103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_acumulada_ano__pct__1980_2008/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050103 — Inflación general acumulada por año
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050103
+  x-udape-filas: 339
+  x-udape-sha256: 94e4111bb13fe5f144e7e0a485fc46db0d838d262c99556bb20ca3f272d83f03
+- name: c01050104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_doce_meses__pct__1981_2008/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050104 — Inflación general a doce meses
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050104
+  x-udape-filas: 327
+  x-udape-sha256: c8d4a67035cb096a2bbd250cdafde2bee5600b6ad9a6543941cb514449f1033f
+- name: c01050105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_mensual_nivel_nacional_general_capitulo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050105 — Índice de precios al consumidor mensual a nivel nacional, general y por capítulo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1991). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050105
+  x-udape-filas: 2710
+  x-udape-sha256: 1b420c4d930738e6a57b09c7525dbdbe413243ace9c98cdd8b6978528f4a4c83
+- name: c01050106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_mensual_general_capitulo_nivel_nacional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050106 — Inflación mensual general y por capítulo, a nivel nacional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050106
+  x-udape-filas: 2250
+  x-udape-sha256: d10332899c600a9e88795372d4d35fe023aa4249dfce4ed447871f8a749958cd
+- name: c01050107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_acumulada_general_capitulo_nivel_nacional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050107 — Inflación acumulada general y por capítulo, a nivel nacional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050107
+  x-udape-filas: 2250
+  x-udape-sha256: a2f6362f4ee37e119ee540dc1fcf529a1990c6fd5cfd3b64da1127642e02587b
+- name: c01050108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_doce_meses_general_capitulo_nivel_nacional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050108 — Inflación a doce meses general y por capítulo, a nivel nacional
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1991-2008; serie 2: bloques de 2003-2005.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050108
+  x-udape-filas: 2250
+  x-udape-sha256: cbfbcbe759969a44d705b59315dae520cc5f2e4b215b154a663be69e416af497
+- name: c01050109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/paz_ipc_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050109 — La Paz: índice de precios al consumidor por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1991). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050109
+  x-udape-filas: 1840
+  x-udape-sha256: 2917fbe1392376c6c1529e113176b9a3c0454d2761b5d50c9910004a31472704
+- name: c01050110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/paz_inflacion_mensual_general_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050110 — La Paz: inflación mensual general y por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050110
+  x-udape-filas: 1842
+  x-udape-sha256: 570e9362557de68a173fca34c503f4413f74833ecd0f14dc24ce2d3e5e1c89b4
+- name: c01050111
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/alto_ipc_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050111 — El Alto: índice de precios al consumidor por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1991). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050111
+  x-udape-filas: 1843
+  x-udape-sha256: de64f3f39901ccf7610b64a55f54524f9b973c16b1518268a174fe864223e9b7
+- name: c01050112
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/alto_inflacion_mensual_general_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050112 — El Alto: inflación mensual general y por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050112
+  x-udape-filas: 1843
+  x-udape-sha256: 6f14c91de3f8467fb7b98e4fcf4af233608dbbe5b5db7040f7ab3fc277c97814
+- name: c01050113
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cochabamba_ipc_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050113 — Cochabamba: índice de precios al consumidor por capítulos'
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1993-2008; serie 2: bloques de 2005-2007.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1991). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050113
+  x-udape-filas: 1853
+  x-udape-sha256: 885a8694d59be1d752f006008074197400a29ee9b3377816e8ecceb2fd6247d6
+- name: c01050114
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cochabamba_inflacion_mensual_general_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050114 — Cochabamba: inflación mensual general y por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050114
+  x-udape-filas: 1843
+  x-udape-sha256: 28b403360939507fbf3662c120776ed1b7ffbd9ef8b628fa444fd30000fcb680
+- name: c01050115
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/santa_cruz_ipc_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050115 — Santa Cruz: índice de precios al consumidor por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1991). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050115
+  x-udape-filas: 1843
+  x-udape-sha256: d2e0ae4da7dc2fbe2e97242522295ac2002e4a08cac42f3bde98da620633ba60
+- name: c01050116
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/santa_cruz_inflacion_mensual_general_capitulos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050116 — Santa Cruz: inflación mensual general y por capítulos'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050116
+  x-udape-filas: 1843
+  x-udape-sha256: a72d102f0b7b56849274f7b989442a6f67495a9c87a109c43d5206f71ae1c603
+- name: c01050201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_mensual__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050201 — Índice de precios al consumidor mensual
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050201
+  x-udape-filas: 494
+  x-udape-sha256: 6cf7a942eaabd20b296af126daaf829bc1f8adf63f589139b7f875408a4326a7
+- name: c01050202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_mensual__pct__1980_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050202 — Inflación general mensual
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050202
+  x-udape-filas: 507
+  x-udape-sha256: 15a2149ae5916096fd9d5360c8c0d71de187f101469cd108ea39e37036258c8c
+- name: c01050203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_acumulada_ano__pct__1980_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050203 — Inflación general acumulada por año
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050203
+  x-udape-filas: 456
+  x-udape-sha256: 57cc19d2de6f97b345f15e4c83a9aa7164adac5267796909ecb4dcec77f03166
+- name: c01050204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_doce_meses__pct__1981_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050204 — Inflación general a doce meses
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050204
+  x-udape-filas: 444
+  x-udape-sha256: aba3380fe3c5e33e1227357667ce0f95ad0c4b43dea37139252c159674927a57
+- name: c01050205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_mensual_nivel_nacional_general_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050205 — Índice de precios al consumidor mensual a nivel nacional, general y por división
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050205
+  x-udape-filas: 1820
+  x-udape-sha256: 65083a2c80d2ab4bec5e74e830987b6f6d24895d126cd567a1158c791cff2770
+- name: c01050206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_mensual_general_division_nivel_nacional__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050206 — Inflación mensual general y por división, a nivel nacional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050206
+  x-udape-filas: 1677
+  x-udape-sha256: 942ca9f58ef6d09da16012c5054f0e49b7603c60d1303af695347d83379a2597
+- name: c01050207
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/sucre_ipc_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050207 — Sucre: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050207
+  x-udape-filas: 1573
+  x-udape-sha256: 251b8cfd9352add8aa018f9dbcfe23b0b11aa9089db0a2e9e44c92f54f1c18b2
+- name: c01050208
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/sucre_inflacion_mensual_general_division__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050208 — Sucre: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050208
+  x-udape-filas: 1560
+  x-udape-sha256: 2f2da4593611306c62e91d0b51d2434eb129b6d5b90a722ce71c1e554737b21a
+- name: c01050209
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/paz_ipc_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050209 — La Paz: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050209
+  x-udape-filas: 1573
+  x-udape-sha256: a2af062dd906aab779f2f1ff749aa561dc248466df4e606ab98aa62fb97b2a29
+- name: c01050210
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/paz_inflacion_mensual_general_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050210 — La Paz: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050210
+  x-udape-filas: 1560
+  x-udape-sha256: 839a9467a3fe75265ca2b28e76cac2822417b763c70ac6161f791d0eecadcb0f
+- name: c01050211
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cochabamba_ipc_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050211 — Cochabamba: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050211
+  x-udape-filas: 1573
+  x-udape-sha256: bec695bbfb81adaf74ca9aeda308de1e4df57e59cdb8a30aecf90c21ab6471d5
+- name: c01050212
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cochabamba_inflacion_mensual_general_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050212 — Cochabamba: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050212
+  x-udape-filas: 1560
+  x-udape-sha256: 35fe1c34a18b626c83791a61d4c058e9da862284d3832a2477ab4bae53baf3eb
+- name: c01050213
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/oruro_ipc_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050213 — Oruro: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050213
+  x-udape-filas: 1573
+  x-udape-sha256: ea9652534db318e430d24359539fa541030a3b6f340216b905a343fe25f83994
+- name: c01050214
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/oruro_inflacion_mensual_general_division__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050214 — Oruro: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050214
+  x-udape-filas: 1560
+  x-udape-sha256: 24aa2cc7cc3501ed21b325c0aa1b01b968296e417028f9cbef3a354257e29f69
+- name: c01050215
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/potosi_ipc_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050215 — Potosí: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050215
+  x-udape-filas: 1573
+  x-udape-sha256: c41452d3dc3eaae67bc97ef08171b0918140822221d1c16bfe0ad5c69bad9082
+- name: c01050216
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/potosi_inflacion_mensual_general_division__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050216 — Potosí: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050216
+  x-udape-filas: 1560
+  x-udape-sha256: fb45fcb68ecdd09b0c0a191ecc94aaa77de98c9af7b28d4f8e16e6a4ab530cd4
+- name: c01050217
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/tarija_ipc_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050217 — Tarija: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050217
+  x-udape-filas: 1573
+  x-udape-sha256: 7f30131befc752189929fe7660c2414931526631b7ef0eb1680c65369ed68e23
+- name: c01050218
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/tarija_inflacion_mensual_general_division__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050218 — Tarija: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050218
+  x-udape-filas: 1560
+  x-udape-sha256: cc7411af9525e4737fdf08697317a52c3c5ca0076ef3155f42e15113ebf86dbd
+- name: c01050219
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/santa_cruz_ipc_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050219 — Santa Cruz: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050219
+  x-udape-filas: 1573
+  x-udape-sha256: 938e9a91863544cc3a8303588b873111ccd5b6b20ec78b5bb9018a9a7ba34a87
+- name: c01050220
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/santa_cruz_inflacion_mensual_general_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050220 — Santa Cruz: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050220
+  x-udape-filas: 1560
+  x-udape-sha256: 645cccbec8bd1bbf898861de1257ccbbd8be875d10af3212a543d0a9a1240c56
+- name: c01050221
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/trinidad_ipc_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050221 — Trinidad: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050221
+  x-udape-filas: 1573
+  x-udape-sha256: 0b9784200fa01bb7c344c0ac84f277f806c0fcef7bb2e8a468c5a7f97d5dd809
+- name: c01050222
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/trinidad_inflacion_mensual_general_division__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050222 — Trinidad: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050222
+  x-udape-filas: 1560
+  x-udape-sha256: f386e734554c46d516da6aea9b55293dbd0ed7478e29780fc649b988118a500a
+- name: c01050223
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cobija_ipc_division__base_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050223 — Cobija: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050223
+  x-udape-filas: 1573
+  x-udape-sha256: 8ba4c233dc19c0f5e6df60a986f9adfcabb3cb4315436b6c35107a3bed475cc7
+- name: c01050224
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cobija_inflacion_mensual_general_division__pct__2008_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050224 — Cobija: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050224
+  x-udape-filas: 1534
+  x-udape-sha256: 9386280527c7b41a6f02192df9edc4ab51c3a987d6f53551e2cb14333f4bde47
+- name: c01050301
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_mensual__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050301 — Índice de precios al consumidor mensual
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050301
+  x-udape-filas: 598
+  x-udape-sha256: 640ada479c88bd48c88ead0efd94e44653ae2f141d81d0265f2bd895c54040d0
+- name: c01050302
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_mensual__pct__1980_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050302 — Inflación general mensual
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050302
+  x-udape-filas: 598
+  x-udape-sha256: 664050509c09bea5c1bbc6aef417aff04faefa0c60ed9e680322129f021c7932
+- name: c01050303
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_acumulada_ano__pct__1980_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050303 — Inflación general acumulada por año
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050303
+  x-udape-filas: 552
+  x-udape-sha256: 6401bb103cf143558f7cf4f3b171a8656fa5c9bd7c451d4be45f44f3bb0ad7a2
+- name: c01050304
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_general_doce_meses__pct__1980_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050304 — Inflación general a doce meses
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050304
+  x-udape-filas: 552
+  x-udape-sha256: d77770bde854345acdc6d98b3dff38a8fb599c3f6599ad08caecfe37be9082e6
+- name: c01050305
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_mensual_nivel_nacional_general_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050305 — Índice de precios al consumidor mensual a nivel nacional, general y por división
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050305
+  x-udape-filas: 1456
+  x-udape-sha256: ffeb9646bd1ce242854d9c66d2e1cb7c6b9d24226ea06ba0c1aa426fcd9d904a
+- name: c01050306
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/inflacion_mensual_general_division_nivel_nacional__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050306 — Inflación mensual general y por división, a nivel nacional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050306
+  x-udape-filas: 1352
+  x-udape-sha256: c6e2102de166676cad5e2aa18acdecef0ea5e8cf50267609e3c6bfa16a866424
+- name: c01050307
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/sucre_ipc_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050307 — Sucre: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050307
+  x-udape-filas: 1261
+  x-udape-sha256: 5d07ba49bb37d3f267a845b307bc220db846d354118d79bcc09ded60127b99ca
+- name: c01050308
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/sucre_inflacion_mensual_general_division__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050308 — Sucre: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050308
+  x-udape-filas: 1248
+  x-udape-sha256: dcc7b368474648c24921d2f28631117163c3241e50e8e21c64e28f249a769c3f
+- name: c01050309
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/conurbacion_paz_ipc_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050309 — Conurbación La Paz: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050309
+  x-udape-filas: 1261
+  x-udape-sha256: ed37ac00204d4bcfd66fc817afc809383c773efcf7923a7d41c6c4f958ff5968
+- name: c01050310
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/conurbacion_paz_inflacion_mensual_general_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050310 — Conurbación La Paz: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050310
+  x-udape-filas: 1248
+  x-udape-sha256: b45adfe004ab7cba1ef46f7e1874d4a52307a0f1f3a84e688330ccf3ad76a5d9
+- name: c01050311
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/region_metropolitana_kanata_1_ipc_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050311 — Región metropolitana de kanata (1): índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050311
+  x-udape-filas: 1261
+  x-udape-sha256: bf5dc280ef63e2d88cc7a104864a6511f1c1fa8bd0bbeb3fbac80c11bb2c0e9b
+- name: c01050312
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/region_metropolitana_kanata_1_inflacion_mensual_general_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050312 — Región metropolitana de kanata (1): inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050312
+  x-udape-filas: 1248
+  x-udape-sha256: dd6c719db9191be6da51f468a05f7f61b6e071cfc3ee6a2768868379158cd762
+- name: c01050313
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/oruro_ipc_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050313 — Oruro: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050313
+  x-udape-filas: 1261
+  x-udape-sha256: 90766212f17611748f079a5a3e3af5106a60aae1f48d3f0c1bcb5711f19697c9
+- name: c01050314
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/oruro_inflacion_mensual_general_division__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050314 — Oruro: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050314
+  x-udape-filas: 1248
+  x-udape-sha256: 2723fb41bbf5611e5e0e054e8120ed0cc65f61e474285eafb3372c8066384174
+- name: c01050315
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/potosi_ipc_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050315 — Potosí: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050315
+  x-udape-filas: 1261
+  x-udape-sha256: e1cb029c4aecdcfaee9e42d85a3f7749564a05d5215b9f6bd19398f583597d43
+- name: c01050316
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/potosi_inflacion_mensual_general_division__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050316 — Potosí: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050316
+  x-udape-filas: 1248
+  x-udape-sha256: 6372ef2487ecabb9a1d8e775184f5c3947ef4bbbf38e08bd9311d71cdca6a108
+- name: c01050317
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/tarija_ipc_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050317 — Tarija: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050317
+  x-udape-filas: 1261
+  x-udape-sha256: c8a71723f2e609dbb869547aa87cf01e592503ab94226fa99d2755c223aa05ce
+- name: c01050318
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/tarija_inflacion_mensual_general_division__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050318 — Tarija: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050318
+  x-udape-filas: 1248
+  x-udape-sha256: 8da4c4f1f59dec5ba713f33e4ef6ec8bc6f538bd0bbef2d298f2f919a7837802
+- name: c01050319
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/conurbacion_santa_cruz_ipc_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050319 — Conurbación Santa Cruz: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050319
+  x-udape-filas: 1261
+  x-udape-sha256: 160b9f15a14ff8e5da560c1d51380cbe4917c4fc7c9c5ed7a63cacdb7a8c8453
+- name: c01050320
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/conurbacion_santa_cruz_inflacion_mensual_general_division/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050320 — Conurbación Santa Cruz: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050320
+  x-udape-filas: 1248
+  x-udape-sha256: d5b97c436adf94bf546685d61671da4d15d53d660b943c513a38468014a5b088
+- name: c01050321
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/trinidad_ipc_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050321 — Trinidad: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050321
+  x-udape-filas: 1261
+  x-udape-sha256: ff8e83825988d2404c5b03b2b8db36db21f1641f81faff1b3ea33a2fea92cee8
+- name: c01050322
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/trinidad_inflacion_mensual_general_division__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050322 — Trinidad: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050322
+  x-udape-filas: 1248
+  x-udape-sha256: e76f4f042dd1b4b85e000ce56e21df0b80778d14c7c514a979977f1a7d159947
+- name: c01050323
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cobija_ipc_division__base_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050323 — Cobija: índice de precios al consumidor por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01050323
+  x-udape-filas: 1261
+  x-udape-sha256: 831c6f5175b88dfe7953a6475752a41f99193f145f1caaac054b42a57e904d55
+- name: c01050324
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/cobija_inflacion_mensual_general_division__pct__2018_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01050324 — Cobija: inflación mensual general y por división'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2016). Nulo si la fuente no da un número.
+  x-udape-codigo: c01050324
+  x-udape-filas: 1248
+  x-udape-sha256: 559d5ad7e54c3b0755f695bab728cf14407d650c1945b208f65c8ea568650a92
+- name: c01050401
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/ipc_principales_socios_comerciales_bolivia/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050401 — Índices de precios al consumidor de los principales socios comerciales de Bolivia
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2010). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050401
+  x-udape-filas: 5616
+  x-udape-sha256: b39b25785c64cdef69bddb11360585e12656303c3c45e20420c052d6a05cc410
+- name: c01050402
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/variacion_doce_meses_ipc_principales_socios_comerciales_bolivia/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050402 — Variación a doce meses de los índices de precios al consumidor de los principales socios comerciales
+    de Bolivia
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050402
+  x-udape-filas: 5616
+  x-udape-sha256: 6c47243ec264ad0b3e84ec90600016c5630be1a556d1602fd0a9a6d42ab9f7c9
+- name: c01050403
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/precios/variacion_mensual_ipc_principales_socios_comerciales_bolivia/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01050403 — Variación mensual de los índices de precios al consumidor de los principales socios comerciales
+    de Bolivia
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01050403
+  x-udape-filas: 5616
+  x-udape-sha256: 8eed023cbf81625f5632b87fa27ed9b23445cfec3574171553514e968531b199

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T05:30:00Z",
+  "concept_id": "classifications/ine_dpa_provincias",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 4586,
+        "profiled_at": "2026-12-27T05:30:00Z",
+        "row_count": 113
+      },
+      "target_ref": "classifications/ine_dpa_provincias.csv",
+      "target_sha256": "5d90ce3c901506569de637c73b61ccce4f026619dd18199176ffeb77c6cb198a"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

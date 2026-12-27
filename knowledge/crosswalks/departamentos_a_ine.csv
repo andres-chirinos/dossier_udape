@@ -1,0 +1,25 @@
+source_code,target_code,valid_from,valid_to,cardinality,rule_ref
+Beni,08,2012-01-01,,N:1,
+Chuquisaca,01,2012-01-01,,N:1,
+Cochabamba,03,2012-01-01,,N:1,
+La Paz,02,2012-01-01,,N:1,
+Nacional sin departamento,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Oruro,04,2012-01-01,,N:1,
+Otros,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Pando,09,2012-01-01,,N:1,
+Potosí,05,2012-01-01,,N:1,
+Santa Cruz,07,2012-01-01,,N:1,
+Tarija,06,2012-01-01,,N:1,
+beni,08,2012-01-01,,N:1,
+bidepartamental,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+chuquisaca,01,2012-01-01,,N:1,
+cochabamba,03,2012-01-01,,N:1,
+la_paz,02,2012-01-01,,N:1,
+multidepartamental,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+nacional,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+oruro,04,2012-01-01,,N:1,
+pando,09,2012-01-01,,N:1,
+potosi,05,2012-01-01,,N:1,
+santa_cruz,07,2012-01-01,,N:1,
+tarija,06,2012-01-01,,N:1,
+total,,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md

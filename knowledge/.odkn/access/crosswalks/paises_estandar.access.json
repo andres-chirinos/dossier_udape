@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "crosswalks/paises_estandar",
+  "resources": [
+    {
+      "id": "paises-estandar-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "crosswalks/paises_estandar.csv",
+      "contract_ref": "crosswalks/paises_estandar.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2209
+    },
+    {
+      "id": "paises-estandar-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "crosswalks/paises_estandar.parquet",
+      "contract_ref": "crosswalks/paises_estandar.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2603
+    }
+  ]
+}

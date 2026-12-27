@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/sectorial_industria",
+  "resources": [
+    {
+      "id": "c02030101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/industria/indice_volumen_fisico_industria_manufacturera_invofim__base_1988_base_1990_100/datos.parquet",
+      "contract_ref": "datasets/sectorial_industria.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11864
+    },
+    {
+      "id": "c02030102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/industria/indice_volumen_fisico_industria_manufacturera_invofim__variacion_pct/datos.parquet",
+      "contract_ref": "datasets/sectorial_industria.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11055
+    },
+    {
+      "id": "c02030103-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/industria/bolivia_base_empresarial_vigente_departamento/datos.parquet",
+      "contract_ref": "datasets/sectorial_industria.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2044
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T05:30:00Z",
+  "concept_id": "classifications/ine_dpa_municipios",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 20658,
+        "profiled_at": "2026-12-27T05:30:00Z",
+        "row_count": 343
+      },
+      "target_ref": "classifications/ine_dpa_municipios.csv",
+      "target_sha256": "3a20bfde8ce42b6777d9ebe5528ed49cc1c184811efaf5ce0d90ce21839b61b6"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

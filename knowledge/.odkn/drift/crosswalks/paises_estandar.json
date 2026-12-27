@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-27T05:30:00Z",
+  "concept_id": "crosswalks/paises_estandar",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 2209,
+        "checks": [
+          {
+            "affected_count": 0,
+            "rule_id": "crosswalk-integrity",
+            "severity": "info",
+            "status": "pass"
+          }
+        ],
+        "profiled_at": "2026-12-27T05:30:00Z",
+        "row_count": 44
+      },
+      "target_ref": "crosswalks/paises_estandar.csv",
+      "target_sha256": "cddb72882f8e8f5a8d64c8c651d5b0428dee5d388468148030fc59ec9cc1c665"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

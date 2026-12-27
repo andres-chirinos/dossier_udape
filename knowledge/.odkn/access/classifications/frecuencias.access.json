@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/frecuencias",
+  "resources": [
+    {
+      "id": "frecuencias-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/frecuencias.csv",
+      "contract_ref": "classifications/frecuencias.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 346
+    },
+    {
+      "id": "frecuencias-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/frecuencias.parquet",
+      "contract_ref": "classifications/frecuencias.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1949
+    }
+  ]
+}

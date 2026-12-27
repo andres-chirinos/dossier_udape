@@ -1,0 +1,341 @@
+profile: data-package
+name: sectorial_minero
+title: 'UDAPE — Área Sectorial: Minería'
+resources:
+- name: c02080101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/indice_volumen_fisico_mineria_mineral__base_1990_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080101 — Índice de volumen físico de la minería por mineral
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 1990 = 100). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02080101
+  x-udape-filas: 1570
+  x-udape-sha256: 06e2cea8ce943a4e20c1eb41621592826e4097cfc1f0709287fc860ff7903137
+- name: c02080102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/indice_volumen_fisico_mineria_mineral__variacion_porcentual_similar_periodo_ano_anterior/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080102 — Índice de volumen físico de la minería por mineral
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual a Similar Periodo del Año Anterior). Nulo si la fuente
+        no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02080102
+  x-udape-filas: 1525
+  x-udape-sha256: b1c91a1678e6609c59da4f70af2c400f0909a9df920ad9064223d47c9d8766bb
+- name: c02080103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/indice_volumen_fisico_mineria_mineral__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080103 — Índice de volumen físico de la minería por mineral
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación Porcentual con Relación al Periodo Anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02080103
+  x-udape-filas: 1525
+  x-udape-sha256: 632c6516e4670e7c8f4727f1618b3b20174d75cadc850586f52e99019c4e1e34
+- name: c02080104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/produccion_nacional_minerales__toneladas_metricas_finas/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080104 — Producción nacional de minerales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en Toneladas Métricas Finas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02080104
+  x-udape-filas: 2240
+  x-udape-sha256: 20793d4cea5670c7a0275ec1c616fe6bc8961a865c0c7a2db4302d1da846686c
+- name: c02080105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/produccion_nacional_minerales__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080105 — Producción nacional de minerales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación Porcentual con Relación al Periodo Anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02080105
+  x-udape-filas: 2200
+  x-udape-sha256: fb566f83f48e094355639148fab969042fca4a057995c82233e7494a36c4b9f7
+- name: c02080106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/produccion_nacional_minerales__variacion_porcentual_similar_periodo_ano_anterior/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080106 — Producción nacional de minerales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación Porcentual a Similar Periodo del Año Anterior). Nulo si la fuente
+        no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02080106
+  x-udape-filas: 2200
+  x-udape-sha256: 3d73fd7973ce395604fb34874ad9a95f9b44c0ba20ee411b53472d3000e95de4
+- name: c02080107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/valor_produccion_nacional_minerales__miles_usd/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080107 — Valor de la producción nacional de minerales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en Miles de Dólares). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02080107
+  x-udape-filas: 2200
+  x-udape-sha256: 432cbc43c131e5759416a9dd685f5d9822bcc999e03f6a950a0726f6eb9ccf61
+- name: c02080108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/valor_produccion_nacional_minerales__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080108 — Valor de la producción nacional de minerales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación Porcentual con Relación al Periodo Anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02080108
+  x-udape-filas: 2160
+  x-udape-sha256: 66ddc37bb25e304f737c670117cc7b45b6fe3f8bf476db6c913331ee19fa08a9
+- name: c02080109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/valor_produccion_nacional_minerales__variacion_porcentual_similar_periodo_ano_anterior/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080109 — Valor de la producción nacional de minerales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación Porcentual a Similar Periodo del Año Anterior). Nulo si la fuente
+        no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02080109
+  x-udape-filas: 2160
+  x-udape-sha256: cf13a9282a4f9669736f64fb92a2cbed3b7fdcf9c7b9632aa7e7d71039df9128
+- name: c02080110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/minero/regalias_sector_minero/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02080110 — Regalías del sector minero
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de Dólares Americanos y Porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02080110
+  x-udape-filas: 92
+  x-udape-sha256: 40800c0d21cf8cff9cf21efb358b3eca81bc8b690128335db66103f0bda1f30d

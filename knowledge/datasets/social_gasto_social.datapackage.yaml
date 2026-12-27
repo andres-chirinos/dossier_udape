@@ -1,0 +1,133 @@
+profile: data-package
+name: social_gasto_social
+title: 'UDAPE — Área Social: Gasto Social'
+resources:
+- name: c03100101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/gasto_social/gasto_publico_social/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03100101 — Gasto público social
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03100101
+  x-udape-filas: 768
+  x-udape-sha256: 79e5436cb592ab15b60ecae0b72f1ee8fe84512d444d2217348ec6fcc960140f
+- name: c03100102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/gasto_social/gasto_publico_social_infancia_ninez_adolescencia_ina/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03100102 — Gasto público social en la infancia, niñez y adolescencia - ina
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03100102
+  x-udape-filas: 768
+  x-udape-sha256: 554c224c04430562c66d688c37542811b748ed4cf5077cbc2b41a0837c28c166
+- name: c03100201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/gasto_social/indicadores_seguimiento_objetivos_desarrollo_sostenible/indicadores.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03100201 — Indicadores de seguimiento de los objetivos de desarrollo sostenible
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: desglose
+      type: string
+      description: Desglose de la partida por `desglose`. Sus valores se listan debajo.
+    - name: referencia
+      type: string
+      description: Desglose por `referencia`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - desglose
+    - referencia
+  x-udape-codigo: c03100201
+  x-udape-filas: 284
+  x-udape-sha256: a68ed8ee7d0a0cd424f7d306da43b779670a766f7739354c21eb8a67dac1f036
+- name: c03100202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/gasto_social/indicadores_tablero_macroeconomico/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03100202 — Indicadores del tablero macroeconómico
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: indicador
+      type: string
+      description: Indicador de la fila.
+    - name: indicador_ruta
+      type: string
+      description: Ruta completa de `indicador` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03100202
+  x-udape-filas: 458
+  x-udape-sha256: 7e67e801ddfa49d9b8e8286e812480589032a01fe15086a53ec6347b8118ad74

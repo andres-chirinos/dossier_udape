@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T05:30:00Z",
+  "concept_id": "datasets/dim_cuadros",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 269921,
+        "profiled_at": "2026-12-27T05:30:00Z",
+        "row_count": 705
+      },
+      "target_ref": "datasets/dim_cuadros.csv",
+      "target_sha256": "2852da350abca4fff94f9b8e5bb8ec02e42d843b9b6f404fd68dad2df3a3cda0"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

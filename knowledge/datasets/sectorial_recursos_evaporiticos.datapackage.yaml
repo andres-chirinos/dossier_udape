@@ -1,0 +1,101 @@
+profile: data-package
+name: sectorial_recursos_evaporiticos
+title: 'UDAPE — Área Sectorial: Recursos Evaporíticos'
+resources:
+- name: c02090101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/recursos_evaporiticos/produccion_nacional_recursos_evaporiticos_material_catodico_celdas_e/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02090101 — Producción nacional de recursos evaporíticos, material catódico, celdas e hidróxido
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02090101
+  x-udape-filas: 1871
+  x-udape-sha256: 0361c2418fd514636cf96712bb3279722244afd8e63ce5226ae9d3105bf2f89d
+- name: c02090102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/recursos_evaporiticos/regalia_recursos_evaporiticos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02090102 — Regalía de recursos evaporíticos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en Miles de Bolivianos y Porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+  x-udape-codigo: c02090102
+  x-udape-filas: 18
+  x-udape-sha256: eea44269755e9b9340d275482b8b1f57711965f84c4459f4f388d59e21f9aa48
+- name: c02090103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/recursos_evaporiticos/inversiones_recursos_evaporiticos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02090103 — Inversiones en recursos evaporíticos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en Millones de Bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02090103
+  x-udape-filas: 64
+  x-udape-sha256: ed2d47aa2757a6653e7d2896cd6f051e73bd190064ec521cbef11b77873aaa78
+- name: c02090104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/recursos_evaporiticos/numero_trabajadores_recursos_evaporiticos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02090104 — Número de trabajadores en recursos evaporíticos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02090104
+  x-udape-filas: 36
+  x-udape-sha256: d5b780e38989f2db4a51d1136d508a1cbf81fdcf81e8f943c0c3a88c0326d2d1

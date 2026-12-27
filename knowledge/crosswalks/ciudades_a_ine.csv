@@ -1,0 +1,14 @@
+source_code,target_code,valid_from,valid_to,cardinality,rule_ref
+Cobija,090101,2012-01-01,,1:1,
+Cochabamba,030101,2012-01-01,,1:1,
+Conurbación La Paz (1),,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Conurbación La Paz(1),,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+Conurbación Santa Cruz (1),,2012-01-01,,1:0,/rules/territorio_no_mapeable_1a0.md
+El Alto,020105,2012-01-01,,1:1,
+La Paz,020101,2012-01-01,,1:1,
+Oruro,040101,2012-01-01,,1:1,
+Potosí,050101,2012-01-01,,1:1,
+Santa Cruz,070101,2012-01-01,,1:1,
+Sucre,010101,2012-01-01,,1:1,
+Tarija,060101,2012-01-01,,1:1,
+Trinidad,080101,2012-01-01,,1:1,

@@ -1,0 +1,438 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/social_salud",
+  "resources": [
+    {
+      "id": "c03040101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/indicadores_salud/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6187
+    },
+    {
+      "id": "c03040102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/establecimientos_salud_nivel_atencion_bancos_sandre_centros_medicina/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3832
+    },
+    {
+      "id": "c03040103-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/recursos_humanos_subsector_publico_salud_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5025
+    },
+    {
+      "id": "c03040201-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_prestaciones_o_servicios_salud_costos_mismas_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3817
+    },
+    {
+      "id": "c03040202-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_prestaciones_o_servicios_salud_costos_mismas_nivel_atencion/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7177
+    },
+    {
+      "id": "c03040203-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/programa_safci_mi_salud_numero_atenciones_realizadas_lugar_atencion/atenciones.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3915
+    },
+    {
+      "id": "c03040204-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_prestaciones_sumi_subsector_nivel_atencion/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4109
+    },
+    {
+      "id": "c03040205-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/afiliados_presupuesto_ejecutado_seguro_salud_para_adulto_mayor_sspam/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2813
+    },
+    {
+      "id": "c03040206-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/indicadores_demografia_salud_nutricion/indicadores.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2539
+    },
+    {
+      "id": "c03040207-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_consultas_externas_subsector_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9251
+    },
+    {
+      "id": "c03040208-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/acciones_programa_nacional_salud_oral_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3716
+    },
+    {
+      "id": "c03040209-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_atenciones_consultas_externas_realizadas_telesalud_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3628
+    },
+    {
+      "id": "c03040210-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_prestadores_servicios_medicina_tradicional_ancestral/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3047
+    },
+    {
+      "id": "c03040211-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_prestadores_medicina_tradicional_registrados_acreditados/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2346
+    },
+    {
+      "id": "c03040212-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/razon_mortalidad_materna_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1454
+    },
+    {
+      "id": "c03040213-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_casos_rabia_canina_rabia_humana_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2461
+    },
+    {
+      "id": "c03040214-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_mujeres_embarazadas_que_hicieron_cuarto_control_prenatal_numero/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5899
+    },
+    {
+      "id": "c03040215-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_vacunas_aplicadas_ninas_os_menores_un_ano_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6822
+    },
+    {
+      "id": "c03040216-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/mujeres_embarazadas_que_hicieron_cuarto_control_prenatal_municipio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18203
+    },
+    {
+      "id": "c03040217-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_cuarto_control_prenatal_municipio_autonomia_indigena/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 20663
+    },
+    {
+      "id": "c03040218-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/partos_atendidos_institucionalmente_servicios_salud_domicilio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18359
+    },
+    {
+      "id": "c03040219-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_partos_atentidos_institucionalmente_municipio_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 22304
+    },
+    {
+      "id": "c03040301-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/vacuna_pentavalente_3ra_dosis_aplicadas_menores_1_ano_municipio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18638
+    },
+    {
+      "id": "c03040302-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_vacuna_pentavalente_3ra_dosis_ninas_ninos_menores_1_ano/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 22476
+    },
+    {
+      "id": "c03040303-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/vacuna_bcg_aplicada_menores_1_ano_municipio_autonomia_indigena/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18648
+    },
+    {
+      "id": "c03040304-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_vacuna_bcg_ninas_ninos_menores_1_ano_municipio_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 17283
+    },
+    {
+      "id": "c03040305-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/vacuna_antipoliomielitis_3ra_dosis_aplicadas_menores_1_ano_municipio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18660
+    },
+    {
+      "id": "c03040306-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_vacuna_antipoliomielitis_3ra_dosis_aplicadas_menores_1_ano/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 17084
+    },
+    {
+      "id": "c03040307-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_atencion_neumonias_menores_1_ano_municipio_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 17435
+    },
+    {
+      "id": "c03040308-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/vacuna_antiamarilica_aplicada_poblacion_1_ano_municipio_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13113
+    },
+    {
+      "id": "c03040309-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_vacuna_antiamarilica_ninas_ninos_1_ano_municipio_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14352
+    },
+    {
+      "id": "c03040310-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/vacuna_contra_sarampion_aplicada_poblacion_1_ano_municipio_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 16870
+    },
+    {
+      "id": "c03040311-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/cobertura_vacuna_contra_sarampion_ninas_ninos_1_ano_municipio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18753
+    },
+    {
+      "id": "c03040312-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/notificacion_resultados_tratamiento_casos_tuberculosis_pulmonar/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5426
+    },
+    {
+      "id": "c03040313-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/porcentaje_pacientes_curados_tuberculosis_pulmonar_extrapulmonar/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3069
+    },
+    {
+      "id": "c03040314-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_casos_prevalencia_vih_sida_vih_sida/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3091
+    },
+    {
+      "id": "c03040315-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/casos_positivos_malaria_e_indice_parasitosis_anual_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3317
+    },
+    {
+      "id": "c03040316-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/evaluacion_entomologica_programa_nacional_chagas_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6001
+    },
+    {
+      "id": "c03040317-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_casos_leishmaniasis_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2000
+    },
+    {
+      "id": "c03040318-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/tasa_infestacion_chagas_municipio_autonomia_indigena_originario/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12596
+    },
+    {
+      "id": "c03040319-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/indice_parasitosis_anual_municipio_autonomia_indigena_originario/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14282
+    },
+    {
+      "id": "c03040320-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_enfermedades_diarreicas_agudas_ninas_ninos_menores_5_anos/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 17227
+    },
+    {
+      "id": "c03040321-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_infecciones_respiratorias_agudas_menores_5_anos_municipio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 20715
+    },
+    {
+      "id": "c03040322-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/vacuna_contra_influenza_estacional_aplicada_poblacion_1_ano_municipio/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13139
+    },
+    {
+      "id": "c03040401-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/personas_afectadas_enfermedad_renal_cronica_pacientes_que_reciben/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3428
+    },
+    {
+      "id": "c03040402-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/enfermedades_no_transmisibles_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6707
+    },
+    {
+      "id": "c03040403-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_casos_nuevos_cancer_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1466
+    },
+    {
+      "id": "c03040404-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/numero_casos_nuevos_cancer_sexo_tipo_cancer/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3315
+    },
+    {
+      "id": "c03040501-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/unidades_nutricion_integral_funcionando_departamento/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1759
+    },
+    {
+      "id": "c03040502-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/estimaciones_mujeres_edad_fertil_municipio_autonomia_indigena/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 26917
+    },
+    {
+      "id": "c03040503-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/estimaciones_embarazos_municipio_autonomia_indigena_originario/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19562
+    },
+    {
+      "id": "c03040504-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/estimaciones_partos_municipio_autonomia_indigena_originario_campesina/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19319
+    },
+    {
+      "id": "c03040505-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/estimaciones_abortos_municipio_autonomia_indigena_originario_campesina/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14605
+    },
+    {
+      "id": "c03040506-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/salud/estimaciones_nacimientos_municipio_autonomia_indigena_originario/datos.parquet",
+      "contract_ref": "datasets/social_salud.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19755
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/social_vivienda",
+  "resources": [
+    {
+      "id": "c03050101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/distribucion_viviendas_area_geografica_disponibilidad_servicios/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11319
+    },
+    {
+      "id": "c03050102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/distribucion_viviendas_tipo_tenencia_materiales_construccion_mas/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11118
+    },
+    {
+      "id": "c03050103-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__miles_metros_cubicos/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8669
+    },
+    {
+      "id": "c03050104-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__estructura_pct/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7676
+    },
+    {
+      "id": "c03050105-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__variacion_pct/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9209
+    },
+    {
+      "id": "c03050106-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/hogares_deficit_habitacional_area_geografica/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3374
+    },
+    {
+      "id": "c03050107-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/numero_viviendas_concluidas_tipo_intervencion/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3394
+    },
+    {
+      "id": "c03050108-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/ejecucion_financiera_viviendas_tipo_intervencion/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4094
+    },
+    {
+      "id": "c03050109-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/personas_vulnerables_beneficiadas_viviendas_nuevas_o_cualitativas/datos.parquet",
+      "contract_ref": "datasets/social_vivienda.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4415
+    }
+  ]
+}

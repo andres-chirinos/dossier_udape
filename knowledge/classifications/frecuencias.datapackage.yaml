@@ -1,0 +1,25 @@
+profile: data-package
+name: frecuencias
+title: Frecuencias temporales
+resources:
+- name: frecuencias
+  path: frecuencias.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: code
+      type: string
+    - name: label
+      type: string
+    - name: iso_duration
+      type: string
+    - name: cuadros
+      type: string
+    - name: valid_from
+      type: string
+    - name: valid_to
+      type: string
+    primaryKey:
+    - code

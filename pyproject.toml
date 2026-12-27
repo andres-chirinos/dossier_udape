@@ -1,0 +1,32 @@
+[project]
+name = "dossier-udape-odkn"
+version = "0.1.0"
+description = "Strict fail-fast ODKN v0.4 / OKF v0.3 knowledge package generator and verification suite for dossier_udape"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb==1.5.1",
+    "jsonschema>=4.20",
+    "odkn==0.5.0",
+    "pyarrow==25.0.1",
+    "pyyaml==6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["scripts/vendor", "codigo", "datos", "descarga", "knowledge"]

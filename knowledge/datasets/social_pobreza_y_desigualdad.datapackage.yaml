@@ -1,0 +1,1716 @@
+profile: data-package
+name: social_pobreza_y_desigualdad
+title: 'UDAPE — Área Social: Pobreza y Desigualdad'
+resources:
+- name: c03060101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_area__1996_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060101 — Indicadores de pobreza y desigualdad estimados por el método de línea de pobreza según área
+    geográfica
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1996-2018; serie 2: bloques de 2016-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060101
+  x-udape-filas: 510
+  x-udape-sha256: 45c5edb55180d960ae1b1be9a2a33e29006bc9010487ad9702e4643e4f21e31f
+- name: c03060102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_area__1996_2025_2/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060102 — Indicadores de pobreza y desigualdad estimados por el método de línea de pobreza según área
+    geográfica y condición étnico lingüística
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1996-2018; serie 2: bloques de 2016-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060102
+  x-udape-filas: 990
+  x-udape-sha256: 6a0a2cc5a49561fae0ece56403b7a3360e39699347a3fdc9e4170034e28feaee
+- name: c03060103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_fgt_foster_greer_thorbecke_estimados/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060103 — Indicadores de pobreza y desigualdad fgt (foster greer y thorbecke) estimados por el método
+    de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1996-2018; serie 2: bloques de 2016-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060103
+  x-udape-filas: 720
+  x-udape-sha256: 105876dc6bac8002ddbb2b4b3647dd887d9837a3689f6fa6e3a6c3f8cf6854bc
+- name: c03060201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__1996_1996/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060201 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060201
+  x-udape-filas: 1134
+  x-udape-sha256: 46daa39f23b8b0fb72ff2037bf127c664b5016cc4d6ae1345746032fe9c59a4e
+- name: c03060202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__1997_1997/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060202 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060202
+  x-udape-filas: 1134
+  x-udape-sha256: 93758bd408beca051856af515e5393ebe4baccc7dce097b19001f6c453ce7615
+- name: c03060203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__1999_1999/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060203 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060203
+  x-udape-filas: 1008
+  x-udape-sha256: b909d7da42ea49cb0af413242820beabfaa1b686b9fb9cdebd2998a49f4f5355
+- name: c03060204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2000_2000/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060204 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060204
+  x-udape-filas: 1008
+  x-udape-sha256: 33b3d16b6e7e0839dec4b4568b832f906685057eea13b90cca726201719788dc
+- name: c03060205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2001_2001/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060205 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060205
+  x-udape-filas: 1008
+  x-udape-sha256: 5b0fa01fd8b5af1cc9761bb073d71210d0c9ba55896b763d98583a7058fa14e2
+- name: c03060206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2002_2002/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060206 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060206
+  x-udape-filas: 1008
+  x-udape-sha256: 739362a063efc512c9734af18bac2e1dc23458b0b87ce8842602ccf2e9d0c965
+- name: c03060207
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2003_2004/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060207 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060207
+  x-udape-filas: 924
+  x-udape-sha256: 97856a26edb31233d256c3fe319c3701b6fe8eaff134efea0ea501814d8db7ec
+- name: c03060208
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2005_2005/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060208 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060208
+  x-udape-filas: 924
+  x-udape-sha256: bc16d55acdf2606d00de76f6588de83bfd973fcc9f45335d3b12cc8b590a7ba8
+- name: c03060209
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2006_2006/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060209 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060209
+  x-udape-filas: 924
+  x-udape-sha256: 410d7cf979ebd4123a64d3d66c93c93305f4f55e7402f194a89d2b365bef227d
+- name: c03060210
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2007_2007/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060210 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060210
+  x-udape-filas: 924
+  x-udape-sha256: 54de05b5580c122706d07a1b3e3afa484e61429b3ae99a28a868063cc819fc26
+- name: c03060211
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2008_2008/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060211 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060211
+  x-udape-filas: 924
+  x-udape-sha256: a428e3f7f1c678dd4ca8ab20e1273ea00ef41be51dafadb1348ffa3e4f8f77f0
+- name: c03060212
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2009_2009/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060212 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060212
+  x-udape-filas: 924
+  x-udape-sha256: d650636bce912477360ce451c7ea57474f476cc0b27ca36f3058423596ba482b
+- name: c03060213
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2011_2011/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060213 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060213
+  x-udape-filas: 1127
+  x-udape-sha256: da50b0a56f2d501e782f4f63d89c305214318c848b629c637045cf1f3decdc3f
+- name: c03060214
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2012_2012/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060214 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060214
+  x-udape-filas: 1134
+  x-udape-sha256: 9b100b080cb91af2fbad8049a5991b52295067b26af48de5e7ac135bbcbf2990
+- name: c03060215
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2013_2013/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060215 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060215
+  x-udape-filas: 1134
+  x-udape-sha256: b4a0ea3d3ea83dceb1cfb915e3a7657ed488707ef457b128026f7afae11ad29d
+- name: c03060216
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2014_2014/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060216 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060216
+  x-udape-filas: 1134
+  x-udape-sha256: d7c07ae396c777f670120aef010e65f7b83eab35978a183bbeaa205e364e860b
+- name: c03060217
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2015_2015/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060217 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060217
+  x-udape-filas: 1134
+  x-udape-sha256: eee69e0d3fee87e8c49cd359cf2d2fc032c542a816b9707f50f77ae7770c59c7
+- name: c03060218
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2016_2016/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060218 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 2016-2016; serie 2: bloques de 2016-2016.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060218
+  x-udape-filas: 2226
+  x-udape-sha256: ebf440b9964932bdc68cbbdb86affcbc7af9ee58d2dd29b9a48b8d70c964b6b4
+- name: c03060219
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2017_2017/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060219 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 2017-2017; serie 2: bloques de 2017-2017.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060219
+  x-udape-filas: 2212
+  x-udape-sha256: 6cf252317cb1f4276ee20aa1109bf86568b09c7267c54157fd3459137a5d5334
+- name: c03060220
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2018_2018/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060220 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 2018-2018; serie 2: bloques de 2018-2018.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060220
+  x-udape-filas: 2184
+  x-udape-sha256: 0b647e5670f4f0d9b811a7ae29be0c333819d4d523458398f8e844ebfe9db397
+- name: c03060221
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2019_2019/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060221 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060221
+  x-udape-filas: 1127
+  x-udape-sha256: 0a54f19216c609deb9338b8bc3341f321790cbe51d3f54d5433ff8f864d66a88
+- name: c03060222
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2020_2020/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060222 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060222
+  x-udape-filas: 1106
+  x-udape-sha256: 7c7c66271449dd315e518bc5f9cab0ffeb77cec63b84267a857262e57051fc34
+- name: c03060223
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2021_2021/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060223 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060223
+  x-udape-filas: 1092
+  x-udape-sha256: b8141fcdb2052701ac3ecb9d00dedf5a0290b67c34b942a06e2f7d094a60c706
+- name: c03060224
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2022_2022/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060224 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060224
+  x-udape-filas: 1092
+  x-udape-sha256: 272f099c028a644696cd76832650475843b0dbdd372c0f032a60a0a3a4c7b5b8
+- name: c03060225
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2023_2023/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060225 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060225
+  x-udape-filas: 1092
+  x-udape-sha256: c322e3498b237004c19af7d46720605514a20b5ed3bc0b2468598afa6804c5dc
+- name: c03060226
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2024_2024/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060226 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060226
+  x-udape-filas: 1092
+  x-udape-sha256: d86798592ae904ad040dd0c0dac705a5f4bb0e94cdde55b5003f383457ec95b8
+- name: c03060227
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2025_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060227 — Perfil de pobreza estimado por el método de línea de pobreza según área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060227
+  x-udape-filas: 1092
+  x-udape-sha256: 9a0740aae93f18aba6a3108d1cc50905c6d6080745327008fb7fc1deb53b97b0
+- name: c03060301
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_total/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060301 — Indicadores de pobreza y desigualdad estimados por el método de línea de pobreza - total ciudades
+    capitales
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1989-2018; serie 2: bloques de 2016-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: indicador
+      type: string
+      description: Indicador de la fila.
+    - name: indicador_ruta
+      type: string
+      description: Ruta completa de `indicador` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060301
+  x-udape-filas: 185
+  x-udape-sha256: cf523e7ebb60a95b87c98417cfbedd6c19bdfe39c897d70855471fe8ab60a561
+- name: c03060401_por_departamento
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/lineas_pobreza_pobreza_extrema_departamento_area_ciudad/por_departamento.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060401 — Líneas de pobreza y pobreza extrema según departamento y área y ciudad (por_departamento)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: lugar
+      type: string
+      description: Desglose de la partida por `lugar`. Sus valores se listan debajo.
+    - name: periodo
+      type: string
+      description: Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - lugar
+    - periodo
+  x-udape-codigo: c03060401
+  x-udape-filas: 682
+  x-udape-sha256: 0fbd61774de79c0060d22ba5df36a7924b3035e90a87df5f2d4c035a57870b06
+- name: c03060401_por_ciudad
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/lineas_pobreza_pobreza_extrema_departamento_area_ciudad/por_ciudad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060401 — Líneas de pobreza y pobreza extrema según departamento y área y ciudad (por_ciudad)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: lugar
+      type: string
+      description: Desglose de la partida por `lugar`. Sus valores se listan debajo.
+    - name: periodo
+      type: string
+      description: Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - lugar
+    - periodo
+  x-udape-codigo: c03060401
+  x-udape-filas: 260
+  x-udape-sha256: c741d31f15d6a2209f95d4690c8abe34c07bf88d135ecf65bfbe5001c743edcb
+- name: c03060501
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/porcentaje_necesidades_basicas_insatisfechas_censo_departamento_area/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060501 — Porcentaje de necesidades básicas insatisfechas por censo, según departamento, área y municipio
+    principal
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060501
+  x-udape-filas: 200
+  x-udape-sha256: cfd3dcb8712ac5cccf87ae78c5b3a3041b09fdb06ae287d55281c883b37e621e
+- name: c03060502
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_desarrollo_humano_componente_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060502 — Índicadores de desarrollo humano por componente, según departamento
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060502
+  x-udape-filas: 560
+  x-udape-sha256: 1265629f04183a3c5036893ab0036013df8003d8f560cf646f711b43feb5886f
+- name: c03060503
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_desarrollo_humano_relativo_genero_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060503 — Índicadores de desarrollo humano relativo al género, según departamento
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060503
+  x-udape-filas: 420
+  x-udape-sha256: 0623c7705efe4fd8c0cdd2fa27d0ec9d6bad9cb4a7e28b0e2cd374e22ebbe5cd
+- name: c03060504
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indice_desarrollo_humano_componentes_municipio_o_territorio_indigena/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060504 — Índice de desarrollo humano y sus componentes, según municipio o territorio indígena originario
+    campesino
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060504
+  x-udape-filas: 4236
+  x-udape-sha256: 016158fea76623d52cfaedbbe75a4810b4d9743ffe8d20991e416b1bf3c62387
+- name: c03060601
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/distribucion_poblacion_estratos_ingresos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060601 — Distribución de la población según estratos de ingresos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060601
+  x-udape-filas: 108
+  x-udape-sha256: 942c750cc1b95e7b525de293607f263f474c101d7d88b56e1b89fc75e4a841cf
+- name: c03060701
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/indicadores_pobreza_municipio_o_territorio_indigena_originario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060701 — Indicadores de pobreza, según municipio o territorio indígena originario campesino
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en personas y porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060701
+  x-udape-filas: 6706
+  x-udape-sha256: 1bd9c83c6b84b68fb56f8379de722520aae0522c3d372b6e27c7c9cbc90f75fc
+- name: c03060801
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/necesidades_basicas_insatisfechas_nbi_situacion_pobreza_municipio_o/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060801 — Necesidades básicas insatisfechas (NBI) por situación de pobreza, según municipio o territorio
+    indígena originario campesino
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060801
+  x-udape-filas: 9531
+  x-udape-sha256: befd36f0c1dc5f1499afde47e190363082abc8eb0e1f9961f48d72f1a20820ab
+- name: c03060802
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/necesidades_basicas_insatisfechas_ano_componente_municipio_o/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060802 — Necesidades básicas insatisfechas, por año y componente, según municipio o territorio indígena
+    originario campesino
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03060802
+  x-udape-filas: 6354
+  x-udape-sha256: 4129bde32d5cd190b350c3ae5a2c42c7d0b68ff4a358a0955f01390dafff3de4
+- name: c03060901
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/pobreza_y_desigualdad/pobreza_estimada_metodo_linea_pobreza_grupo_etario_area_geografica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03060901 — Pobreza estimada por el método de línea de pobreza según grupo etario y área geográfica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03060901
+  x-udape-filas: 4230
+  x-udape-sha256: 0f231b3c7e7fd300ef8de97d94a76eeb5a037002c04cc02b095a24b4fad5c60b

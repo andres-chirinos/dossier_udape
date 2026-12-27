@@ -1,0 +1,91 @@
+profile: data-package
+name: sectorial_industria
+title: 'UDAPE — Área Sectorial: Industria Manufacturera'
+resources:
+- name: c02030101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/industria/indice_volumen_fisico_industria_manufacturera_invofim__base_1988_base_1990_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02030101 — Índice del volumen físico de la industria manufacturera (INVOFIM)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02030101
+  x-udape-filas: 1456
+  x-udape-sha256: 0581159cc2a59cfa6e1a67f0d2d234335379b2e5caee46726f413a184e74db33
+- name: c02030102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/industria/indice_volumen_fisico_industria_manufacturera_invofim__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02030102 — Índice del volumen físico de la industria manufacturera (INVOFIM)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual con relación al periodo anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02030102
+  x-udape-filas: 1381
+  x-udape-sha256: 4b67bfeb7812a64a9adea2ba671b25bb487b45fda99b94755b7d3438b2f47399
+- name: c02030103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/industria/bolivia_base_empresarial_vigente_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c02030103 — Bolivia: base empresarial vigente según departamento'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de empresas). Nulo si la fuente no da un número.
+  x-udape-codigo: c02030103
+  x-udape-filas: 180
+  x-udape-sha256: 350504fdd6c5a78560353c6d6e05921a95c07828e9610ece0a7af86bc814326b

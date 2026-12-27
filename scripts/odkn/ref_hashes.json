@@ -1,0 +1,105 @@
+{
+  "departamentos.csv": {
+    "upstream_url": "https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/departamentos.csv",
+    "upstream_sha256": "8016640f22b7396859141910e6c6bf628e71185b6300d22644b6c6445d4f7eb6",
+    "upstream_bytes": 582,
+    "normalized_crlf_to_lf": false,
+    "local_sha256": "8016640f22b7396859141910e6c6bf628e71185b6300d22644b6c6445d4f7eb6",
+    "local_bytes": 582,
+    "row_count": 9,
+    "columns": [
+      "codigo_ine",
+      "departamento",
+      "sigla",
+      "capital",
+      "lat",
+      "lon",
+      "superficie_km2",
+      "poblacion_2024"
+    ]
+  },
+  "provincias.csv": {
+    "upstream_url": "https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/provincias.csv",
+    "upstream_sha256": "94b8719223520afb1b4317831f996056137d8887bf51fad89a728d7106d2d7c5",
+    "upstream_bytes": 3324,
+    "normalized_crlf_to_lf": true,
+    "local_sha256": "bca720f88afd598e4d7c691926adaf310dee8beb3e999eaad8823c286753214b",
+    "local_bytes": 3210,
+    "row_count": 113,
+    "columns": [
+      "codigo_ine",
+      "provincia",
+      "codigo_departamento",
+      "departamento"
+    ]
+  },
+  "municipios.csv": {
+    "upstream_url": "https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/municipios.csv",
+    "upstream_sha256": "5b6af053204393225c5d630ab4c8bdd0b0005dcbda06616b4c826d3549a506e6",
+    "upstream_bytes": 16866,
+    "normalized_crlf_to_lf": true,
+    "local_sha256": "3c3ed0ee6466ec8b2110f1ea8359330a65b929ee8f9be756c90c4944579d3c7a",
+    "local_bytes": 16522,
+    "row_count": 343,
+    "columns": [
+      "codigo_ine",
+      "municipio",
+      "alias",
+      "codigo_provincia",
+      "provincia",
+      "codigo_departamento",
+      "departamento"
+    ]
+  },
+  "nombres_a_ine.csv": {
+    "upstream_url": "https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/crosswalks/nombres_a_ine.csv",
+    "upstream_sha256": "e1d9b599d7576c68b2b68c3736060417dd21fc596c3f602028d69ef71a806d1d",
+    "upstream_bytes": 666,
+    "normalized_crlf_to_lf": true,
+    "local_sha256": "bf37d8b89704681472c8a39988a708e1920d45e065f22fb4f462208bd4f1280d",
+    "local_bytes": 643,
+    "row_count": 22,
+    "columns": [
+      "source_code",
+      "target_code",
+      "cardinality",
+      "valid_from",
+      "valid_to",
+      "rule_ref"
+    ]
+  },
+  "provincias_a_ine.csv": {
+    "upstream_url": "https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/crosswalks/provincias_a_ine.csv",
+    "upstream_sha256": "d987bb8837b1bfda61788f80095d1421d23d51b43ea1e64ece7ebfcca0d6a013",
+    "upstream_bytes": 5881,
+    "normalized_crlf_to_lf": true,
+    "local_sha256": "b62f9d6ddd15b37802ad55257f5609419cfe6a810b92ccfe11035c807b6ccfc5",
+    "local_bytes": 5717,
+    "row_count": 163,
+    "columns": [
+      "source_code",
+      "target_code",
+      "cardinality",
+      "valid_from",
+      "valid_to",
+      "rule_ref"
+    ]
+  },
+  "municipios_a_ine.csv": {
+    "upstream_url": "https://raw.githubusercontent.com/andres-chirinos/datos-bo/8830db25da58e3a85af8944520c7d6cb309581a2/knowledge/bundles/ine-dpa/crosswalks/municipios_a_ine.csv",
+    "upstream_sha256": "ce47107c735152a4108813222814a4ec93faa9a6ba24e933eb6b0fb47c616027",
+    "upstream_bytes": 18349,
+    "normalized_crlf_to_lf": true,
+    "local_sha256": "d7d633543f3ddc50fc0205296ccf7b10c73383e14b54bf0a093ed3a918e641f8",
+    "local_bytes": 17873,
+    "row_count": 475,
+    "columns": [
+      "source_code",
+      "target_code",
+      "cardinality",
+      "valid_from",
+      "valid_to",
+      "rule_ref"
+    ]
+  }
+}

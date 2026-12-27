@@ -1,0 +1,67 @@
+profile: data-package
+name: dim_cuadros
+title: Catálogo maestro de los 705 cuadros del Dossier UDAPE
+resources:
+- name: dim_cuadros
+  path: dim_cuadros.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: codigo
+      type: string
+      description: Código único UDAPE del cuadro (ej. c01010101).
+    - name: paquete
+      type: string
+      description: Ruta relativa del paquete en datos/.
+    - name: titulo
+      type: string
+      description: Título descriptivo del cuadro.
+    - name: area
+      type: string
+      description: 'Área temática: macroeconomico, sectorial o social.'
+    - name: subarea
+      type: string
+      description: Subárea temática (25 categorías).
+    - name: actividad
+      type: string
+      description: Subclasificación o actividad de la fuente UDAPE.
+    - name: unidad
+      type: string
+      description: Unidad de medida declarada en el catálogo (vacío si es mixta).
+    - name: anio_inicial
+      type: string
+      description: Primer año con datos (texto para preservar vacíos).
+    - name: anio_final
+      type: string
+      description: Último año con datos (texto para preservar vacíos).
+    - name: frecuencia
+      type: string
+      description: Periodicidad de la serie (vacío en 5 cuadros).
+    - name: territorio
+      type: string
+      description: Nivel territorial declarado en el catálogo.
+    - name: desglose
+      type: string
+      description: Dimensiones principales de desagregación.
+    - name: filas
+      type: string
+      description: Cantidad exacta de filas en los Parquet del cuadro.
+    - name: revisar
+      type: string
+      description: 'Bandera de revisión de calidad: si o no.'
+    - name: tipo_paquete
+      type: string
+      description: estandar (622) o modelo (83).
+    - name: num_recursos_parquet
+      type: string
+      description: Cantidad de archivos Parquet del cuadro.
+    - name: actualizado_en_fuente
+      type: string
+      description: Fecha de actualización reportada por UDAPE.
+    - name: sha256_htm
+      type: string
+      description: SHA-256 del HTML original descargado de UDAPE.
+    primaryKey:
+    - codigo

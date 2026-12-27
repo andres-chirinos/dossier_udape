@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/areas",
+  "resources": [
+    {
+      "id": "areas-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/areas.csv",
+      "contract_ref": "classifications/areas.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 151
+    },
+    {
+      "id": "areas-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/areas.parquet",
+      "contract_ref": "classifications/areas.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1516
+    }
+  ]
+}

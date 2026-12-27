@@ -1,0 +1,7 @@
+code,label,iso_duration,cuadros,valid_from,valid_to
+anual,anual,P1Y,495,2012-01-01,
+anual_y_trimestral,anual y trimestral,P3M,1,2012-01-01,
+mensual,mensual,P1M,141,2012-01-01,
+por_periodos_de_dos_semanas,por periodos de dos semanas,P2W,4,2012-01-01,
+sin_frecuencia,Sin frecuencia declarada,,5,2012-01-01,
+trimestral,trimestral,P3M,59,2012-01-01,

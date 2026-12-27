@@ -1,0 +1,345 @@
+profile: data-package
+name: social_vivienda
+title: 'UDAPE — Área Social: Vivienda'
+resources:
+- name: c03050101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/distribucion_viviendas_area_geografica_disponibilidad_servicios/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050101 — Distribución de viviendas por área geográfica, según disponibilidad de servicios básicos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03050101
+  x-udape-filas: 3489
+  x-udape-sha256: 5ce58b291244fa62935de6a93dab471a6996f3a9474623713c81eb8d2f436836
+- name: c03050102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/distribucion_viviendas_tipo_tenencia_materiales_construccion_mas/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050102 — Distribución de viviendas según tipo, tenencia y materiales de construcción más utilizados,
+    por año y área geográfica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03050102
+  x-udape-filas: 2940
+  x-udape-sha256: dc48418ad2c55f092a2de42f6a839c6786986af0d14ae8b47cd09cb9c06d77b5
+- name: c03050103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__miles_metros_cubicos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050103 — Consumo de agua potable, según departamento y tipo de servicio
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de metros cúbicos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03050103
+  x-udape-filas: 1430
+  x-udape-sha256: 64ea0f42d585c693f9e1c8265965c07072d2ad6bb9ed75bc9e1ff9ee010d5680
+- name: c03050104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__estructura_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050104 — Consumo de agua potable, según departamento y tipo de servicio
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (estructura porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03050104
+  x-udape-filas: 1430
+  x-udape-sha256: 51d618269b6cc9e90db8fda6b6222aab333fe9d8cbbaeef18bf32cd8d06dac3d
+- name: c03050105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050105 — Consumo de agua potable, según departamento y tipo de servicio
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual con relación al período anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03050105
+  x-udape-filas: 1394
+  x-udape-sha256: 0ec735bc5ef6231ea3e5e7e8d463501dd58b452ccd91029527cba474a9f862e2
+- name: c03050106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/hogares_deficit_habitacional_area_geografica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050106 — Hogares y déficit habitacional según área geográfica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03050106
+  x-udape-filas: 216
+  x-udape-sha256: a25dce6df25129e904b5cf3ceaefd0786b13fdd16427d2444aad63f3a0d82f81
+- name: c03050107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/numero_viviendas_concluidas_tipo_intervencion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050107 — Número de viviendas concluidas, por tipo de intervención
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03050107
+  x-udape-filas: 540
+  x-udape-sha256: 605256416331c841d1ede3a74ff7127bdfa1e251425c5ad3e5398e90367658ac
+- name: c03050108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/ejecucion_financiera_viviendas_tipo_intervencion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050108 — Ejecución financiera en viviendas, por tipo de intervención
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03050108
+  x-udape-filas: 513
+  x-udape-sha256: a8197494b8f3410581919777c425eb8fba06022c8aa2ecf0f68e75c6463b1d02
+- name: c03050109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/vivienda/personas_vulnerables_beneficiadas_viviendas_nuevas_o_cualitativas/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03050109 — Personas vulnerables beneficiadas con viviendas nuevas o cualitativas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en número). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03050109
+  x-udape-filas: 753
+  x-udape-sha256: 236eea4a1bad9472e884abd91d41d3c07263588958197d6b243f0ce44fd34d85

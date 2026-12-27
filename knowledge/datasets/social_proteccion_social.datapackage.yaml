@@ -1,0 +1,504 @@
+profile: data-package
+name: social_proteccion_social
+title: 'UDAPE — Área Social: Protección Social'
+resources:
+- name: c03070101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarios_unidades_educativas_montos_bono_juancito_pinto/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070101 — Beneficiarios, unidades educativas y montos del bono Juancito Pinto, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03070101
+  x-udape-filas: 540
+  x-udape-sha256: f25f81aef4771f2cbac5a4e05886943f2cf37dba6e5e517acc3b2caef9185da1
+- name: c03070102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarios_pagos_renta_dignidad_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070102 — Beneficiarios y pagos de la Renta Dignidad, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03070102
+  x-udape-filas: 324
+  x-udape-sha256: 9598b0952b2f820b4553d7e80521eaf22940c9de3bf278960356994f6269d4e0
+- name: c03070103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/numero_ninas_ninos_mujeres_inscritas_bono_juana_azurduy_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070103 — Número de niñas, niños y mujeres inscritas al bono Juana Azurduy, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+  x-udape-codigo: c03070103
+  x-udape-filas: 306
+  x-udape-sha256: 60a9fac5f1bbb90560edab3d3978113b07973fe3254915a9c4fa8fc8da3e744a
+- name: c03070104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/medicos_contratados_bono_juana_azurduy_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070104 — Médicos contratados por el bono Juana Azurduy, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03070104
+  x-udape-filas: 144
+  x-udape-sha256: 67c1941b9aadc3344251b45a63f2a3a6194b0cc613b12ac85eca2ca51a2baf2f
+- name: c03070105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/montos_pagados_corresponsabilidades_cumplidas_bono_juana_azurduy/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070105 — Montos pagados por corresponsabilidades cumplidas del bono Juana Azurduy (*) y transferencias
+    de recursos provenientes de los rendimientos de las reservas internacionales netas del banco central de Bolivia
+    para el bono Juana Azurduy, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070105
+  x-udape-filas: 493
+  x-udape-sha256: 9f203dea41a13e421fa3024c7bdfac403950a05d770e82ab368f44c701c5c7b0
+- name: c03070106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarias_montos_pagados_paquetes_entregados_subsidio_prenatal/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070106 — Beneficiarias, montos pagados y paquetes entregados del subsidio prenatal universal por la
+    vida, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070106
+  x-udape-filas: 300
+  x-udape-sha256: 26ce2efa212079db518849b457a07d4b86f53e9e868416fbded28e9e81138915
+- name: c03070107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarios_montos_pagados_bono_contra_hambre_area_geografica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070107 — Beneficiarios y montos pagados del bono contra el hambre por área geográfica, según departamento
+  schema:
+    fields:
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03070107
+  x-udape-filas: 60
+  x-udape-sha256: a746cf7fd42baf79a75c76468c8e504d82abfa6a5c162b7c5ca223c0b4626acc
+- name: c03070108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarios_montos_pagados_acumulados_bono_contra_hambre_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070108 — Beneficiarios y montos pagados acumulados del bono contra el hambre por sexo, según departamento
+  schema:
+    fields:
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070108
+  x-udape-filas: 54
+  x-udape-sha256: 18db2b718e6b0ce1ce6c2f5fe9aab7bb6333044852f7267e014c1178e81a62a7
+- name: c03070109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarios_bono_contra_hambre_grupos_edad_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070109 — Beneficiarios del bono contra el hambre por grupos de edad, según departamento
+  schema:
+    fields:
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070109
+  x-udape-filas: 90
+  x-udape-sha256: 9887e341f8611c0676a3ff41db9e96cd8c0fb97fb48e092a8a2b60422ddc9bc2
+- name: c03070110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/porcentaje_mujeres_que_ocupan_escanos_asamblea_legislativa/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070110 — Porcentaje de mujeres que ocupan escaños en la asamblea legislativa plurinacional según cámara
+    y porcentaje de mujeres concejalas, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070110
+  x-udape-filas: 57
+  x-udape-sha256: f3bd9b032ddf5112d28bd805479ae876258321b7af923e78a5041b2f56c7ba60
+- name: c03070111
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/personas_discapacidad_registradas_sistema_informacion_programa__2014_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070111 — Personas con discapacidad registradas en el sistema de información del programa de registro
+    único nacional de personas con discapacidad (siprunpcd), según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03070111
+  x-udape-filas: 108
+  x-udape-sha256: d12cac3ee29c467d083b638725873b49440e68df6081b5189632b75f3167ee8d
+- name: c03070112
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/personas_discapacidad_registradas_sistema_informacion_programa__2025_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070112 — Personas con discapacidad registradas en el sistema de información del programa de registro
+    único nacional de personas con discapacidad (siprunpcd) por tipo de discapacidad, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070112
+  x-udape-filas: 63
+  x-udape-sha256: cf0745c27ae49113eb7729aab1a92ad51e106b24721c27f8b70fb5b31a459f15
+- name: c03070113
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/personas_discapacidad_registradas_sistema_informacion_programa__2024_2026/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070113 — Personas con discapacidad registradas en el sistema de información del programa de registro
+    único nacional de personas con discapacidad (siprunpcd) y afiliados al instituto boliviano de ceguera (ibc)
+    por grado de discapacidad, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03070113
+  x-udape-filas: 45
+  x-udape-sha256: 7f8f021f60528554adb54b4a45446cce00fe3b457ec8c846769dfadace1c39dc
+- name: c03070114
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/beneficiarios_montos_pagados_renta_solidaria_bono_mensual_para/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070114 — Beneficiarios y montos pagados de la renta solidaria y bono mensual para personas con discapacidad
+    grave y muy grave, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03070114
+  x-udape-filas: 234
+  x-udape-sha256: b62ff08aaeee0aceb99963f96578e6235d19fd0c927636f1a0db8d60eca150da
+- name: c03070115
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/numero_personas_discapacidad_beneficiadas_un_paquete_alimentario_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070115 — Número de personas con discapacidad beneficiadas con un paquete alimentario por tipo de discapacidad,
+    según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070115
+  x-udape-filas: 144
+  x-udape-sha256: e9f130db0e3585c3c415635536c0571313f1416b9bcb1446083100180ca8edc9
+- name: c03070116
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/numero_adopciones_sentencia_tipo_adopcion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070116 — Número de adopciones con sentencia por tipo de adopción
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070116
+  x-udape-filas: 18
+  x-udape-sha256: 6df7b5fb545de73362c5a9b52f5b08d5236d713f2173118dd0d96d76a9c84887
+- name: c03070117
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/ninas_ninos_adolescentes_centros_acogimiento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070117 — Niñas, niños y adolescentes en centros de acogimiento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03070117
+  x-udape-filas: 27
+  x-udape-sha256: cd2dd21f7d8fd1175378716a05b2b2fe426d42216e32fb8aa09a43e7b7564db1
+- name: c03070118
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/personas_discapacidad_tutores_personas_discapacidad_que_trabajan/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070118 — Personas con discapacidad y tutores de personas con discapacidad que trabajan en entidades
+    públicas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070118
+  x-udape-filas: 160
+  x-udape-sha256: 951c69d8aeb51f66b68ac5d82c779def29ba768a5d135defa5778191fe4d26c7
+- name: c03070119
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/proteccion_social/adultos_mayores_que_residen_centros_acogida_sexo_tipo_administracion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03070119 — Adultos mayores que residen en centros de acogida, por sexo y tipo de administración del centro,
+    según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03070119
+  x-udape-filas: 120
+  x-udape-sha256: 792baa3ca18316c6a7f5510ceb03b59202786a397821245f46845bfc08d5153c

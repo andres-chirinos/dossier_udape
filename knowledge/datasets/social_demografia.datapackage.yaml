@@ -1,0 +1,707 @@
+profile: data-package
+name: social_demografia
+title: 'UDAPE — Área Social: Demografía'
+resources:
+- name: c03010101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_total_distribucion_porcentual_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010101 — Población total y distribución porcentual, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03010101
+  x-udape-filas: 90
+  x-udape-sha256: 1ade056b9715a127977e287e99480e0349faebe09a545b868bb2ec08d04556a4
+- name: c03010102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_total_sexo_area_grupos_quinquenales_edad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010102 — Población total por sexo, según área y grupos quinquenales de edad
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010102
+  x-udape-filas: 720
+  x-udape-sha256: 2621b23b4772f3cb0935723495f9bf060d674cb1c1273b66e27732a05a9f036c
+- name: c03010103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_densidad_tasa_crecimiento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010103 — Población, densidad y tasa de crecimiento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010103
+  x-udape-filas: 150
+  x-udape-sha256: d9c3d56b3e7f4f69ed259c6cfdb5855bf48eb5ce89c59cfaffa010da8df0d550
+- name: c03010104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_area_departamento_municipio_o_territorio_indigena_originario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010104 — Población por área, según departamento y municipio o territorio indígena originario campesino
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010104
+  x-udape-filas: 3096
+  x-udape-sha256: e45717b044a38fe1af6872129988fc387731456741c43de75b05918b75753a27
+- name: c03010105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_sexo_departamento_municipio_o_territorio_indigena_originario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010105 — Población por sexo, según departamento y municipio o territorio indígena originario campesino
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010105
+  x-udape-filas: 3096
+  x-udape-sha256: 9ce91d56679ce139f2bba0c2f6e89aee905e02823c1cb8270ebcdf2b784f617f
+- name: c03010106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_15_anos_o_mas_pertenencia_o_autoidentificacion_alguna_nacion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010106 — Población de 15 años o más por pertenencia o autoidentificación a alguna nación o pueblo indígena
+    originario campesino o afroboliviano según municipio o autonomía indígena originario campesina
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03010106
+  x-udape-filas: 6001
+  x-udape-sha256: d63a0f61bd7891afe5764c601c1c91ee52e3c131e6a21d6c327c5000837d8391
+- name: c03010107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_6_anos_o_mas_idioma_que_habla_municipio_o_autonomia_indigena/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010107 — Población de 6 años o más por idioma que habla según municipio o autonomía indígena originario
+    campesina
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03010107
+  x-udape-filas: 9621
+  x-udape-sha256: 08c95ff2dab16e09b78e285ec8ebbd2c2643932a594d1d9270be8024ae7f889b
+- name: c03010108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_4_anos_o_mas_idioma_que_aprendio_hablar_ninez_municipio_o/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010108 — Población de 4 años o más por idioma que aprendió a hablar en su niñez según municipio o autonomía
+    indígena originario campesina
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: provincia
+      type: string
+      description: Provincia, con el nombre que usa la fuente.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03010108
+  x-udape-filas: 7413
+  x-udape-sha256: 2df3e3c1b92369f7bfa66e9ee9e2e8397be085fadb37c0e682521b6f285b2d40
+- name: c03010109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/indicadores_demograficos_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010109 — Indicadores demográficos, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010109
+  x-udape-filas: 150
+  x-udape-sha256: 1d28bae85fc0bc53d7d62aaa9e13330f21169a57ca9703aecb8da7b57eb86157
+- name: c03010110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/indicadores_urbanizacion_distribucion_espacial_poblacion_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010110 — Indicadores de urbanización y distribución espacial de la población, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010110
+  x-udape-filas: 160
+  x-udape-sha256: e9618776d35395f71f37fabe3b312e41bd1814f320d212292febcd2c5597e8f4
+- name: c03010111
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/indicadores_proceso_envejecimiento_poblacion_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010111 — Indicadores del proceso de envejecimiento de la población, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010111
+  x-udape-filas: 150
+  x-udape-sha256: edb1597e9e7fc16fd19bf142d837952a9a203a4481323bcb4c5fd5fedefa5481
+- name: c03010112
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/estructura_envejecimiento_poblacion_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010112 — Estructura del envejecimiento de la poblacion, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010112
+  x-udape-filas: 180
+  x-udape-sha256: 35f001a6b3ec996ac4ec4c69f001a15d984410be3e21f755a7ddaa357fd23284
+- name: c03010113
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/indicadores_fecundidad_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010113 — Indicadores de fecundidad, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010113
+  x-udape-filas: 90
+  x-udape-sha256: 9878a510dca60c7cdefe4051e88c90c8adfb1f3ce62b6cf79e5cb13f8011ae8a
+- name: c03010114
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/indicadores_mortalidad_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010114 — Indicadores de mortalidad, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010114
+  x-udape-filas: 150
+  x-udape-sha256: ea35c970b13af70068c18cb04c63076bca39b0678ada9bd4ca765dbb37007591
+- name: c03010115
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/poblacion_extranjera_residiendo_bolivia_sexo_pais_nacimiento_grupos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010115 — Población extranjera residiendo en Bolivia, por sexo y país de nacimiento, según grupos quinquenales
+    de edad
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010115
+  x-udape-filas: 1196
+  x-udape-sha256: b22117dee7ea393718fb8f44ba1daaaa6d0e9bd11a10d598ec63497807626944
+- name: c03010201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/numero_nacimientos_inscritos_ano_registro_departamento_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010201 — Número de nacimientos inscritos por año de registro, según departamento y sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010201
+  x-udape-filas: 935
+  x-udape-sha256: 6e73a7142356133d686a8aea2f83ec8055905dacdbd2fa0ceff757cd6d8a075e
+- name: c03010202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/nacimientos_inscritos_registro_civil_departamento_grupos_edad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010202 — Nacimientos inscritos en el registro civil, según departamento y grupos de edad
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010202
+  x-udape-filas: 2340
+  x-udape-sha256: dfa1c53e755ac417fd5c9606449ef47a0ab0b88320225e2a2eb16a07cb693cd6
+- name: c03010203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/nacimientos_inscritos_ano_nacimiento_departamento_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010203 — Nacimientos inscritos por año de nacimiento, según departamento y sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010203
+  x-udape-filas: 935
+  x-udape-sha256: 6809f27153248c6fbb8902add35d11482cdb1f689d058035e903e2cbd59e41e6
+- name: c03010204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/matrimonios_realizados_ano_edad_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010204 — Matrimonios realizados por año, según edad y sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010204
+  x-udape-filas: 364
+  x-udape-sha256: 71cbb9423c1c58981d5fcf65cb375e26757f798229dba171e888efc6bc195dfc
+- name: c03010205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/matrimonios_realizados_ano_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010205 — Matrimonios realizados por año, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03010205
+  x-udape-filas: 234
+  x-udape-sha256: b531f66f78f60645c0c4f5ca6e92cf387a1c1232d083c7dd73f8fb050aceabbc
+- name: c03010206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/numero_defunciones_ano_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010206 — Número de defunciones por año, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c03010206
+  x-udape-filas: 234
+  x-udape-sha256: 89f200e0a7e48e6ad32922df316f05c51480ea0ff1efc9bb05af8e0f01073a6c
+- name: c03010207
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/numero_defunciones_ano_sexo_edad_defuncion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010207 — Número de defunciones por año, según sexo y edad a la defunción
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03010207
+  x-udape-filas: 1456
+  x-udape-sha256: 29657d89b697d46a1b4f7907c3a22c43254e391e9e0888efb6ecba83a72a65d5
+- name: c03010208_por_sexo
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/distribucion_porcentual_defunciones_sexo_edad/por_sexo.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010208 — Distribución porcentual de defunciones según sexo y edad (por_sexo)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sexo
+      type: string
+      description: Desglose de la partida por `sexo`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - sexo
+  x-udape-codigo: c03010208
+  x-udape-filas: 78
+  x-udape-sha256: b818d95df631b5f22ccc95168a2f129b58dd6113e43a68248c34d849d3264952
+- name: c03010208_por_edad
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/demografia/distribucion_porcentual_defunciones_sexo_edad/por_edad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03010208 — Distribución porcentual de defunciones según sexo y edad (por_edad)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sexo
+      type: string
+      description: Desglose de la partida por `sexo`. Sus valores se listan debajo.
+    - name: edad
+      type: string
+      description: Desglose de la partida por `edad`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - sexo
+    - edad
+  x-udape-codigo: c03010208
+  x-udape-filas: 1092
+  x-udape-sha256: 08916693ffc530acde0c16b884a3e0a2ff702ab4bc35946b7a0b62ceba370e83
