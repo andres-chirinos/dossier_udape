@@ -1,0 +1,328 @@
+profile: data-package
+name: sectorial_hidrocarburos
+title: 'UDAPE — Área Sectorial: Hidrocarburos'
+resources:
+- name: c02020101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__base_1988_base_1990/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02020101 — Índices de cantidad, precio y valor del sector hidrocarburos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02020101
+  x-udape-filas: 924
+  x-udape-sha256: 2973853faa549c47545db3f697cd192d2beb32d76f228d5b7ab75beb0f724da2
+- name: c02020102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__variacion_porcentual_similar_periodo_ano_anterior_base_1988/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02020102 — Índices de cantidad, precio y valor del sector hidrocarburos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02020102
+  x-udape-filas: 884
+  x-udape-sha256: a6fc2dcf37c10977d4d49993a1f3988f4beedb511276a109c4b74e077990e70a
+- name: c02020103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__variacion_pct_base_1988/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02020103 — Índices de cantidad, precio y valor del sector hidrocarburos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02020103
+  x-udape-filas: 896
+  x-udape-sha256: b4ce098b1c6bfe49f9213bf0ec1aa561a2a654f3aba15a5524c392cdb5ac703a
+- name: c02020104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/comercializacion_mensual_derivados_petroleo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02020104 — Comercialización mensual de derivados de petróleo
+  schema:
+    fields:
+    - name: producto
+      type: string
+      description: producto
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02020104
+  x-udape-filas: 2574
+  x-udape-sha256: 08ce848630d4c6cd5535fe76992a45be6fc905b34fd1469f148595270aa940c4
+- name: c02020105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/petroleo_liquidacion_regalias_participaciones/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c02020105 — Petróleo: liquidación de regalías y participaciones'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02020105
+  x-udape-filas: 384
+  x-udape-sha256: 328e6a9fb8e0b0bff130380f54d2672b514983d7c4045a11ccdecd61bb3df814
+- name: c02020106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/gas_natural_liquidacion_regalias_participaciones/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c02020106 — Gas natural: liquidación de regalías y participaciones'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02020106
+  x-udape-filas: 377
+  x-udape-sha256: 903e6f97ed2d8a0c9a93636dfdb08516853f93bbc30797da827d350fd8f64ef7
+- name: c02020107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/gas_licuado_petroleo_glp_liquidacion_regalias_participaciones/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c02020107 — Gas licuado de petróleo (GLP): liquidación de regalías y participaciones'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02020107
+  x-udape-filas: 377
+  x-udape-sha256: 0ce7c698d909badef8b2fc9d1b021081a5914e79b4b4fb5b3dc18409db142e59
+- name: c02020108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/total_hidrocarburos_liquidacion_regalias_participaciones/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c02020108 — Total hidrocarburos: liquidación de regalías y participaciones'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02020108
+  x-udape-filas: 377
+  x-udape-sha256: 2da70364a0e98a82fe30c93038fcbed1b7e1b2bda6802cc4757f9fbee13e7f7b
+- name: c02020109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/precio_internacional_petroleo_wti/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02020109 — Precio internacional del petróleo (wti)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en dólares por barril). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02020109
+  x-udape-filas: 360
+  x-udape-sha256: 6be3ead5d1acbc11bf24124ce39f029e0b7e0bb26ae895f8959881bc1e670414
+- name: c02020110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/hidrocarburos/precio_internacional_gas_licuado_petroleo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02020110 — Precio internacional de gas licuado de petróleo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en centavos de dólares por galón y dólares por barril). Nulo si la fuente no
+        da un número.
+  x-udape-codigo: c02020110
+  x-udape-filas: 2016
+  x-udape-sha256: 646c89b54b2c73a98af023b4c0c2f120af14f604e5196b2e1a9c53c2ff17468d

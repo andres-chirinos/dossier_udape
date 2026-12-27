@@ -1,0 +1,286 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/macroeconomico_monetario",
+  "resources": [
+    {
+      "id": "c01040101-base-monetaria-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 27510
+    },
+    {
+      "id": "c01040101-base-monetaria-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4172
+    },
+    {
+      "id": "c01040102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/variables_monetarias__miles_bs/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 42881
+    },
+    {
+      "id": "c01040103-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/agregados_monetarios__miles_bs/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19921
+    },
+    {
+      "id": "c01040104-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/agregados_monetarios__pct_pib/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2584
+    },
+    {
+      "id": "c01040105-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/velocidad_circulacion_dinero/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2293
+    },
+    {
+      "id": "c01040106-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/variables_monetarias__pct_pib/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3371
+    },
+    {
+      "id": "c01040107-activos-1980-2011-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 21558
+    },
+    {
+      "id": "c01040107-activos-1980-2011-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4594
+    },
+    {
+      "id": "c01040107-activos-2012-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15449
+    },
+    {
+      "id": "c01040107-activos-2012-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3015
+    },
+    {
+      "id": "c01040108-pasivos-1980-1999-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_1980_1999.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15188
+    },
+    {
+      "id": "c01040108-pasivos-1980-1999-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_1980_1999_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3924
+    },
+    {
+      "id": "c01040108-pasivos-2000-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_2000.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 37609
+    },
+    {
+      "id": "c01040108-pasivos-2000-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_2000_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5312
+    },
+    {
+      "id": "c01040109-pasivos-1980-2003-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9469
+    },
+    {
+      "id": "c01040109-pasivos-1980-2003-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3092
+    },
+    {
+      "id": "c01040109-pasivos-2004-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15224
+    },
+    {
+      "id": "c01040109-pasivos-2004-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3262
+    },
+    {
+      "id": "c01040201-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_anuales_activas_sistema_bancario/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10387
+    },
+    {
+      "id": "c01040202-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_anuales_pasivas_sistema_bancario/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13524
+    },
+    {
+      "id": "c01040203-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_reales_anuales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9736
+    },
+    {
+      "id": "c01040204-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_internacionales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7362
+    },
+    {
+      "id": "c01040301-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_encaje_legal/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2614
+    },
+    {
+      "id": "c01040302-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_nacional/encaje_legal.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 42952
+    },
+    {
+      "id": "c01040303-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_extranjera/encaje_legal.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 40011
+    },
+    {
+      "id": "c01040304-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_nacional_mantenimiento__miles_bs__1998_2025/encaje_legal.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 22229
+    },
+    {
+      "id": "c01040305-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_nacional_mantenimiento__miles_bs__2002_2025/encaje_legal.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 30553
+    },
+    {
+      "id": "c01040401-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tipo_cambio_para_ajuste_cuentas_bancarias/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2334
+    },
+    {
+      "id": "c01040501-reservas-1990-2012-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10170
+    },
+    {
+      "id": "c01040501-reservas-1990-2012-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2175
+    },
+    {
+      "id": "c01040501-reservas-2013-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_2013.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3321
+    },
+    {
+      "id": "c01040502-reservas-1990-2012-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10838
+    },
+    {
+      "id": "c01040502-reservas-1990-2012-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2203
+    },
+    {
+      "id": "c01040502-reservas-2013-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_2013.parquet",
+      "contract_ref": "datasets/macroeconomico_monetario.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10278
+    }
+  ]
+}

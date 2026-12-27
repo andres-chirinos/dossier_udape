@@ -1,0 +1,910 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/macroeconomico_financiero",
+  "resources": [
+    {
+      "id": "c01060101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/sistema_intermediacion_financiera_cartera/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8255
+    },
+    {
+      "id": "c01060102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/sistema_intermediacion_financiera_depositos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8180
+    },
+    {
+      "id": "c01060201-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_bancarios/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6649
+    },
+    {
+      "id": "c01060201-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_bancarios/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2346
+    },
+    {
+      "id": "c01060201-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_bancarios/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4089
+    },
+    {
+      "id": "c01060202-situacion-patrimonial-1998-1999-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_1998_1999.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7445
+    },
+    {
+      "id": "c01060202-fuera-de-balance-1998-1999-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_1998_1999.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2708
+    },
+    {
+      "id": "c01060202-estado-resultados-1998-1999-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_1998_1999.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5155
+    },
+    {
+      "id": "c01060202-situacion-patrimonial-2000-2000-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2000_2000.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4341
+    },
+    {
+      "id": "c01060202-fuera-de-balance-2000-2000-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2000_2000.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2140
+    },
+    {
+      "id": "c01060202-estado-resultados-2000-2000-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2000_2000.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3053
+    },
+    {
+      "id": "c01060202-situacion-patrimonial-2001-2003-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2001_2003.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8973
+    },
+    {
+      "id": "c01060202-fuera-de-balance-2001-2003-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2001_2003.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2773
+    },
+    {
+      "id": "c01060202-estado-resultados-2001-2003-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2001_2003.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5036
+    },
+    {
+      "id": "c01060202-situacion-patrimonial-2004-2007-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2004_2007.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11094
+    },
+    {
+      "id": "c01060202-fuera-de-balance-2004-2007-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2004_2007.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3032
+    },
+    {
+      "id": "c01060202-estado-resultados-2004-2007-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2004_2007.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6034
+    },
+    {
+      "id": "c01060202-situacion-patrimonial-2008-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2008.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 16420
+    },
+    {
+      "id": "c01060202-fuera-de-balance-2008-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2008.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3700
+    },
+    {
+      "id": "c01060202-estado-resultados-2008-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2008.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8592
+    },
+    {
+      "id": "c01060203-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_bancarios/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13960
+    },
+    {
+      "id": "c01060204-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_banco/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 52525
+    },
+    {
+      "id": "c01060205-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cartera_sistema_bancario/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4704
+    },
+    {
+      "id": "c01060206-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/obligaciones_sistema_bancario/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5442
+    },
+    {
+      "id": "c01060207-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5033
+    },
+    {
+      "id": "c01060207-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2674
+    },
+    {
+      "id": "c01060207-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3101
+    },
+    {
+      "id": "c01060208-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_indicadores_financieros/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10149
+    },
+    {
+      "id": "c01060209-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros_banco/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 37231
+    },
+    {
+      "id": "c01060209-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros_banco/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11817
+    },
+    {
+      "id": "c01060209-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros_banco/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19442
+    },
+    {
+      "id": "c01060210-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_indicadores_financieros_banco/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 47741
+    },
+    {
+      "id": "c01060211-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_estados_financieros/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3822
+    },
+    {
+      "id": "c01060211-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_estados_financieros/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1744
+    },
+    {
+      "id": "c01060211-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_estados_financieros/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3000
+    },
+    {
+      "id": "c01060212-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_indicadores_financieros/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10253
+    },
+    {
+      "id": "c01060301-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_financieros_privados_estados_financieros/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5201
+    },
+    {
+      "id": "c01060301-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_financieros_privados_estados_financieros/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1851
+    },
+    {
+      "id": "c01060301-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_financieros_privados_estados_financieros/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3358
+    },
+    {
+      "id": "c01060302-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_usd/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5608
+    },
+    {
+      "id": "c01060302-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_usd/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1911
+    },
+    {
+      "id": "c01060302-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_usd/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3539
+    },
+    {
+      "id": "c01060303-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__miles_usd/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5287
+    },
+    {
+      "id": "c01060303-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__miles_usd/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1646
+    },
+    {
+      "id": "c01060303-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__miles_usd/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3521
+    },
+    {
+      "id": "c01060304-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_fondos_financieros_privados/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12376
+    },
+    {
+      "id": "c01060305-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_mutuales_ahorro_prestamo__numero_dias_pct/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12034
+    },
+    {
+      "id": "c01060306-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_bs/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2096
+    },
+    {
+      "id": "c01060306-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_bs/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1420
+    },
+    {
+      "id": "c01060306-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_bs/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1834
+    },
+    {
+      "id": "c01060307-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_mutuales_ahorro_prestamo__pct/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6377
+    },
+    {
+      "id": "c01060308-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_estados_financieros/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3768
+    },
+    {
+      "id": "c01060308-fuera-de-balance-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_estados_financieros/fuera_de_balance.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1699
+    },
+    {
+      "id": "c01060308-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_estados_financieros/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3137
+    },
+    {
+      "id": "c01060309-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_indicadores_financieros/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9869
+    },
+    {
+      "id": "c01060310-situacion-patrimonial-2014-2020-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/situacion_patrimonial_2014_2020.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3584
+    },
+    {
+      "id": "c01060310-fuera-de-balance-2014-2020-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/fuera_de_balance_2014_2020.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1488
+    },
+    {
+      "id": "c01060310-estado-resultados-2014-2020-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/estado_resultados_2014_2020.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2809
+    },
+    {
+      "id": "c01060310-situacion-patrimonial-2021-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/situacion_patrimonial_2021.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3012
+    },
+    {
+      "id": "c01060310-fuera-de-balance-2021-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/fuera_de_balance_2021.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1448
+    },
+    {
+      "id": "c01060310-estado-resultados-2021-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/estado_resultados_2021.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2429
+    },
+    {
+      "id": "c01060311-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_indicadores_financieros/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10012
+    },
+    {
+      "id": "c01060401-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2000_2013/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6488
+    },
+    {
+      "id": "c01060401-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2000_2013/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5438
+    },
+    {
+      "id": "c01060402-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2008_2013/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13736
+    },
+    {
+      "id": "c01060402-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2008_2013/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10770
+    },
+    {
+      "id": "c01060403-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifd_autoreguladas_indicadores/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5278
+    },
+    {
+      "id": "c01060404-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_tasas_interes/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2947
+    },
+    {
+      "id": "c01060405-situacion-patrimonial-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/situacion_patrimonial.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3514
+    },
+    {
+      "id": "c01060405-estado-resultados-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/estado_resultados.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2973
+    },
+    {
+      "id": "c01060406-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_indicadores_financieros/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8692
+    },
+    {
+      "id": "c01060501-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/vivienda_interes_social_cartera_renegociados_nuevos_totales__millones_bs/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2309
+    },
+    {
+      "id": "c01060502-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/vivienda_interes_social_cartera_renegociados_nuevos_totales__numero_operaciones/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2403
+    },
+    {
+      "id": "c01060601-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/sector_productivo_cartera_creditos_sectores_economicos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2786
+    },
+    {
+      "id": "c01060701-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_puntos_atencion/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2503
+    },
+    {
+      "id": "c01060702-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_numero_puntos_atencion/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1914
+    },
+    {
+      "id": "c01060703-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_profundizacion_financiera_cartera/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1540
+    },
+    {
+      "id": "c01060704-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_profundizacion_financiera/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1519
+    },
+    {
+      "id": "c01060801-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/total_montos_negociados_bolsa/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8100
+    },
+    {
+      "id": "c01060802-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/montos_negociados_bolsa_compraventa/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7711
+    },
+    {
+      "id": "c01060803-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/montos_negociados_bolsa_reporto/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6290
+    },
+    {
+      "id": "c01060804-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_inversion_abiertos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14447
+    },
+    {
+      "id": "c01060805-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_inversion_cerrados/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8278
+    },
+    {
+      "id": "c01060806-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/tasas_rendimiento_fondos_inversion_abiertos_promedio_ponderadas_dias/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8236
+    },
+    {
+      "id": "c01060807-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/tasas_rendimiento_fondos_inversion_cerrados_promedio_ponderadas_dias/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6461
+    },
+    {
+      "id": "c01060901-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14882
+    },
+    {
+      "id": "c01060902-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_asegurados_registrados_seguridad_social_largo_plazo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11911
+    },
+    {
+      "id": "c01060903-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes_dependencia/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 17350
+    },
+    {
+      "id": "c01060904-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_empleadores_registrados_gestora_publica_seguridad_social_largo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6954
+    },
+    {
+      "id": "c01060905-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/recaudaciones_afp_futuro_bolivia_departamento/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 16756
+    },
+    {
+      "id": "c01060906-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/recaudaciones_afp_prevision_bbva_departamento/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 16086
+    },
+    {
+      "id": "c01060907-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/total_recaudaciones_gestora_publica_seguridad_social_largo_plazo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 22881
+    },
+    {
+      "id": "c01060908-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/distribucion_recaudaciones_sip_gestora_publica_seguridad_social_largo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19880
+    },
+    {
+      "id": "c01060909-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentas_pagadas_afp_riesgo_profesional_sistema_reparto/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13290
+    },
+    {
+      "id": "c01060910-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_profesional/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 33089
+    },
+    {
+      "id": "c01060911-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_comun_sip/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 34745
+    },
+    {
+      "id": "c01060912-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_casos_pension_promedio_jubilacion_sip/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10942
+    },
+    {
+      "id": "c01060913-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/inversiones_valor_fondos_sip_tipo_instrumento_afp_futuro_bolivia/inversiones.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18362
+    },
+    {
+      "id": "c01060914-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/inversiones_valor_fondos_sip_tipo_instrumento_afp_prevision_bbva/inversiones.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 19860
+    },
+    {
+      "id": "c01060915-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/inversiones_valor_fondos_sip_gestora_publica_seguridad_social_largo/inversiones.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 20119
+    },
+    {
+      "id": "c01061001-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentistas_invalidez_vejez_muerte/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9705
+    },
+    {
+      "id": "c01061002-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentistas_riesgos_profesionales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7582
+    },
+    {
+      "id": "c01061003-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_rentas_invalidez_vejez_muerte/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12164
+    },
+    {
+      "id": "c01061004-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_rentas_riesgos_profesionales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10523
+    },
+    {
+      "id": "c01061005-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentas_promedio_mensuales_invalidez_vejez_muerte/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9938
+    },
+    {
+      "id": "c01061006-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentas_promedio_mensuales_riesgos_profesionales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9558
+    },
+    {
+      "id": "c01061007-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_compensacion_cotizaciones_emitidas_modalidad_mes_tipo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7927
+    },
+    {
+      "id": "c01061008-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_compensacion_cotizaciones_emitidas_modalidad_mes_tipo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15756
+    },
+    {
+      "id": "c01061009-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_compensacion_cotizaciones_pagadas_modalidad_mes_tipo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8696
+    },
+    {
+      "id": "c01061010-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_compensacion_cotizaciones_pagadas_modalidad_tipo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13069
+    },
+    {
+      "id": "c01061011-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_compensacion_cotizaciones_pagadas_sexo_rangos_edad_tipo/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6151
+    },
+    {
+      "id": "c01061101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/seguros_produccion/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8225
+    },
+    {
+      "id": "c01061102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/seguros_siniestros/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_financiero.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7883
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+profile: data-package
+name: sectorial_transporte
+title: 'UDAPE — Área Sectorial: Transporte'
+resources:
+- name: c02070101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/indice_general_transporte_modalidad_ano_trimestre__base_1990_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070101 — Índice general de transporte por modalidad según año y trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02070101
+  x-udape-filas: 1145
+  x-udape-sha256: 0477c062f2f92fd67d249858b055a5189fb7dfdeecbc34780223a3329216889c
+- name: c02070102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/indice_general_transporte_modalidad_ano_trimestre__variacion_porcentual_similar_periodo_ano_anterior/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070102 — Índice general de transporte por modalidad según año y trimestre
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1991-2024; serie 2: bloques de 2018-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual a similar período del año anterior). Nulo si la fuente
+        no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02070102
+  x-udape-filas: 1090
+  x-udape-sha256: 491728ce55118658413d412d237540f331929ff3e8d033de06a123d12b25ed44
+- name: c02070103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/indice_general_transporte_modalidad_ano_trimestre__variacion_pct_base_1990_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070103 — Índice general de transporte por modalidad según año y trimestre
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1991-2024; serie 2: bloques de 2018-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual con relación al período anterior). Nulo si la fuente no
+        da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02070103
+  x-udape-filas: 1090
+  x-udape-sha256: 6923be0c6fdc092e9b45aedeb043ea38182a656036c3677fdab7bf6acc818b46
+- name: c02070104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/trafico_internacional_pasajeros_origen_destino_empresa_aerea/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070104 — Tráfico internacional de pasajeros origen/destino por empresa aérea
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02070104
+  x-udape-filas: 648
+  x-udape-sha256: 56d62f034568dad8f94b64dd2410f92d5849afaf7449e47ec6a271cfd686eb8a
+- name: c02070105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/trafico_nacional_pasajeros_origen_destino_empresa_aerea/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070105 — Tráfico nacional de pasajeros origen/destino por empresa aérea
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02070105
+  x-udape-filas: 264
+  x-udape-sha256: ebaf79f6303eee3d376fa577a27092749a0902aca0254970434d443fd710eea5
+- name: c02070106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/movimiento_internacional_carga_origen_destino_empresa_aerea/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070106 — Movimiento internacional de carga origen/destino según empresa aérea
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en toneladas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02070106
+  x-udape-filas: 719
+  x-udape-sha256: e884b035fd2d62a74a67b66af7e9dcb1bee11fff3a0c399ed74a1078e3d33af8
+- name: c02070107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/movimiento_nacional_carga_origen_destino_empresa_aerea/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02070107 — Movimiento nacional de carga origen/destino según empresa aérea
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en toneladas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02070107
+  x-udape-filas: 311
+  x-udape-sha256: 2f04ff45657d6ece6f0dfe5bc602ea5e35a7909d2548d1984f0963070b1f4b73
+- name: c02070108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/transporte/paz_oruro_numero_pasajeros_transportados_cable_ano_mes/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c02070108 — La Paz - Oruro: número de pasajeros transportados por cable, por año según mes'
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02070108
+  x-udape-filas: 260
+  x-udape-sha256: 42929a14886766c2f2a03d546b5fbead579e56546f28e67c9c930c78a44d9ffb

@@ -1,0 +1,895 @@
+profile: data-package
+name: social_justicia_y_seguridad
+title: 'UDAPE — Área Social: Justicia y Seguridad'
+resources:
+- name: c03080101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/movimiento_causas_judiciales_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080101 — Movimiento de causas judiciales, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080101
+  x-udape-filas: 360
+  x-udape-sha256: 1ef588c61946134787568c8006def3e7e3643bcbc3f3ec5c7d055433af80f69a
+- name: c03080102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/movimiento_causas_judiciales_materia/causas.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080102 — Movimiento de causas judiciales, según materia
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: materia
+      type: string
+      description: Desglose de la partida por `materia`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - materia
+  x-udape-codigo: c03080102
+  x-udape-filas: 288
+  x-udape-sha256: 2681bbff24ae69bae5c02363440f2d1d6bd8dc4bafcf9e3e6520078cf43ae064
+- name: c03080103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/movimiento_causas_tribunal_supremo_justicia_sala/causas.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080103 — Movimiento de causas en el tribunal supremo de justicia, según sala
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sala
+      type: string
+      description: Desglose de la partida por `sala`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - sala
+  x-udape-codigo: c03080103
+  x-udape-filas: 198
+  x-udape-sha256: 91496c7d111f7938a075df342588a3b60578521dc778486389991ac160da1a61
+- name: c03080104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/movimiento_causas_tribunal_agroambiental/causas.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080104 — Movimiento de causas en el tribunal agroambiental
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instancia
+      type: string
+      description: Desglose de la partida por `instancia`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - instancia
+  x-udape-codigo: c03080104
+  x-udape-filas: 99
+  x-udape-sha256: e735b9e88728f312d62e7e9d7d0b3409cbfff964df621895849c504cd76e2f46
+- name: c03080105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/cantidad_tramites_ante_oficinas_derechos_reales_ciudades_capitales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080105 — Cantidad de trámites ante las oficinas de derechos reales en ciudades capitales y provincias
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+  x-udape-codigo: c03080105
+  x-udape-filas: 36
+  x-udape-sha256: c3ce5dc73333734b1ba7d9218fff125ea78a2202eca16de41777fc7d2b6168b0
+- name: c03080106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/casos_patrocinio_legal_gratuito_atendidos_servicio_plurinacional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080106 — Casos de patrocinio legal gratuito atendidos por el servicio plurinacional de asistencia a
+    la víctima
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080106
+  x-udape-filas: 110
+  x-udape-sha256: bcc09e61799b74793477a7919e74aabedde6bcac83769cf9e4deb4353223e181
+- name: c03080107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/casos_atendidos_servicio_plurinacional_defensa_publica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080107 — Casos atendidos por el servicio plurinacional de defensa pública
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080107
+  x-udape-filas: 160
+  x-udape-sha256: 53e6a431fc8ce2bf51b28fa38022eff8b3fb01afeb84973b6d68153020227f3c
+- name: c03080108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/casos_atendidos_conciliacion_extrajudicial_servicios_integrales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080108 — Casos atendidos en conciliación extrajudicial por los servicios integrales de justicia plurinacional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080108
+  x-udape-filas: 130
+  x-udape-sha256: 13be9a4f19a4af4ae04f8f26f9329d32a66a93e3b36f1e3115f0d174a0311a27
+- name: c03080201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_alta_connotacion_social/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080201 — Denuncias a la policía boliviana de delitos de alta connotación social, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080201
+  x-udape-filas: 220
+  x-udape-sha256: 01e3099e028150739e6dca3809cbb9960483fcd5e2795d970523c5748e7c5426
+- name: c03080202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_contra_vida_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080202 — Denuncias a la policía boliviana de delitos contra la vida, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080202
+  x-udape-filas: 220
+  x-udape-sha256: c10bd0c0a7f54038db9c8f8da716a92842d432b5219f67a9804d17dcdf03c892
+- name: c03080203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_contra_propiedad_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080203 — Denuncias a la policía boliviana de delitos contra la propiedad, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080203
+  x-udape-filas: 220
+  x-udape-sha256: edc4b6d4c9bfb3dc40fad0cb792b90998a2f565f9db400c31b2fcf40440bba89
+- name: c03080204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_contra_personas_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080204 — Denuncias a la policía boliviana de delitos contra las personas, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080204
+  x-udape-filas: 280
+  x-udape-sha256: 28b0cf812f54e0b6d029fdfa0b288392d67a26db6f045d77308a1dc378281234
+- name: c03080205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_contra_libertad_sexual/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080205 — Denuncias a la policía boliviana de delitos contra la libertad sexual, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080205
+  x-udape-filas: 220
+  x-udape-sha256: 487186b527248c794de91b2cac298473cc566f19e07704dfb14772e6030745bc
+- name: c03080206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_trata_trafico_personas_delitos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080206 — Denuncias a la policía boliviana de delitos de trata y tráfico de personas y delitos conexos,
+    según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080206
+  x-udape-filas: 220
+  x-udape-sha256: 8fff4e555f4ec488c343d769343097a857430ba818975e4f970cb29746654279
+- name: c03080207
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/denuncias_policia_boliviana_delitos_violencia_familiar_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080207 — Denuncias a la policía boliviana de delitos de violencia familiar, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080207
+  x-udape-filas: 220
+  x-udape-sha256: f60d5733def6ce30c4ef603d21cfd554b18c5fe6c116921adf958b6d0a117256
+- name: c03080208
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/feminicidios_registrados_fiscalia_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080208 — Feminicidios registrados en la fiscalía, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080208
+  x-udape-filas: 117
+  x-udape-sha256: 23f79047955c171dda9b8c61e8a5fc85364dad70bada82c11edbd190584e25c5
+- name: c03080209
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/feminicidios_registrados_fiscalia_etapa_proceso_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080209 — Feminicidios registrados en la fiscalía por etapa de proceso, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080209
+  x-udape-filas: 54
+  x-udape-sha256: d5faf078987716fc83247dbfe668975c6c45e76049ce27eb750117710d9d7612
+- name: c03080210
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/infanticidios_registrados_fiscalia_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080210 — Infanticidios registrados en la fiscalía, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080210
+  x-udape-filas: 117
+  x-udape-sha256: 68bea37cd0f232a43adf47c1f5e5c929c483c202a986a2619ebfeee31c928abf
+- name: c03080211
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/infanticidios_registrados_fiscalia_etapa_proceso_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080211 — Infanticidios registrados en la fiscalía por etapa de proceso, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080211
+  x-udape-filas: 45
+  x-udape-sha256: f38289e6ec657fd123980fbca8d024bbdda2e8d775e003ff7ed3d85087cd334a
+- name: c03080212
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/delitos_contra_libertad_sexual_cometidos_contra_ninas_ninos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080212 — Delitos contra la libertad sexual cometidos contra niñas, niños y adolescentes menores de 18
+    años, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c03080212
+  x-udape-filas: 27
+  x-udape-sha256: 0f471691b62d4e13c437ddd64096fa450c0e8285203d9872b460fb7ccd391b5c
+- name: c03080213
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/casos_ingresados_fiscalia_delitos_cometidos_ninas_ninos_adolescentes/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080213 — Casos ingresados a la fiscalía por delitos cometidos por niñas, niños y adolescentes, según
+    tipo de delito
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: delito
+      type: string
+      description: Delito de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080213
+  x-udape-filas: 96
+  x-udape-sha256: 74b6089876548cb5fe380a9fa7d07a8af471d7314b0029bec2fac0e21ff08758
+- name: c03080214
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/hechos_accidentes_transito_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080214 — Hechos y accidentes de tránsito, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080214
+  x-udape-filas: 280
+  x-udape-sha256: de6a13bdac19e974ced06fbb11932f05fc1ff0e24c8048ed6f905b1af3d293aa
+- name: c03080215
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/numero_disturbios_civiles_registrados_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080215 — Número de disturbios civiles registrados, según tipo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080215
+  x-udape-filas: 224
+  x-udape-sha256: 8c7ca301636b5bfb4019750aa320dd095a76e64e77e76616f4d867eb8f709993
+- name: c03080216
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/percepcion_inseguridad_poblacion_15_anos_o_mas_edad_sexo_grupo_edad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080216 — Percepción de inseguridad de la población de 15 años o más de edad, según sexo, grupo de edad,
+    área geográfica, piso ecológico y departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080216
+  x-udape-filas: 198
+  x-udape-sha256: c2b6df5ea6a1818d878e2cfc0cc326309b52e6d639f9ab1459fb7ff8ab96c7b2
+- name: c03080217
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/prevalencia_delictiva_poblacion_15_anos_o_mas_edad_sexo_grupo_edad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080217 — Prevalencia delictiva en la población de 15 años o más de edad, según sexo, grupo de edad,
+    área geográfica, piso ecológico y departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080217
+  x-udape-filas: 198
+  x-udape-sha256: 8b2a03d581bbb1adc366fa7d5b982fac78c55a4ace6643c2273424559ab21d27
+- name: c03080218
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/poblacion_penal_recintos_penitenciarios_departamento_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080218 — Población penal en recintos penitenciarios, según departamento y sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080218
+  x-udape-filas: 1000
+  x-udape-sha256: f913bbc6a556e1e9bc0484874e6712c69516963000801daf151321222c81afcf
+- name: c03080219
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/poblacion_penitenciaria_delito_predominante_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080219 — Población penitenciaria por delito predominante, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03080219
+  x-udape-filas: 142
+  x-udape-sha256: b0cc146153f5c478beb614466c35a40ec48e48e68836281adcd704e14d20b640
+- name: c03080220
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/poblacion_penitenciaria_situacion_juridica_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080220 — Población penitenciaria por situación jurídica, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080220
+  x-udape-filas: 330
+  x-udape-sha256: 8f52442e7d641622a6ea01109087b7fa968305bd5872952f62214ab57af5cf59
+- name: c03080221
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/poblacion_infantil_que_vive_padres_recintos_penitenciarios/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080221 — Población infantil que vive con sus padres en recintos penitenciarios, según departamento y
+    sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080221
+  x-udape-filas: 674
+  x-udape-sha256: e1500226c3ecdd77d8dd8b70f27fb95ca7a3e7733219d181209ea8adb37c67b8
+- name: c03080222
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/indicadores_lucha_contra_narcotrafico_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080222 — Indicadores de lucha contra el narcotráfico, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080222
+  x-udape-filas: 468
+  x-udape-sha256: f48f3aaea35abc9e47d2a103cb2728287007f44dca2be81c579ae1a32c9fe691
+- name: c03080223
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/justicia_y_seguridad/personas_atendidas_establecimientos_salud_causas_violencia_fisica_o/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03080223 — Personas atendidas en establecimientos de salud por causas de violencia fisica o sexual, por
+    sexo según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03080223
+  x-udape-filas: 270
+  x-udape-sha256: d00f6495522386ba48cd9383b19f7dab4400bbc4d65db55a9725c3acb3a2920d

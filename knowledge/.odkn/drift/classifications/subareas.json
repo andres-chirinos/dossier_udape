@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T05:37:23Z",
+  "concept_id": "classifications/subareas",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 1944,
+        "profiled_at": "2026-12-27T05:37:23Z",
+        "row_count": 25
+      },
+      "target_ref": "classifications/subareas.csv",
+      "target_sha256": "8e1c0c85c520b010661b6c739b72d9a3cb184972f46ee036288ac8c0a305d4b0"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

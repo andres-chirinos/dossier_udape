@@ -1,0 +1,838 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/social_educacion",
+  "resources": [
+    {
+      "id": "c03030101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/principales_estadisticas_e_indicadores_educativos/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9279
+    },
+    {
+      "id": "c03030201-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/alumnos_matriculados_subsistema_educacion_regular_departamento_nivel__2000_2025/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14345
+    },
+    {
+      "id": "c03030202-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/alumnos_matriculados_subsistema_educacion_regular_departamento_nivel__2000_2025_2/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10348
+    },
+    {
+      "id": "c03030203-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/alumnos_matriculados_subsistema_educacion_regular_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 32306
+    },
+    {
+      "id": "c03030204-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_abandono_subsistema_educacion_regular_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5380
+    },
+    {
+      "id": "c03030205-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_abandono_subsistema_educacion_regular_departamento_nivel/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5082
+    },
+    {
+      "id": "c03030206-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_abandono_subsistema_educacion_regular_municipio_o_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15645
+    },
+    {
+      "id": "c03030207-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_promocion_subsistema_educacion_regular_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6142
+    },
+    {
+      "id": "c03030208-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_promocion_subsistema_educacion_regular_departamento_nivel/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5291
+    },
+    {
+      "id": "c03030209-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_promocion_subsistema_educacion_regular_municipio_o_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 16411
+    },
+    {
+      "id": "c03030210-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_reprobacion_subsistema_educacion_regular_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4853
+    },
+    {
+      "id": "c03030211-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_reprobacion_subsistema_educacion_regular_departamento_nivel/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4569
+    },
+    {
+      "id": "c03030212-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_reprobacion_subsistema_educacion_regular_municipio_o_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15276
+    },
+    {
+      "id": "c03030213-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_cobertura_neta_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5173
+    },
+    {
+      "id": "c03030214-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_cobertura_bruta_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5300
+    },
+    {
+      "id": "c03030215-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_termino_neta_sexto_primaria_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3161
+    },
+    {
+      "id": "c03030216-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_termino_bruta_sexto_primaria_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2783
+    },
+    {
+      "id": "c03030217-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_termino_neta_sexto_secundaria_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3086
+    },
+    {
+      "id": "c03030218-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_termino_bruta_sexto_secundaria_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3070
+    },
+    {
+      "id": "c03030219-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_asistencia_poblacion_entre_6_19_anos_edad_sexo_area_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3085
+    },
+    {
+      "id": "c03030220-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_bachilleres_titulo_tecnico_humanistico_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3336
+    },
+    {
+      "id": "c03030221-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_bachilleres_titulo_tecnico_humanistico_departamento_dependencia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2294
+    },
+    {
+      "id": "c03030222-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/porcentaje_bachilleres_titulo_tecnico_humanistico_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2907
+    },
+    {
+      "id": "c03030223-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/porcentaje_bachilleres_titulo_tecnico_humanistico_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2611
+    },
+    {
+      "id": "c03030224-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_bachillerato_tecnico_humanistico_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11430
+    },
+    {
+      "id": "c03030225-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/porcentaje_estudiantes_bachillerato_tecnico_humanistico_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13594
+    },
+    {
+      "id": "c03030226-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_diploma_bachiller_gratuito_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3235
+    },
+    {
+      "id": "c03030227-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_diploma_bachiller_gratuito_dependencia_subsistema/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2361
+    },
+    {
+      "id": "c03030228-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_diploma_bachiller_gratuito_municipio_o_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11208
+    },
+    {
+      "id": "c03030229-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_bono_bachiller_destacado_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3067
+    },
+    {
+      "id": "c03030230-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_bono_bachiller_destacado_departamento_dependencia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3252
+    },
+    {
+      "id": "c03030231-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_bono_bachiller_destacado_municipio_o_autonomia/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9765
+    },
+    {
+      "id": "c03030232-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_educacion_regular_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10669
+    },
+    {
+      "id": "c03030233-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_educacion_regular_que_ejerce_nivel_acuerdo_formacion/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10596
+    },
+    {
+      "id": "c03030234-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_educacion_regular_que_ejerce_nivel_acuerdo_formacion__pct/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8392
+    },
+    {
+      "id": "c03030235-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_administrativo_educacion_regular_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8400
+    },
+    {
+      "id": "c03030236-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_administrativo_educacion_regular_departamento_nivel/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10795
+    },
+    {
+      "id": "c03030237-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_formacion_postgradual_departamento_nivel_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10081
+    },
+    {
+      "id": "c03030238-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_administrativo_formado_manejo_uso_una_lengua/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6316
+    },
+    {
+      "id": "c03030239-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_administrativo_formado_manejo_uso_una_lengua__pct/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8741
+    },
+    {
+      "id": "c03030240-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_formacion_bachillerato_tecnico_humanistico/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4210
+    },
+    {
+      "id": "c03030241-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_docente_formacion_bachillerato_tecnico_humanistico__pct/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4113
+    },
+    {
+      "id": "c03030242-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_docente_unidades_educativas_fiscales_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1926
+    },
+    {
+      "id": "c03030243-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_subsistema_educacion_regular_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3764
+    },
+    {
+      "id": "c03030244-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_subsistema_educacion_regular_departamento_nivel/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6166
+    },
+    {
+      "id": "c03030245-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_subsistema_educacion_regular_municipio_territorio/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15569
+    },
+    {
+      "id": "c03030246-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_que_ofertan_bachillerato_tecnico_humanistico__2015_2025/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2528
+    },
+    {
+      "id": "c03030247-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_que_ofertan_bachillerato_tecnico_humanistico__pct__2015_2025/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3254
+    },
+    {
+      "id": "c03030248-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_que_ofertan_bachillerato_tecnico_humanistico__2015_2025_2/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9467
+    },
+    {
+      "id": "c03030249-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/unidades_educativas_que_ofertan_bachillerato_tecnico_humanistico__pct__2015_2025_2/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11763
+    },
+    {
+      "id": "c03030250-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_unidad_educativa_fiscal_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2214
+    },
+    {
+      "id": "c03030251-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_unidad_educativa_fiscal_municipio_o_territorio/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 18685
+    },
+    {
+      "id": "c03030252-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_establecimientos_educativos_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2302
+    },
+    {
+      "id": "c03030253-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_establecimientos_educativos_municipio_o_territorio_indigena/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15511
+    },
+    {
+      "id": "c03030301-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_educacion_alternativa_sexo_departamento_area_nivel/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8820
+    },
+    {
+      "id": "c03030302-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_matriculados_educacion_alternativa_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11541
+    },
+    {
+      "id": "c03030303-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/docentes_educacion_alternativa_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2747
+    },
+    {
+      "id": "c03030304-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/centros_educacion_alternativa_departamento_area_formacion/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2362
+    },
+    {
+      "id": "c03030305-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_centros_educacion_alternativa_municipio_o_autonomia_indigena/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7968
+    },
+    {
+      "id": "c03030306-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_participantes_programa_alfabetizacion_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4097
+    },
+    {
+      "id": "c03030307-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_graduados_programa_alfabetizacion_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4024
+    },
+    {
+      "id": "c03030308-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_participantes_programa_post_alfabetizacion_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3552
+    },
+    {
+      "id": "c03030309-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_graduados_tercero_primaria_programa_post_alfabetizacion/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2917
+    },
+    {
+      "id": "c03030310-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_graduados_sexto_primaria_programa_post_alfabetizacion/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3137
+    },
+    {
+      "id": "c03030311-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_que_recibieron_certificacion_competencias/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3449
+    },
+    {
+      "id": "c03030401-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_matriculados_educacion_especial_departamento_area/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9826
+    },
+    {
+      "id": "c03030402-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_matriculados_educacion_especial_municipio_o/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10370
+    },
+    {
+      "id": "c03030403-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/docentes_educacion_especial_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2611
+    },
+    {
+      "id": "c03030404-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/centros_educacion_especial_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1628
+    },
+    {
+      "id": "c03030405-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_centros_educacion_especial_municipio_o_autonomia_indigena/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8328
+    },
+    {
+      "id": "c03030501-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/evolucion_matricula_universitaria_total_universidad_sede_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8221
+    },
+    {
+      "id": "c03030502-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/evolucion_matricula_universitaria_total_area_grado_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6705
+    },
+    {
+      "id": "c03030503-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/evolucion_matricula_universitaria_nueva_universidad_sede_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7866
+    },
+    {
+      "id": "c03030504-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/evolucion_matricula_universitaria_nueva_area_grado_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6202
+    },
+    {
+      "id": "c03030505-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/evolucion_titulados_universitarios_universidad_sede_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7364
+    },
+    {
+      "id": "c03030506-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/evolucion_titulados_universitarios_area_grado_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6078
+    },
+    {
+      "id": "c03030507-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_docentes_universitarios_universidad_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5043
+    },
+    {
+      "id": "c03030508-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/personal_administrativo_universidad_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3131
+    },
+    {
+      "id": "c03030509-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/matricula_total_nueva_numero_titulados_universidades_privadas/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2849
+    },
+    {
+      "id": "c03030510-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_universidades_privadas_numero_docentes_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2461
+    },
+    {
+      "id": "c03030511-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/matricula_total_universidades_indigenas_bolivianas_comunitarias/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2400
+    },
+    {
+      "id": "c03030512-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/matricula_nueva_universidades_indigenas_bolivianas_comunitarias/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2834
+    },
+    {
+      "id": "c03030513-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/estudiantes_egresados_universidades_indigenas_bolivianas_comunitarias/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2599
+    },
+    {
+      "id": "c03030514-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/estudiantes_titulados_universidades_indigenas_bolivianas_comunitarias/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3432
+    },
+    {
+      "id": "c03030515-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/docentes_universidades_indigenas_bolivianas_comunitarias/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2229
+    },
+    {
+      "id": "c03030516-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_beneficiarios_programa_becas_post_grado_departamento_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1872
+    },
+    {
+      "id": "c03030517-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_matriculados_institutos_tecnicos_tecnologicos/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2492
+    },
+    {
+      "id": "c03030518-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_titulados_institutos_tecnicos_tecnologicos_fiscales/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2781
+    },
+    {
+      "id": "c03030519-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_institutos_tecnicos_tecnologicos_fiscales_convenio_numero/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3576
+    },
+    {
+      "id": "c03030520-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/matricula_total_escuelas_superiores_formacion_maestros_unidades__2010_2025/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3223
+    },
+    {
+      "id": "c03030521-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/matricula_total_escuelas_superiores_formacion_maestros_unidades__2010_2025_2/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4854
+    },
+    {
+      "id": "c03030522-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/matricula_nueva_escuelas_superiores_formacion_maestros_unidades/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2988
+    },
+    {
+      "id": "c03030523-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/egresados_escuelas_superiores_formacion_maestros_unidades_academicas/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2680
+    },
+    {
+      "id": "c03030524-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/docentes_escuelas_superiores_formacion_maestros_unidades_academicas/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2594
+    },
+    {
+      "id": "c03030525-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/escuelas_superiores_formacion_maestros_unidades_academicas/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2041
+    },
+    {
+      "id": "c03030526-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_matriculados_institutos_formacion_artistica/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2207
+    },
+    {
+      "id": "c03030527-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/numero_estudiantes_titulados_institutos_formacion_artistica_escuelas/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1921
+    },
+    {
+      "id": "c03030528-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/institutos_formacion_artistica_escuelas_bolivianas_interculturales/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1934
+    },
+    {
+      "id": "c03030529-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/estudiantes_matriculados_escuela_gestion_publica_plurinacional/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4773
+    },
+    {
+      "id": "c03030530-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/certificados_emitidos_escuela_gestion_publica_plurinacional/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2094
+    },
+    {
+      "id": "c03030601-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/tasa_alfabetismo_poblacion_15_anos_o_mas_edad_sexo_area_departamento/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3345
+    },
+    {
+      "id": "c03030602-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/nivel_instruccion_alcanzado_poblacion_19_anos_o_mas_edad_sexo_area/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6255
+    },
+    {
+      "id": "c03030603-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/nivel_instruccion_alcanzado_poblacion_19_anos_o_mas_edad_sexo/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12106
+    },
+    {
+      "id": "c03030604-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/educacion/anos_promedio_estudio_poblacion_19_anos_o_mas_edad_sexo_area/datos.parquet",
+      "contract_ref": "datasets/social_educacion.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3018
+    }
+  ]
+}

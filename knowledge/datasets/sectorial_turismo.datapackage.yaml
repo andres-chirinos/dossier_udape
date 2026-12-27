@@ -1,0 +1,282 @@
+profile: data-package
+name: sectorial_turismo
+title: 'UDAPE — Área Sectorial: Turismo'
+resources:
+- name: c02060101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/ingreso_visitantes_extranjeros_meses__numero_personas/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060101 — Ingreso de visitantes extranjeros según meses
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02060101
+  x-udape-filas: 572
+  x-udape-sha256: c8b7b8ac1b0ac1757e314805a1282f5f8219e5583a1fe6e1d81280f223dc0c96
+- name: c02060102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/ingreso_visitantes_extranjeros_meses__estructura_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060102 — Ingreso de visitantes extranjeros según meses
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (estructura porcentual). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02060102
+  x-udape-filas: 572
+  x-udape-sha256: c06e646f4e216ab62226161f39c2b90cb6e3a1951081e8cfe7d885e0abec7e0d
+- name: c02060103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/establecimientos_hospedaje_categoria_hotelera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060103 — Establecimientos de hospedaje según categoría hotelera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de establecimientos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02060103
+  x-udape-filas: 510
+  x-udape-sha256: dcbc783eb8d2efee3adb2563a2e9f96009e7bad17c80400d7e498327f9c0e058
+- name: c02060104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/camas_categoria_hotelera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060104 — Camas según categoría hotelera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de camas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02060104
+  x-udape-filas: 510
+  x-udape-sha256: 1efda332db87c1af5c22054d4616e4b4b3107a8e90fa304a708beb3056bb812f
+- name: c02060105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/habitaciones_disponibles_categoria_hotelera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060105 — Habitaciones disponibles, según categoría hotelera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de habitaciones). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02060105
+  x-udape-filas: 510
+  x-udape-sha256: 0a05607852919acb62fc2cd7e2ed2e8cc2f596c78a9e2164a35fbf21690a8a4f
+- name: c02060106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/llegada_visitantes_establecimientos_hospedaje_principales_ciudades/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060106 — Llegada de visitantes a establecimientos de hospedaje en las principales ciudades
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02060106
+  x-udape-filas: 990
+  x-udape-sha256: b8042ce7ac0cb659fbdcb396166b913ee5aaf49db42939d931af185db716ee41
+- name: c02060107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/llegada_viajeros_internacionales_modo_transporte_tipo_viajero/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060107 — Llegada de viajeros internacionales, según modo de transporte y tipo de viajero
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02060107
+  x-udape-filas: 354
+  x-udape-sha256: 4454ef0063441c800dd06217502be44b938ad77fc92d007916859f6cc5029737
+- name: c02060108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/turismo/salida_viajeros_internacionales_modo_transporte_tipo_viajero/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02060108 — Salida de viajeros internacionales, según modo de transporte y tipo de viajero
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02060108
+  x-udape-filas: 354
+  x-udape-sha256: e860e0e3645150dbb246b4381060f7f8d905bb19887cd8470decfbbe3d2df408

@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/subareas",
+  "resources": [
+    {
+      "id": "subareas-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/subareas.csv",
+      "contract_ref": "classifications/subareas.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1944
+    },
+    {
+      "id": "subareas-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/subareas.parquet",
+      "contract_ref": "classifications/subareas.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3404
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+profile: data-package
+name: areas
+title: Áreas temáticas UDAPE
+resources:
+- name: areas
+  path: areas.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: code
+      type: string
+    - name: label
+      type: string
+    - name: cuadros
+      type: string
+    - name: valid_from
+      type: string
+    - name: valid_to
+      type: string
+    primaryKey:
+    - code

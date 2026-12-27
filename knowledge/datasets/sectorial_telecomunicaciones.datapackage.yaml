@@ -1,0 +1,165 @@
+profile: data-package
+name: sectorial_telecomunicaciones
+title: 'UDAPE — Área Sectorial: Telecomunicaciones'
+resources:
+- name: c02050101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/telecomunicaciones/indice_cantidad_precio_valor_telecomunicaciones_ano_trimestre__base_2007_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02050101 — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (base 2007=100). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02050101
+  x-udape-filas: 1170
+  x-udape-sha256: 7efdd6bf64726989913f5e0f011048d14343f5d37f64ca52fc7bf5d5371d1ff5
+- name: c02050102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/telecomunicaciones/indice_cantidad_precio_valor_telecomunicaciones_ano_trimestre__variacion_porcentual_similar_periodo_ano_anterior/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02050102 — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual a similar período del año anterior). Nulo si la fuente
+        no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02050102
+  x-udape-filas: 1125
+  x-udape-sha256: 9ae81f484a82ea2de8ad4ac18b7778dec20f95a7f8a4df9ad8022f51f1e71507
+- name: c02050103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/telecomunicaciones/indice_cantidad_precio_valor_telecomunicaciones_ano_trimestre__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02050103 — Índice de cantidad, precio y valor de telecomunicaciones según año y trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual con relación al período anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02050103
+  x-udape-filas: 1125
+  x-udape-sha256: 0c55f6c1f3bee1beb037e7d328b27c90256a2fee9d7bf14ff357cd30db024e51
+- name: c02050104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/telecomunicaciones/lineas_moviles_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02050104 — Líneas móviles según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de líneas móviles). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02050104
+  x-udape-filas: 181
+  x-udape-sha256: aff2b0037d34f503092cf0a9ea094fd6091e0bdacac795b2a3f4ae9e32e504bc
+- name: c02050105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/telecomunicaciones/lineas_moviles_modalidad_pago_prepago_postpago/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02050105 — Líneas móviles según modalidad de pago (prepago y postpago)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de líneas móviles). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02050105
+  x-udape-filas: 60
+  x-udape-sha256: 6b7e10c363f534270023ac4cdc4f4a952199d186cbef49c27f12dd71cfdab34e
+- name: c02050106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/telecomunicaciones/conexiones_internet_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02050106 — Conexiones a internet según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de conexiones). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02050106
+  x-udape-filas: 126
+  x-udape-sha256: 5ccbb5504bfe4b4a2919b91f995a513f0f5fccdec6bb452eeb72dc232fc1c1ce

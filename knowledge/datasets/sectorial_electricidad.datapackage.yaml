@@ -1,0 +1,134 @@
+profile: data-package
+name: sectorial_electricidad
+title: 'UDAPE — Área Sectorial: Electricidad'
+resources:
+- name: c02010101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/electricidad/indice_cantidad_precio_valor_consumo_energia_electrica__base_1988_100_base_1990_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02010101 — Índice de cantidad, precio y valor del consumo de energía eléctrica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02010101
+  x-udape-filas: 678
+  x-udape-sha256: d35697c14f25137f05ed3a4a820f56238b5d376a50eb3f7f1a4ef9bd0226e5c8
+- name: c02010102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/electricidad/indice_cantidad_precio_valor_consumo_energia_electrica__variacion_porcentual_similar_periodo_ano_anterior_base_1988/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02010102 — Índice de cantidad, precio y valor de consumo de energía eléctrica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02010102
+  x-udape-filas: 675
+  x-udape-sha256: 520dc2d647563da8e73a63983659338238b145560f0050203c9dc72ba211888b
+- name: c02010103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/electricidad/indice_cantidad_precio_valor_consumo_energia_electrica__variacion_pct_base_1988_100/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02010103 — Índice de cantidad, precio y valor de consumo de energía eléctrica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02010103
+  x-udape-filas: 663
+  x-udape-sha256: 70c7208ed50eed7126a840d1ae6419f3643b5877bd7ae1ef43bae917bd42a438
+- name: c02010104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/electricidad/ventas_totales_electricidad_consumidor_final/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02010104 — Ventas totales de electricidad a consumidor final
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02010104
+  x-udape-filas: 2256
+  x-udape-sha256: 7032cba9b855cbb448c0ee4157ffb54d38ec4d84f7a74c59c44d7623a5cb631e

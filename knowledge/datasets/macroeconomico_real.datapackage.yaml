@@ -1,0 +1,892 @@
+profile: data-package
+name: macroeconomico_real
+title: 'UDAPE — Área Macroeconómica: Sector Real (PIB)'
+resources:
+- name: c01010101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_actividad_economica__miles_bs_1990/pib_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010101 — Producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010101
+  x-udape-filas: 1514
+  x-udape-sha256: fdb81cac9449a79fe6b4b732f0b8d1993f05ea203a0bb8ecae416c2c0bfcac2b
+- name: c01010102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_tipo_actividad_economica_precios_constantes__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010102 — Producto interno bruto por tipo de actividad económica a precios constantes
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: rama_actividad
+      type: string
+      description: Rama actividad de la fila.
+    - name: rama_actividad_ruta
+      type: string
+      description: Ruta completa de `rama_actividad` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual período anterior). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010102
+  x-udape-filas: 1486
+  x-udape-sha256: 58a31b7068972c1f8eeb8bdf9880a323675a876095d93190e1001f816d968cc9
+- name: c01010103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_tipo_actividad_economica_precios_constantes__estructura_pct/pib_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010103 — Producto interno bruto por tipo de actividad económica a precios constantes
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010103
+  x-udape-filas: 1514
+  x-udape-sha256: e40cf0ad50016d3e01c617d6549f9667d68539725faa42de73e6f48930ecc2eb
+- name: c01010104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_actividad_economica__miles_bs/pib_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010104 — Producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010104
+  x-udape-filas: 1514
+  x-udape-sha256: 404f93f59507710d1d77416e0a74cd4ff82b4541bd231d9e6ef63efd5c8fbe3e
+- name: c01010105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/deflactores_implicitos_pib_rama_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010105 — Deflactores implícitos del PIB por rama de actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: rama_actividad
+      type: string
+      description: Rama actividad de la fila.
+    - name: rama_actividad_ruta
+      type: string
+      description: Ruta completa de `rama_actividad` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base 1990). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010105
+  x-udape-filas: 1515
+  x-udape-sha256: 5bf8726facf2b0d3afa4912b7a18eb77565d83054b1921898f54d581fea688ae
+- name: c01010106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_tipo_gasto__miles_bs_1990/pib_gasto.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010106 — Producto interno bruto por tipo de gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010106
+  x-udape-filas: 315
+  x-udape-sha256: 9f2aa24a700d335fa749d0663d0fc2575cb9e7e8ad1ba12f712c8186e6d3bc73
+- name: c01010107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_tipo_gasto_precios_constantes__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010107 — Producto interno bruto por tipo de gasto a precios constantes
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: rama_actividad
+      type: string
+      description: Rama actividad de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual periodo anterior). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c01010107
+  x-udape-filas: 308
+  x-udape-sha256: e415488a2a36692f756ee8d058bb4372ed8ace4496774a1919f87b71c3e775c0
+- name: c01010108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_tipo_gasto_precios_constantes__estructura_pct/pib_gasto.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010108 — Producto interno bruto por tipo de gasto a precios constantes
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010108
+  x-udape-filas: 315
+  x-udape-sha256: 85772f98cf89d59e1b84d20e50f700228a171ca373634043cdc3b16c0956d8c2
+- name: c01010109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_tipo_gasto__miles_bs/pib_gasto.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010109 — Producto interno bruto por tipo de gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010109
+  x-udape-filas: 315
+  x-udape-sha256: ac6e669a98112010f8463c73c55d8bf1f39a58a6f48d00e26972e6aaf7cdeb73
+- name: c01010110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/deflactor_implicito_pib_tipo_gasto/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010110 — Deflactor implícito del PIB por tipo de gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (base 1990). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c01010110
+  x-udape-filas: 315
+  x-udape-sha256: a4de2e6c6979888e294a79b740519cb047a5ec75caa734d4d878ce938635d4c8
+- name: c01010111
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/oferta_demanda_final__miles_bs_1990/oferta_demanda.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010111 — Oferta y demanda final
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010111
+  x-udape-filas: 450
+  x-udape-sha256: eb5dc273339a630d7019a08745025968769272d472350b24dc91ac04d0b8eba2
+- name: c01010112
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/oferta_demanda_final__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010112 — Oferta y demanda final
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual período anterior). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010112
+  x-udape-filas: 440
+  x-udape-sha256: c2691b796e14527b83c0cef7c1e03044da5d36ae90270356472e34223dbafa2a
+- name: c01010113
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/oferta_demanda_final_precios_constantes/oferta_demanda.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010113 — Oferta y demanda final a precios constantes
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010113
+  x-udape-filas: 450
+  x-udape-sha256: 9defa784ea5ecaef38016c2295865b06e691461f76f0a46b2503d5a065d2bc0b
+- name: c01010114
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/oferta_demanda_final__miles_bs/oferta_demanda.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010114 — Oferta y demanda final
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010114
+  x-udape-filas: 450
+  x-udape-sha256: c0a9e04ff3e74714b2f6fe07277e9a40b4c60ce19294e11f8e4b2e5f06e5bd63
+- name: c01010115
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/deflactor_implicito_oferta_demanda_final/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010115 — Deflactor implícito de la oferta y demanda final
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010115
+  x-udape-filas: 450
+  x-udape-sha256: 825ae376941e953af26dd789354a67a7e0e0bde74979c5d343dd549f7f466ba2
+- name: c01010116
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_enfoque_gasto/pib_gasto.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010116 — Producto interno bruto por el enfoque del gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010116
+  x-udape-filas: 72
+  x-udape-sha256: efafbebd38a53fcae0fa14f981f0e44528183f400e7d50e2ca2d8356acafcdbe
+- name: c01010117
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/estructura_pib_enfoque_gasto/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010117 — Estructura del producto interno bruto por el enfoque del gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01010117
+  x-udape-filas: 72
+  x-udape-sha256: e7ca14350a8353b73784f359cdc2b719edacae62278d012ef67ee11d24c52e0a
+- name: c01010118
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/pib_actividad_economica__base_2017_millones_bs_corrientes/pib_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010118 — Producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010118
+  x-udape-filas: 162
+  x-udape-sha256: 08e61a7e3c14e03b4b04f4c2f92b347bb4713ff9eb2611ff05c0bdf705c632c4
+- name: c01010119
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/estructura_pib_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010119 — Estructura del producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010119
+  x-udape-filas: 162
+  x-udape-sha256: 8d6a7f7e864a0cf60ca681c77f36d17147bb6d70410c6ae7518a82eda8a7b564
+- name: c01010120
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/vab_actividad_economica/vab_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010120 — Valor agregado bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010120
+  x-udape-filas: 360
+  x-udape-sha256: b5bab3646fe16b82a5aa932fddd78f5347fb0131d4f230c3b5a9f81110a81192
+- name: c01010121
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/estructura_vab_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010121 — Estructura del valor agregado bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010121
+  x-udape-filas: 360
+  x-udape-sha256: 6c174830f6d7d0559faddbe64c9a07d5e0c9562d75f776b1feddbd35ce1dc0a4
+- name: c01010122
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/medidas_volumen_encadenadas_pib_enfoque_gasto/pib_gasto.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010122 — Medidas de volumen encadenadas del producto interno bruto por el enfoque del gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010122
+  x-udape-filas: 72
+  x-udape-sha256: 242196f559efdb2c724c331eebfca767a4d66e748fb3d62fa1d3b5eca87a6d1e
+- name: c01010123
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/contribucion_variacion_medidas_volumen_encadenadas_pib_enfoque_gasto/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010123 — Contribución a la variación de las medidas de volumen encadenadas del producto interno bruto
+    por el enfoque del gasto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01010123
+  x-udape-filas: 64
+  x-udape-sha256: 2d8238c780a701e87cc2338d31798c43b5e2efce59a9ed9acc2744df5a291482
+- name: c01010124
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/medidas_volumen_encadenadas_vab_actividad_economica/vab_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010124 — Medidas de volumen encadenadas del valor agregado bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010124
+  x-udape-filas: 360
+  x-udape-sha256: 63d33fcf1382cd8e60f69233849a7b24222e5559c100469ff673595d5ff49ae3
+- name: c01010125
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/indices_volumen_encadenadas_vab_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010125 — Índices de volumen encadenadas del valor agregado bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010125
+  x-udape-filas: 360
+  x-udape-sha256: 0422d12d22c89c23e12803a784aa8441a5bd2dc12dbefc69f46db4bd922793b3
+- name: c01010126
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/variacion_medidas_volumen_encadenadas_vab_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010126 — Variación de las medidas de volumen encadenadas del valor agregado bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010126
+  x-udape-filas: 320
+  x-udape-sha256: 4b91a9668716e1e70d4302b3315cebe6bbbfbda353578d64ce542a532848d35b
+- name: c01010127
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/contribucion_variacion_medidas_volumen_encadenadas_pib_actividad__base_2017_pct__2017_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010127 — Contribución a la variación de las medidas de volumen encadenadas del producto interno bruto
+    por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010127
+  x-udape-filas: 320
+  x-udape-sha256: 0cd3e74d870292ace20f794a840a068c2fadabe5f171728d4b1120e68dbe94ff
+- name: c01010128
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/medidas_volumen_encadenadas_pib_actividad_economica/pib_actividad.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010128 — Medidas de volumen encadenadas del producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01010128
+  x-udape-filas: 162
+  x-udape-sha256: 59a60d9b64cd837c880df1ab50e7ab22de1ed6f6a79b93a43a1591f9dd278b52
+- name: c01010129
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/indices_volumen_encadenadas_pib_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010129 — Índices de volumen encadenadas del producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010129
+  x-udape-filas: 162
+  x-udape-sha256: d9f5e16ff6fdc16d99e6479781e91aa37bd9197a3128caf2d97a460006298cc7
+- name: c01010130
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/variacion_medidas_volumen_encadenadas_pib_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010130 — Variación de las medidas de volumen encadenadas del producto interno bruto por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010130
+  x-udape-filas: 144
+  x-udape-sha256: e0c77d81688faef12eeb1f9379b14532995625fc978a4da5dccd27f0cc944647
+- name: c01010131
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/real/contribucion_variacion_medidas_volumen_encadenadas_pib_actividad__base_2017_pct__2017_2025_2/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01010131 — Contribución a la variación de las medidas de volumen encadenadas del producto interno bruto
+    por actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01010131
+  x-udape-filas: 144
+  x-udape-sha256: d8b3f656757fe9c174654eb135188c7e044ddb537ae07ed2a5abf6531a870940

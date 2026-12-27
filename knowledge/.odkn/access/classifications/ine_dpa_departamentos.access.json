@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/ine_dpa_departamentos",
+  "resources": [
+    {
+      "id": "ine-dpa-departamentos-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/ine_dpa_departamentos.csv",
+      "contract_ref": "classifications/ine_dpa_departamentos.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 710
+    },
+    {
+      "id": "ine-dpa-departamentos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/ine_dpa_departamentos.parquet",
+      "contract_ref": "classifications/ine_dpa_departamentos.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3313
+    }
+  ]
+}

@@ -1,0 +1,3249 @@
+profile: data-package
+name: macroeconomico_financiero
+title: 'UDAPE — Área Macroeconómica: Sistema Financiero'
+resources:
+- name: c01060101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/sistema_intermediacion_financiera_cartera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060101 — Sistema de intermediación financiera - cartera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060101
+  x-udape-filas: 1436
+  x-udape-sha256: 885c3af761ae0a689f24d36bb539a0c0f4c4b37ecb8b46036bf4a922f9d1ea67
+- name: c01060102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/sistema_intermediacion_financiera_depositos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060102 — Sistema de intermediación financiera - depósitos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060102
+  x-udape-filas: 1407
+  x-udape-sha256: 83835f9f6c29ec656358c8e244cd99ca0dcad2c00c2a94dca601d99bf3876787
+- name: c01060201_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_bancarios/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060201 — Estados financieros bancarios (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060201
+  x-udape-filas: 986
+  x-udape-sha256: 8febc0c1edd44357f8e294ab88e80a57c21bc9f59d765b4f54b21c1823119e7d
+- name: c01060201_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_bancarios/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060201 — Estados financieros bancarios (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060201
+  x-udape-filas: 168
+  x-udape-sha256: 0b81cd743692916c8aaa8781c0cbc37f142a426fb567b29ac7a808c87cede2c4
+- name: c01060201_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_bancarios/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060201 — Estados financieros bancarios (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060201
+  x-udape-filas: 504
+  x-udape-sha256: cf15d2e206f217e3878b2a06742f706bc9b88f084c1c55ee1cf947590d1aefe2
+- name: c01060202_situacion_patrimonial_1998_1999
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_1998_1999.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (situacion_patrimonial_1998_1999)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 1072
+  x-udape-sha256: 74a0cd491e5a69240e02cbde92d6c835ba2e5ecaf723d3a7f52fd13d3a7a7e2a
+- name: c01060202_fuera_de_balance_1998_1999
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_1998_1999.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (fuera_de_balance_1998_1999)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 210
+  x-udape-sha256: 2cf39ed462b14cd6575fbdfe9a6a6584c7948841259542312916c8f40fd54090
+- name: c01060202_estado_resultados_1998_1999
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_1998_1999.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (estado_resultados_1998_1999)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 659
+  x-udape-sha256: 6bd3c0e558132f4addf71098ccb570eddaa38a07ff91b4a79e3c4761dc90ba80
+- name: c01060202_situacion_patrimonial_2000_2000
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2000_2000.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (situacion_patrimonial_2000_2000)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 584
+  x-udape-sha256: 73b64972f6a365f63542c4b81b1afcaaeeee508d0268cee7705d26ab1e2b982a
+- name: c01060202_fuera_de_balance_2000_2000
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2000_2000.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (fuera_de_balance_2000_2000)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 96
+  x-udape-sha256: 6e380ff5b3a224ee9a9c05ea431ba8badd6b0f1dc538d3bfcff19fbd3dea73cf
+- name: c01060202_estado_resultados_2000_2000
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2000_2000.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (estado_resultados_2000_2000)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 280
+  x-udape-sha256: 90b4100c07a07ff36f1ec793f4f1a62a2651bdce6683e6429b12ed815422bdc7
+- name: c01060202_situacion_patrimonial_2001_2003
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2001_2003.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (situacion_patrimonial_2001_2003)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 1671
+  x-udape-sha256: ab8cf42d22a047e898884aba2eb804df16d1014e8607e1967e1378dfec2a3187
+- name: c01060202_fuera_de_balance_2001_2003
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2001_2003.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (fuera_de_balance_2001_2003)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 265
+  x-udape-sha256: dc4cd6e7d12046eb42f2bb2d088dcb24b40468b85985fd9745a9adf7aa05b8de
+- name: c01060202_estado_resultados_2001_2003
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2001_2003.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (estado_resultados_2001_2003)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 803
+  x-udape-sha256: e001d850ddacc6463705972d7f7904a3a91f1628c21c2f8b070588934f9e6963
+- name: c01060202_situacion_patrimonial_2004_2007
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2004_2007.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (situacion_patrimonial_2004_2007)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 2303
+  x-udape-sha256: bcc6e36aca79f474d84a48beb20ae444bf4c30d22c4dae947f1155e042eb3363
+- name: c01060202_fuera_de_balance_2004_2007
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2004_2007.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (fuera_de_balance_2004_2007)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 367
+  x-udape-sha256: 1eb18e0a0db05ad3740528b291fa22365c323e398f1c900adaa3a083c6ad6bc0
+- name: c01060202_estado_resultados_2004_2007
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2004_2007.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (estado_resultados_2004_2007)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 1059
+  x-udape-sha256: 56cae55c0fd41e1131ac012a5937c7cb2f4409a067f6fa73419fed558173f6bf
+- name: c01060202_situacion_patrimonial_2008
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/situacion_patrimonial_2008.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (situacion_patrimonial_2008)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 3504
+  x-udape-sha256: ee12498fa345a6d4edeb2b7025cc94d5e09726a82a35069f6d6ed606a61cbb90
+- name: c01060202_fuera_de_balance_2008
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/fuera_de_balance_2008.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (fuera_de_balance_2008)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 558
+  x-udape-sha256: 1f93a1be69d8a3e80a1881e2571e2701e33cf3e30dbd3d6ca6f493e33db3dc06
+- name: c01060202_estado_resultados_2008
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/estados_financieros_banco/estado_resultados_2008.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060202 — Estados financieros por banco (estado_resultados_2008)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060202
+  x-udape-filas: 1680
+  x-udape-sha256: 160bfaaecdfc9409702f9b5ebb102312d159aae850670c2f20d3baa53fe7357d
+- name: c01060203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_bancarios/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060203 — Indicadores financieros bancarios
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060203
+  x-udape-filas: 1713
+  x-udape-sha256: 9661e662f0a3536d187c1f92af78714a653f0b1994c477ff72c63513963e05b8
+- name: c01060204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_banco/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060204 — Indicadores financieros por banco
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060204
+  x-udape-filas: 16477
+  x-udape-sha256: a394f37ca72f9abfeecf99fefcc037bc341d4e3ef4453dceea4ee1536d986fb6
+- name: c01060205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cartera_sistema_bancario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060205 — Cartera del sistema bancario
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060205
+  x-udape-filas: 225
+  x-udape-sha256: c7b5a71111a1f971688ad596cb5921f619a06f085af5c1731f94349455086283
+- name: c01060206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/obligaciones_sistema_bancario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060206 — Obligaciones del sistema bancario
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060206
+  x-udape-filas: 416
+  x-udape-sha256: 26e2a4f98c9fb00eca8e2f630d38e0a256176b706ab97af6c27e10ff00094150
+- name: c01060207_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060207 — Bancos múltiples - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060207
+  x-udape-filas: 567
+  x-udape-sha256: 582d955a3acb60423b9ec561b944f174ac410f56f3c5a415ef39efbde0a57c11
+- name: c01060207_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060207 — Bancos múltiples - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060207
+  x-udape-filas: 186
+  x-udape-sha256: 699bfb58054dacf16f57f4224035337eba5bdfcd22d15223bf1e2986a6c6a07e
+- name: c01060207_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060207 — Bancos múltiples - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060207
+  x-udape-filas: 264
+  x-udape-sha256: 14acebee9cd337eac5c405c8084308b08ee14add019d8a79eeb860589f678b3b
+- name: c01060208
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_indicadores_financieros/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060208 — Bancos múltiples - indicadores financieros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060208
+  x-udape-filas: 1044
+  x-udape-sha256: a1dc314e115ed820ffea3e2750f086c3c0898489da3b06f9c0872ac3f48f8083
+- name: c01060209_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros_banco/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060209 — Bancos múltiples - estados financieros por banco (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060209
+  x-udape-filas: 6808
+  x-udape-sha256: 3bc26c0382e7242269aafc0f3d2836ba5bf9c7f690305a2c58f1736e652f4ac1
+- name: c01060209_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros_banco/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060209 — Bancos múltiples - estados financieros por banco (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060209
+  x-udape-filas: 2526
+  x-udape-sha256: f27c682491c8a3764974263d1963270f3d39573fc3955ef32ee3470a4fee0872
+- name: c01060209_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_estados_financieros_banco/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060209 — Bancos múltiples - estados financieros por banco (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: banco
+      type: string
+      description: Desglose por `banco`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - banco
+  x-udape-codigo: c01060209
+  x-udape-filas: 3677
+  x-udape-sha256: 18998d72b5586eb7965ced82b5455135f15b14011063ae2ccccce01b3ef5ddf4
+- name: c01060210
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_multiples_indicadores_financieros_banco/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060210 — Bancos múltiples - indicadores financieros por banco
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060210
+  x-udape-filas: 14733
+  x-udape-sha256: bd5509756b4993e31d5b1d31ff703cbf812040a7757890e24e7ae8448a093a38
+- name: c01060211_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_estados_financieros/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060211 — Bancos pyme - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060211
+  x-udape-filas: 420
+  x-udape-sha256: 718a5ff29444f7894f55bcc58f1efe722a28831408503ae11c437c91c84eade1
+- name: c01060211_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_estados_financieros/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060211 — Bancos pyme - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060211
+  x-udape-filas: 64
+  x-udape-sha256: fccf1412668a67d6c704af02aedbb7a6627f75a4e21685aa1d8f8e05c23aa1b1
+- name: c01060211_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_estados_financieros/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060211 — Bancos pyme - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060211
+  x-udape-filas: 257
+  x-udape-sha256: f6b21de6cde8310f6bdf54c6c1df678ccc7272bb144d4702543d31218c6a05b0
+- name: c01060212
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancos_pyme_indicadores_financieros/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060212 — Bancos pyme - indicadores financieros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060212
+  x-udape-filas: 1055
+  x-udape-sha256: aaf8db86c8db0f64ded470e15843e9ec4d889ee925ebf18c4722d852728cfda5
+- name: c01060301_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_financieros_privados_estados_financieros/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060301 — Fondos financieros privados - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060301
+  x-udape-filas: 825
+  x-udape-sha256: 46c6dd76de8df5693756a4d7f5d724b4c4a8a791ec9415ed0e6dc8ea577e55e9
+- name: c01060301_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_financieros_privados_estados_financieros/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060301 — Fondos financieros privados - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060301
+  x-udape-filas: 93
+  x-udape-sha256: f8c04d88e9ec59072e1389e35fa32a48589be4183420b131318b7395500a5df8
+- name: c01060301_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_financieros_privados_estados_financieros/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060301 — Fondos financieros privados - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060301
+  x-udape-filas: 399
+  x-udape-sha256: cbb581ef9dfb9ee7b8e34d5b0af25a6d6a43a368773bff86d515a72e9170cbb6
+- name: c01060302_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_usd/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060302 — Mutuales de ahorro y préstamo - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060302
+  x-udape-filas: 874
+  x-udape-sha256: 49f29a15187828596353706ba87c92e8113f12460a0da74c9937ace776a5d907
+- name: c01060302_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_usd/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060302 — Mutuales de ahorro y préstamo - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060302
+  x-udape-filas: 142
+  x-udape-sha256: 3f67bb20d7d11a8b010e7fca0d93804e2b0e0f85ec18382a4bae5a117ee28525
+- name: c01060302_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_usd/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060302 — Mutuales de ahorro y préstamo - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060302
+  x-udape-filas: 441
+  x-udape-sha256: cc4a886092ed3d50fa3d5a34168ae651d5f2b07cc373c851129ab7877244a880
+- name: c01060303_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__miles_usd/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060303 — Cooperativas de ahorro y crédito - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060303
+  x-udape-filas: 840
+  x-udape-sha256: 5eb086a58fbef0be8baf54eb61d8f8c4cf1f8271d7036d2a41017fbb931c73cc
+- name: c01060303_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__miles_usd/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060303 — Cooperativas de ahorro y crédito - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060303
+  x-udape-filas: 41
+  x-udape-sha256: 849440cf4845c5784a387cc1b836f39cbd672532ced8fb4e74aa911d243a775b
+- name: c01060303_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__miles_usd/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060303 — Cooperativas de ahorro y crédito - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060303
+  x-udape-filas: 434
+  x-udape-sha256: 45273ff4d044cbe42cf7fe83182f0c48b40f59648e1e5bb1f49012e2cfec8455
+- name: c01060304
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_fondos_financieros_privados/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060304 — Indicadores financieros - fondos financieros privados
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en número de días y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060304
+  x-udape-filas: 1381
+  x-udape-sha256: 7f4a67c8e5a1f7674594ace19d50e1d19b0749e81b5ddf2d377cf9f9faebd827
+- name: c01060305
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_mutuales_ahorro_prestamo__numero_dias_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060305 — Indicadores financieros - mutuales de ahorro y préstamo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en número de días y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060305
+  x-udape-filas: 1385
+  x-udape-sha256: 70394df0cb5373a7cc9334800534e63bc822c9c28af032c9e622f5a1769e91c9
+- name: c01060306_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_bs/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060306 — Mutuales de ahorro y préstamo - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060306
+  x-udape-filas: 47
+  x-udape-sha256: 7256c9215dec157b90c7f7345458aaaeb2d1c8ef3ef2dea4adc0dfe6c281bdfd
+- name: c01060306_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_bs/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060306 — Mutuales de ahorro y préstamo - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060306
+  x-udape-filas: 6
+  x-udape-sha256: 877562e8389b2fc3967aa036ec8631c2c1d458370f67ed94e7ce369363ebaced
+- name: c01060306_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/mutuales_ahorro_prestamo_estados_financieros__miles_bs/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060306 — Mutuales de ahorro y préstamo - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060306
+  x-udape-filas: 26
+  x-udape-sha256: b2f61599296a17aadf2ec45e569d32314f56f93ed343bb3f99fb7121f2f3d0f2
+- name: c01060307
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/indicadores_financieros_mutuales_ahorro_prestamo__pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060307 — Indicadores financieros - mutuales de ahorro y préstamo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060307
+  x-udape-filas: 86
+  x-udape-sha256: 9bee3f6b3ef3875288ad5012ded3c99c3614f58a7f74388130a7eb3f0952ee6d
+- name: c01060308_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_estados_financieros/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060308 — Entidades financieras de vivienda - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060308
+  x-udape-filas: 363
+  x-udape-sha256: 36eca5efc3d7d4cc20bd27b32a69d2975292ff1ee0132fbe95187bca9a45228d
+- name: c01060308_fuera_de_balance
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_estados_financieros/fuera_de_balance.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060308 — Entidades financieras de vivienda - estados financieros (fuera_de_balance)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060308
+  x-udape-filas: 46
+  x-udape-sha256: 0b7e05a295c6d3e675bdbbe19dc8415206759335d2014fff2f808473abfa36bf
+- name: c01060308_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_estados_financieros/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060308 — Entidades financieras de vivienda - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060308
+  x-udape-filas: 253
+  x-udape-sha256: e9d9f4d64e1f184a903ccc00f757a32f88dabd744950618d0596c2e1e0d7fb75
+- name: c01060309
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/entidades_financieras_vivienda_indicadores_financieros/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060309 — Entidades financieras de vivienda - indicadores financieros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060309
+  x-udape-filas: 957
+  x-udape-sha256: ff935b1949e4ae03c2f2e7065caa0aa54d997ffb114de091efadd350b04822fe
+- name: c01060310_situacion_patrimonial_2014_2020
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/situacion_patrimonial_2014_2020.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060310 — Cooperativas de ahorro y crédito - estados financieros (situacion_patrimonial_2014_2020)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060310
+  x-udape-filas: 272
+  x-udape-sha256: 870f7c2de7a81b6d6d6d9c79880898e1d60ecf6174ed097968a4ad7b7c197e50
+- name: c01060310_fuera_de_balance_2014_2020
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/fuera_de_balance_2014_2020.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060310 — Cooperativas de ahorro y crédito - estados financieros (fuera_de_balance_2014_2020)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060310
+  x-udape-filas: 14
+  x-udape-sha256: 0d06b20ed220dfe9c1b5bd77344c5391d4f055afe6ab3599c7027a0b3e3f589f
+- name: c01060310_estado_resultados_2014_2020
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/estado_resultados_2014_2020.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060310 — Cooperativas de ahorro y crédito - estados financieros (estado_resultados_2014_2020)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060310
+  x-udape-filas: 175
+  x-udape-sha256: f96ff93e109e4e30afb8e8ec2667317156acc9744f4af4ff11abdf1b225c2c0f
+- name: c01060310_situacion_patrimonial_2021
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/situacion_patrimonial_2021.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060310 — Cooperativas de ahorro y crédito - estados financieros (situacion_patrimonial_2021)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060310
+  x-udape-filas: 190
+  x-udape-sha256: ee2c913e085f875de7f1a53513e7ee628b824c00d2cd7296cbe06300930a0c2e
+- name: c01060310_fuera_de_balance_2021
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/fuera_de_balance_2021.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060310 — Cooperativas de ahorro y crédito - estados financieros (fuera_de_balance_2021)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060310
+  x-udape-filas: 10
+  x-udape-sha256: 34b403502b7ce563c880eac6b660ca5aec7ebec7955d227ecfd0e0924e4a2103
+- name: c01060310_estado_resultados_2021
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_estados_financieros__bs/estado_resultados_2021.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060310 — Cooperativas de ahorro y crédito - estados financieros (estado_resultados_2021)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060310
+  x-udape-filas: 115
+  x-udape-sha256: 63eab4ba422f7aa100b78f9490d2d145d0cab21d1ca447ff6d7bf1a7cd8b72fd
+- name: c01060311
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/cooperativas_ahorro_credito_indicadores_financieros/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060311 — Cooperativas de ahorro y crédito - indicadores financieros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060311
+  x-udape-filas: 1044
+  x-udape-sha256: 56cf17f5418b161d0895aea92a8d2c7385e936359f7330415c297eee17f0724e
+- name: c01060401_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2000_2013/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060401 — Instituciones financieras de desarrollo (ifds) autoreguladas - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+  x-udape-codigo: c01060401
+  x-udape-filas: 860
+  x-udape-sha256: 4c9eb35bb78ad859d05632d46128c57ecee95e431be7e4514cf34056959754ac
+- name: c01060401_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2000_2013/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060401 — Instituciones financieras de desarrollo (ifds) autoreguladas - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+  x-udape-codigo: c01060401
+  x-udape-filas: 673
+  x-udape-sha256: f5a2903d96730efc9a652bfed2ea602c6e1f717cc5b7c2ce1c1733f8a239789f
+- name: c01060402_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2008_2013/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060402 — Instituciones financieras de desarrollo (ifds) autoreguladas - estados financieros por IFD
+    (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: ifd
+      type: string
+      description: Desglose por `ifd`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - ifd
+  x-udape-codigo: c01060402
+  x-udape-filas: 2410
+  x-udape-sha256: 5188e7537601fae8e40da23219afd70320bf9237e5fbfe91d3c8c8189d60b778
+- name: c01060402_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_estados__usd__2008_2013/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060402 — Instituciones financieras de desarrollo (ifds) autoreguladas - estados financieros por IFD
+    (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: ifd
+      type: string
+      description: Desglose por `ifd`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - ifd
+  x-udape-codigo: c01060402
+  x-udape-filas: 1930
+  x-udape-sha256: 10cb709937d568dd5060317ffc4da7407eece35e3230b1867a3d3c5163467612
+- name: c01060403
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifd_autoreguladas_indicadores/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060403 — Instituciones financieras de desarrollo (IFD) autoreguladas - indicadores financieros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060403
+  x-udape-filas: 675
+  x-udape-sha256: 2e7c6b4dbc3c2a432d757bf512dc0b101ad0697dd24bdd8bbc9e934a19ba06f2
+- name: c01060404
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifds_autoreguladas_tasas_interes/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060404 — Instituciones financieras de desarrollo (ifds) autoreguladas - tasas de interés anuales activas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060404
+  x-udape-filas: 823
+  x-udape-sha256: f2842befdc12a55516010f4dfb4c0f3337d16a3f01c77e63751d4b66b7fe9062
+- name: c01060405_situacion_patrimonial
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/situacion_patrimonial.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060405 — Instituciones financieras de desarrollo - estados financieros (situacion_patrimonial)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060405
+  x-udape-filas: 360
+  x-udape-sha256: 5056d7e3c02b5af4a7bf9930db0606dd1375f329d2e44928e52ee01aac9d92d7
+- name: c01060405_estado_resultados
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/estado_resultados.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060405 — Instituciones financieras de desarrollo - estados financieros (estado_resultados)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01060405
+  x-udape-filas: 264
+  x-udape-sha256: 773d829357031cf21f19eac69b692d531e5ca71ee2f0602b58ec2e1431a4450a
+- name: c01060406
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/instituciones_financieras_desarrollo_indicadores_financieros/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060406 — Instituciones financieras de desarrollo - indicadores financieros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060406
+  x-udape-filas: 956
+  x-udape-sha256: 826b6c3ea14c3c602bf91361de4e78c3df9e13e09cec0ba51d948a601efc59fd
+- name: c01060501
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/vivienda_interes_social_cartera_renegociados_nuevos_totales__millones_bs/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060501 — Vivienda de interés social cartera renegociados, nuevos y totales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060501
+  x-udape-filas: 216
+  x-udape-sha256: 56fbdc1719819be05e5ebe816aa78a02c6dad64db4138cf2b539129ccedf917a
+- name: c01060502
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/vivienda_interes_social_cartera_renegociados_nuevos_totales__numero_operaciones/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060502 — Vivienda de interés social cartera renegociados, nuevos y totales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de operaciones). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060502
+  x-udape-filas: 216
+  x-udape-sha256: 813782204222c29c62ecfcb1d0c364c374eebe140f7ffb140a4316542d6b1112
+- name: c01060601
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/sector_productivo_cartera_creditos_sectores_economicos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060601 — Sector productivo - cartera de créditos por sectores económicos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: sector
+      type: string
+      description: Sector de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060601
+  x-udape-filas: 231
+  x-udape-sha256: 075deef93b7e66b94dd38946d0251a2954042b8557ad872cf3b4365a80ef45a7
+- name: c01060701
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_puntos_atencion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060701 — Bancarización e inclusión financiera - evolución de puntos de atención financiera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número por área urbana y rural). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060701
+  x-udape-filas: 133
+  x-udape-sha256: 732e2e316824d22e0c874e27358451375b51b097fbf37b405bb1be324f15fddd
+- name: c01060702
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_numero_puntos_atencion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060702 — Bancarización e inclusión financiera - evolución de número de puntos de atención financiera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en número por tipo de PAF). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060702
+  x-udape-filas: 57
+  x-udape-sha256: f78786f60cc6612c07d90c523088b1689d2052aebade2abf1b5495529e422f4d
+- name: c01060703
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_profundizacion_financiera_cartera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060703 — Bancarización e inclusión financiera - profundización financiera de la cartera de créditos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en millones de bolivianos y en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01060703
+  x-udape-filas: 63
+  x-udape-sha256: 4f2a5f3cbe1927745dcdcb7f5eef717f2de62610f6552e2c704778ba99f897bb
+- name: c01060704
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_profundizacion_financiera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060704 — Bancarización e inclusión financiera - profundización financiera de los depósitos del público
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en millones de bolivianos y en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01060704
+  x-udape-filas: 63
+  x-udape-sha256: 51586349e86fd37cbcee6236938ca9d41aa978f09fe2100c798cb9915ff98ad8
+- name: c01060801
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/total_montos_negociados_bolsa/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060801 — Total montos negociados en bolsa
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: instrumento
+      type: string
+      description: Instrumento de la fila.
+    - name: instrumento_ruta
+      type: string
+      description: Ruta completa de `instrumento` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060801
+  x-udape-filas: 680
+  x-udape-sha256: 8b4963d39be95875a586d57925220e956bd18cf02cfd42b7a035ff2100fc3e80
+- name: c01060802
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/montos_negociados_bolsa_compraventa/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060802 — Montos negociados en bolsa - compraventa
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: instrumento
+      type: string
+      description: Instrumento de la fila.
+    - name: instrumento_ruta
+      type: string
+      description: Ruta completa de `instrumento` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en dólares). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060802
+  x-udape-filas: 612
+  x-udape-sha256: 2c02dfa25bc3d6642a728dbd46dfb568ddae163d533bb485f7258627ed91e0ec
+- name: c01060803
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/montos_negociados_bolsa_reporto/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060803 — Montos negociados en bolsa - reporto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: instrumento
+      type: string
+      description: Instrumento de la fila.
+    - name: instrumento_ruta
+      type: string
+      description: Ruta completa de `instrumento` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en dólares). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060803
+  x-udape-filas: 454
+  x-udape-sha256: e84f536ae26a59db8451e953a0406deff1599156f40f998c39be7f97a57bcc4c
+- name: c01060804
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_inversion_abiertos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060804 — Fondos de inversión abiertos
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en número de SAFI, de participantes y monto de cartera). Nulo si la fuente no
+        da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060804
+  x-udape-filas: 2795
+  x-udape-sha256: 8464e0deccf881eccb758c7d13a0ef3c3e37a774fb256893678207aa6ad73c20
+- name: c01060805
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/fondos_inversion_cerrados/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060805 — Fondos de inversión cerrados
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en número de SAFI, de participantes y monto de cartera). Nulo si la fuente no
+        da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060805
+  x-udape-filas: 1711
+  x-udape-sha256: e961c6253fefce24faa9bd0a1c80ae915c3691b44faefef573699e8f154c2419
+- name: c01060806
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/tasas_rendimiento_fondos_inversion_abiertos_promedio_ponderadas_dias/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060806 — Tasas de rendimiento de fondos de inversión abiertos promedio ponderadas por días
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+  x-udape-codigo: c01060806
+  x-udape-filas: 2986
+  x-udape-sha256: 1b3c6ac73ae072f83a4e4ccd58902d1bb384cd137b396715f245ef6661ec335f
+- name: c01060807
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/tasas_rendimiento_fondos_inversion_cerrados_promedio_ponderadas_dias/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060807 — Tasas de rendimiento de fondos de inversión cerrados promedio ponderadas por días
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: oculta_en_fuente
+      type: boolean
+      description: Verdadero si la fila existe en el archivo pero la web no la muestra; compruébela antes de sumarla.
+  x-udape-codigo: c01060807
+  x-udape-filas: 1778
+  x-udape-sha256: b7a10214fc1a52cc04ecb62012cd779af9096c89b79ac075a15501a2bef7d7c4
+- name: c01060901
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060901 — Número de aportantes a la seguridad social de largo plazo por mes
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060901
+  x-udape-filas: 3504
+  x-udape-sha256: 77f46e4878257f5886a52438fc88228ba44151fe4859132005ad809dcd0deffd
+- name: c01060902
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_asegurados_registrados_seguridad_social_largo_plazo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060902 — Número de asegurados registrados en la seguridad social de largo plazo por departamento según
+    dependencia
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060902
+  x-udape-filas: 1971
+  x-udape-sha256: 9a5a51286ea258e86a6004f2682cb6422f60d386c01ca1406c79dd20d2516be9
+- name: c01060903
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes_dependencia/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060903 — Número de aportantes a la seguridad social de largo plazo por mes y dependencia
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01060903
+  x-udape-filas: 3168
+  x-udape-sha256: fc48a5ef0f40fb1360e7c2b4d4178318f90f354f54581e0d048e2fb3874e0321
+- name: c01060904
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_empleadores_registrados_gestora_publica_seguridad_social_largo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060904 — Número de empleadores registrados en la gestora pública de la seguridad social de largo plazo
+    por departamento y por sectores
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060904
+  x-udape-filas: 1134
+  x-udape-sha256: e0fcb636c6af9ef68651e6a0e031fdfa3d8a6945a06c6a285afb4ac9a027a978
+- name: c01060905
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/recaudaciones_afp_futuro_bolivia_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060905 — Recaudaciones AFP futuro de Bolivia por departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060905
+  x-udape-filas: 3114
+  x-udape-sha256: fe1425ed24064dc47e075f5c153d8c8e91779542c2e238fec501dc433125d59f
+- name: c01060906
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/recaudaciones_afp_prevision_bbva_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060906 — Recaudaciones AFP previsión BBVA por departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060906
+  x-udape-filas: 3114
+  x-udape-sha256: 3c1af5dd3fe4d96cc722a9b383e646d8681c2f194872a95fd3f3f4682bd1938b
+- name: c01060907
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/total_recaudaciones_gestora_publica_seguridad_social_largo_plazo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060907 — Total recaudaciones de la gestora pública de la seguridad social de largo plazo por departamento
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060907
+  x-udape-filas: 3850
+  x-udape-sha256: 5318db80752514c48cecd5d09f6f235f1d1620e7b881c1ff4ee6339bb9e3b31c
+- name: c01060908
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/distribucion_recaudaciones_sip_gestora_publica_seguridad_social_largo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060908 — Distribución de las recaudaciones del SIP gestora pública de la seguridad social de largo plazo
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060908
+  x-udape-filas: 3744
+  x-udape-sha256: c4555eca8f67ef198f01385c8e0bd04ab6649b2aa95e0220ba3300180afb6b72
+- name: c01060909
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentas_pagadas_afp_riesgo_profesional_sistema_reparto/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060909 — Rentas pagadas por las administradoras de fondos de pensiones por riesgo profesional del sistema
+    de reparto
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060909
+  x-udape-filas: 2448
+  x-udape-sha256: d31a70762c6a0c1c44bcbcc921236bf66cc75032d365f634f841ee78d2197fc6
+- name: c01060910
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_profesional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060910 — Número de casos e importe de pensiones por muerte e invalidez, por riesgo profesional, del
+    SIP
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060910
+  x-udape-filas: 8316
+  x-udape-sha256: 6ab26861b99d047316ee1da3abf978e5fb319b7dc53ff71e1aca646e9a0156c4
+- name: c01060911
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_comun_sip/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060911 — Número de casos e importe de pensiones por muerte e invalidez, de riesgo común, del SIP
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060911
+  x-udape-filas: 8316
+  x-udape-sha256: 655720d6e130c47e40f0d1cdeca7897c35ffae31dbc38ac7b6aa0749cff6680b
+- name: c01060912
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_casos_pension_promedio_jubilacion_sip/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060912 — Número de casos y pensión promedio de jubilación del SIP
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01060912
+  x-udape-filas: 3125
+  x-udape-sha256: 0d8b6de9461c659a14332e264eead4f78ba7421badc485741c826707d6204efc
+- name: c01060913
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/inversiones_valor_fondos_sip_tipo_instrumento_afp_futuro_bolivia/inversiones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060913 — Inversiones y valor de los fondos del SIP por tipo de instrumento AFP futuro de Bolivia
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: medida
+      type: string
+      description: Desglose por `medida`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - instrumento
+    - medida
+  x-udape-codigo: c01060913
+  x-udape-filas: 4247
+  x-udape-sha256: 774a8985ca303fd07b0b4c625aa4cddb40c96973ed37bd3f37f12b98199d0462
+- name: c01060914
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/inversiones_valor_fondos_sip_tipo_instrumento_afp_prevision_bbva/inversiones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060914 — Inversiones y valor de los fondos del SIP por tipo de instrumento AFP previsión BBVA
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: medida
+      type: string
+      description: Desglose por `medida`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - instrumento
+    - medida
+  x-udape-codigo: c01060914
+  x-udape-filas: 4351
+  x-udape-sha256: d2ddd9534d07373c1b0898d4a35c1c38dfddb02c93a3f35098183851a54ab22d
+- name: c01060915
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/inversiones_valor_fondos_sip_gestora_publica_seguridad_social_largo/inversiones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01060915 — Inversiones y valor de los fondos del SIP gestora pública de la seguridad social de largo plazo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: medida
+      type: string
+      description: Desglose por `medida`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - instrumento
+    - medida
+  x-udape-codigo: c01060915
+  x-udape-filas: 4630
+  x-udape-sha256: 6916529401e0f50e9205e23f6e55c50cc812835ad02a62e8ef05574de92f9a77
+- name: c01061001
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentistas_invalidez_vejez_muerte/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061001 — Rentistas por invalidez, vejez y muerte
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01061001
+  x-udape-filas: 2088
+  x-udape-sha256: 9ec01d461d86059d499b7c7826df77d27c0ae192dafd5411940177e0f5386061
+- name: c01061002
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentistas_riesgos_profesionales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061002 — Rentistas por riesgos profesionales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01061002
+  x-udape-filas: 2088
+  x-udape-sha256: 4fa69244fa8fb03da039ec206804816c75d149f5ec66128f48be0a57fcef9e5c
+- name: c01061003
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_rentas_invalidez_vejez_muerte/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061003 — Valor mensual de las rentas invalidez, vejez y muerte
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061003
+  x-udape-filas: 2088
+  x-udape-sha256: 44fb8a140b687b782421da5e9eb6ea88278f37aabb205e5ffdb0bac08c3b5d72
+- name: c01061004
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_rentas_riesgos_profesionales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061004 — Valor mensual de las rentas - riesgos profesionales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061004
+  x-udape-filas: 2088
+  x-udape-sha256: b46f48de3dd6e77cae98721f131d7d1ff58ced600ba8c6e82d1f01756278d219
+- name: c01061005
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentas_promedio_mensuales_invalidez_vejez_muerte/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061005 — Rentas promedio mensuales - invalidez, vejez y muerte
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061005
+  x-udape-filas: 2088
+  x-udape-sha256: 6e067199e39b0f8ac8de63c302785f49b315dff72c7599d55b9ff74273251228
+- name: c01061006
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/rentas_promedio_mensuales_riesgos_profesionales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061006 — Rentas promedio mensuales - riesgos profesionales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061006
+  x-udape-filas: 2088
+  x-udape-sha256: 6d663cc7a247974e372d91a31718d7243c8c396e516a392ddb978dd81199f3bd
+- name: c01061007
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_compensacion_cotizaciones_emitidas_modalidad_mes_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061007 — Número de compensación de cotizaciones emitidas por modalidad, mes y tipo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061007
+  x-udape-filas: 2799
+  x-udape-sha256: bdc028991e3fcb7f86744c5df8b24e9ca438a08a129257b244342986fd2bdbf4
+- name: c01061008
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_compensacion_cotizaciones_emitidas_modalidad_mes_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061008 — Valor mensual de compensación de cotizaciones emitidas por modalidad, mes y tipo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061008
+  x-udape-filas: 2788
+  x-udape-sha256: 8a674e0855bbb1993a541ab3ff515bed0c42e42e28e48ab19a79ae5edf1eb85e
+- name: c01061009
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_compensacion_cotizaciones_pagadas_modalidad_mes_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061009 — Número de compensación de cotizaciones pagadas por modalidad, mes y tipo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01061009
+  x-udape-filas: 1973
+  x-udape-sha256: 091dc54e950e659a2efa9298c1b8c6a89f48f54f549e01d06262ee255abe995a
+- name: c01061010
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/valor_mensual_compensacion_cotizaciones_pagadas_modalidad_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061010 — Valor mensual de compensación de cotizaciones pagadas por modalidad y tipo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01061010
+  x-udape-filas: 2138
+  x-udape-sha256: 51c9b4dd348cf4f4d1b53f7d055007f02c191c2ff52ee8010e7322ab9f834fac
+- name: c01061011
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/numero_compensacion_cotizaciones_pagadas_sexo_rangos_edad_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061011 — Número de compensación de cotizaciones pagadas por sexo,por rangos de edad y tipo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01061011
+  x-udape-filas: 1299
+  x-udape-sha256: 693be4cfca226fc2d164170ee449585f3b40352526759ce9e5309a9cb727cf33
+- name: c01061101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/seguros_produccion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061101 — Seguros - producción
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ramo
+      type: string
+      description: Ramo de la fila.
+    - name: ramo_ruta
+      type: string
+      description: Ruta completa de `ramo` con los grupos que la contienen, separados por ' > '. Identifica la categoría
+        sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01061101
+  x-udape-filas: 1072
+  x-udape-sha256: f3f81ba6c91846558dfea71341ceaf6472b4cf02561ce30144afec2a0b501e87
+- name: c01061102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/financiero/seguros_siniestros/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01061102 — Seguros - siniestros
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ramo
+      type: string
+      description: Ramo de la fila.
+    - name: ramo_ruta
+      type: string
+      description: Ruta completa de `ramo` con los grupos que la contienen, separados por ' > '. Identifica la categoría
+        sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01061102
+  x-udape-filas: 1115
+  x-udape-sha256: e02efe81658045493f7fc2e5eaec99f570a3b893def6dc3b6fae54572fc7d703

@@ -1,0 +1,1898 @@
+profile: data-package
+name: social_empleo_y_salarios
+title: 'UDAPE — Área Social: Empleo y Salarios'
+resources:
+- name: c03020101_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad/anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020101 — Población estimada de 10 años o más por área geográfica según condición de actividad y sexo
+    (anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sexo
+      type: string
+      description: Desglose de la partida por `sexo`. Sus valores se listan debajo.
+    - name: area
+      type: string
+      description: Desglose por `area`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - sexo
+    - area
+  x-udape-codigo: c03020101
+  x-udape-filas: 1683
+  x-udape-sha256: e8d49bed6067ca6d027efab8ba1c8f97f183635efaae065b0ce66ac7388f21af
+- name: c03020101_trimestral
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad/trimestral.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020101 — Población estimada de 10 años o más por área geográfica según condición de actividad y sexo
+    (trimestral)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sexo
+      type: string
+      description: Desglose de la partida por `sexo`. Sus valores se listan debajo.
+    - name: trimestre
+      type: integer
+      description: Trimestre del año (1 a 4).
+    - name: area
+      type: string
+      description: Desglose por `area`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - trimestre
+    - variable
+    - sexo
+    - area
+  x-udape-codigo: c03020101
+  x-udape-filas: 3762
+  x-udape-sha256: 851aa30e4d4edd4046caac4e4118cad0023e713fada016f2beebcc9d6de6e5fa
+- name: c03020102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/indicadores_empleo_poblacion_10_anos_o_mas_area_geografica_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020102 — Indicadores de empleo de la población de 10 años o más, por área geográfica según sexo
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020102
+  x-udape-filas: 3591
+  x-udape-sha256: 6a435a31271b46158f997cd4aea798c836e20e3e24ef9191c6a70624ebbfa2d5
+- name: c03020103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/indicadores_empleo_poblacion_10_anos_o_mas_area_geografica_condicion/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020103 — Indicadores de empleo de la población de 10 años o más, por área geográfica según condición
+    étnico lingüística
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020103
+  x-udape-filas: 3465
+  x-udape-sha256: e513023b9ad1a3dfe01856c79c17671c72f856066cc9dd8995a32e67a98a2f74
+- name: c03020104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_area_geografica_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020104 — Población ocupada de 10 años o más, por área geográfica según actividad económica y sexo
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: actividad_economica
+      type: string
+      description: Actividad economica de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020104
+  x-udape-filas: 5535
+  x-udape-sha256: 02b815e16f401e76a494d6569cf6168ee3d9609b892516ad084acd92098e6f7e
+- name: c03020105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_area_geografica_grupo_ocupacional_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020105 — Población ocupada de 10 años o más por área geográfica, según grupo ocupacional y sexo
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020105
+  x-udape-filas: 5535
+  x-udape-sha256: e8fb54be9063a3d83ce661b4359383ab8f897de13aa033f88e4173a3f8185ae8
+- name: c03020106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_area_geografica_categoria_ocupacional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020106 — Población ocupada de 10 años o más, por área geográfica según categoría ocupacional y sexo
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020106
+  x-udape-filas: 3330
+  x-udape-sha256: 64afb82f8eac3b9181972096bf09b2fb6a7d029a96828ceac55f0428c116b01b
+- name: c03020107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_area_geografica_sexo_tipo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020107 — Población ocupada de 10 años o más, por área geográfica según sexo y tipo de administración
+    de la unidad económica
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: sector
+      type: string
+      description: Sector de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020107
+  x-udape-filas: 1539
+  x-udape-sha256: fa45ba1783ce755efffb176f0a0e88b27b5824d63f833e86a1b90987854f537f
+- name: c03020108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_urbana_10_anos_mas_sexo_condicion_empleo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020108 — Población ocupada urbana de 10 años y más, según sexo y condición de empleo
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: indicador
+      type: string
+      description: Indicador de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020108
+  x-udape-filas: 1332
+  x-udape-sha256: 2aad25f3be8bee829f5938dce99d78a6b0ddc324bc9ce2eb9b6e2101c74ba5f7
+- name: c03020109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/indicadores_empleo_poblacion_10_anos_o_mas_sexo_ciudades_capitales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020109 — Indicadores de empleo de la población de 10 años o más, según sexo en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: indicador
+      type: string
+      description: Indicador de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020109
+  x-udape-filas: 1200
+  x-udape-sha256: 75e588308ace77318a5da4f98e601769f40d3cde8df3458de908af41d34e2777
+- name: c03020110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_actividad_economica_ciudades_capitales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020110 — Población ocupada de 10 años o más por actividad económica en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: actividad_economica
+      type: string
+      description: Actividad economica de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020110
+  x-udape-filas: 692
+  x-udape-sha256: 86fac7c5b97e8af43a833878fb7c34d7e7a78960eb596df5d85c5de0bb3ae0d5
+- name: c03020111
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_sectores_mercado_trabajo_ciudades/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020111 — Población ocupada de 10 años o más, según sexo y sectores del mercado de trabajo en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020111
+  x-udape-filas: 1848
+  x-udape-sha256: cda515cdb7d68be0ac1be7537adfb0690c4b2f035921d92f9e1b0fd8efffed1d
+- name: c03020112
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_situacion_empleo_ciudades/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020112 — Población ocupada de 10 años o más, según sexo y situación en el empleo en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020112
+  x-udape-filas: 1536
+  x-udape-sha256: 69b6bc5ad03398338c18ebcdb5db7f67b3a7af5f4bed2b7f57927cc3887db070
+- name: c03020113
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_14_anos_o_mas_tipo_administracion_unidad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020113 — Población ocupada de 14 años o más, según tipo de administración de la unidad económica en
+    ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sector
+      type: string
+      description: Sector de la fila.
+    - name: sector_ruta
+      type: string
+      description: Ruta completa de `sector` con los grupos que la contienen, separados por ' > '. Identifica la
+        categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020113
+  x-udape-filas: 204
+  x-udape-sha256: 0def8db75f99c712b2f37eb0d0ea03ecc1a2f4c528d0dd9d576acc59489a0e95
+- name: c03020114
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/horas_promedio_trabajadas_semana_referencia_poblacion_ocupada_10_anos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020114 — Horas promedio trabajadas en la semana de referencia por la población ocupada de 10 años o
+    más, según sexo en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: number
+      description: Valor publicado (en horas a la semana). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020114
+  x-udape-filas: 192
+  x-udape-sha256: 96bcf184109e5220a313340805b1749800a71c65b7ac1a7164be1d4254ba30aa
+- name: c03020115
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_que_tiene_actividad_secundaria/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020115 — Población ocupada de 10 años o más, que tiene actividad secundaria, según situación en el empleo
+    de la actividad principal en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020115
+  x-udape-filas: 472
+  x-udape-sha256: a560b8f9b3dd51deaf26689df71655bd42006756d174dad6dbb2c35df1c5750c
+- name: c03020116
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/condicion_actividad_poblacion_10_anos_o_mas_sexo_trimestre_ciudades__miles_personas_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020116 — Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020116
+  x-udape-filas: 1830
+  x-udape-sha256: c022d9eb33a381b79354bb88f1a70de5522f00febccf91255d61ae52ed06e365
+- name: c03020117
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/condicion_actividad_poblacion_10_anos_o_mas_sexo_trimestre_ciudades__pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020117 — Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020117
+  x-udape-filas: 1200
+  x-udape-sha256: 7ece3220bb5b0650c3a4d71a9dff74ba4f5c1358ade6ce47574c85342c7e56ea
+- name: c03020118
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/condicion_actividad_poblacion_10_anos_o_mas_ciudades_eje_troncal/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020118 — Condición de actividad de la población de 10 años o más, según ciudades del eje troncal por
+    trimestre
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de personas). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020118
+  x-udape-filas: 1203
+  x-udape-sha256: 4e7243cb54188adc626538d8fbf8b267f7b5d15b06aa18897487c2ef45bcc914
+- name: c03020119
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_situacion_empleo_actividad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020119 — Población ocupada de 10 años o más, según sexo y situación en el empleo de su actividad principal
+    por trimestre en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020119
+  x-udape-filas: 960
+  x-udape-sha256: ff125b324c7983a05baed3cdd203ffa5f8bb325193c432af04a077e3fa5432bd
+- name: c03020120
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_rangos_edad_trimestre_ciudades/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020120 — Población ocupada de 10 años o más, según sexo y rangos de edad por trimestre en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020120
+  x-udape-filas: 1320
+  x-udape-sha256: c242e9bdd1831a470bf5b98865f556325016cf3372c80764f3ad905eb8fef49c
+- name: c03020121
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_condicion_analfabetismo_trimestre/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020121 — Población ocupada de 10 años o más, según sexo y condición de analfabetismo por trimestre en
+    ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020121
+  x-udape-filas: 450
+  x-udape-sha256: 7ee2bf79434df1df620461b652bca4ffe5388577495379f3aebd8769319a2001
+- name: c03020122
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_nivel_educacion_trimestre/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020122 — Población ocupada de 10 años o más, según sexo y nivel de educación por trimestre en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020122
+  x-udape-filas: 1200
+  x-udape-sha256: e8e5715dea3da9f45d0412704e918e0ad1f2996202391d508bb1ee33bb1407b1
+- name: c03020123
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_actividad_economica_actividad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020123 — Población ocupada de 10 años o más, según sexo y actividad económica en su actividad principal
+    por trimestre en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: actividad_economica
+      type: string
+      description: Actividad economica de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020123
+  x-udape-filas: 1650
+  x-udape-sha256: 8ca42aeb2d646e1ba218c1b50a3cb2c45e6142aab38130559a4576adebc022bb
+- name: c03020124
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_grupo_ocupacional_trimestre/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020124 — Población ocupada de 10 años o más, según sexo y grupo ocupacional por trimestre en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020124
+  x-udape-filas: 1800
+  x-udape-sha256: f2176d679cb0a492a04043885cb94e006002caddd90b525a38632c0db6118af1
+- name: c03020125
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_cesante_10_anos_o_mas_sexo_situacion_ultimo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020125 — Población desocupada cesante de 10 años o más, según sexo y situación del último empleo por
+    trimestre en ciudades capitales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020125
+  x-udape-filas: 240
+  x-udape-sha256: fbab7d2f90d5602a0a6340e2471328ffd332198f3820234cd9215f73d7d2a5f0
+- name: c03020126
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_10_anos_mas_sexo_rangos_edad_trimestre_ciudades/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020126 — Población desocupada de 10 años y más, según sexo y rangos de edad por trimestre en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020126
+  x-udape-filas: 1200
+  x-udape-sha256: 83afbe3d7bf65d054d14a3a891e9401d36000b9346bcabde491e1ddf04da3e0f
+- name: c03020127
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_10_anos_o_mas_sexo_condicion_analfabetismo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020127 — Población desocupada de 10 años o más, según sexo y condición de analfabetismo por trimestre
+    en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020127
+  x-udape-filas: 450
+  x-udape-sha256: 0a42ea2e4f1711f4d8e9b22a049e9d0fa6c8d31a6d026f2e31a5679d25706b5d
+- name: c03020128
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_10_anos_mas_sexo_nivel_educacion_trimestre/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020128 — Población desocupada de 10 años y más, según sexo y nivel de educación por trimestre en ciudades
+    capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020128
+  x-udape-filas: 1170
+  x-udape-sha256: b23e833458d897ff26962f2709eeb623942826f114d852c92bc6bbe1ade97b4a
+- name: c03020129
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_cesante_10_anos_mas_sexo_sector_economico_ultimo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020129 — Población desocupada cesante de 10 años y más, según sexo y sector económico del último empleo
+    por trimestre en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020129
+  x-udape-filas: 1650
+  x-udape-sha256: f17aef35d045d2226d04eafc192842ffab8770834c0ca8d3f5cb8d90f0abd2f5
+- name: c03020130
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_cesante_10_anos_mas_sexo_grupo_ocupacional_ultimo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020130 — Población desocupada cesante de 10 años y más, según sexo y grupo ocupacional del último empleo
+    por trimestre en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020130
+  x-udape-filas: 1800
+  x-udape-sha256: a89555545f350b98bcc9835b963f7c75be344114e49d4dcbc870b75758a8b39e
+- name: c03020131
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_desocupada_10_anos_o_mas_sexo_tiempo_busqueda_un_empleo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020131 — Población desocupada de 10 años o más, según sexo y tiempo de búsqueda de un empleo por trimestre
+    en ciudades capitales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020131
+  x-udape-filas: 1200
+  x-udape-sha256: 726804aaeffe5be5d23b2d2c20502e556a03750f508eb7e2c25337d3966f112e
+- name: c03020201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/salario_minimo_nacional_ano/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020201 — Salario mínimo nacional por año
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020201
+  x-udape-filas: 36
+  x-udape-sha256: 8bbf98938170d8629ed604b8ab92e951689c39e3ee15b79bcefc8127fe197d32
+- name: c03020202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/indice_salarios_medios_nominales_reales_trimestre/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020202 — Índice de salarios medios nominales y reales por trimestre
+  schema:
+    fields:
+    - name: serie
+      type: string
+      description: 'Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una
+        sola serie. serie 1: bloques de 1996-2023; serie 2: bloques de 2017-2025.'
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c03020202
+  x-udape-filas: 1110
+  x-udape-sha256: f9d3c1d7c8a90473fd30a6b8bc8aec7745b9e2da9627fb1dc7f5fb3f4e6fbc68
+- name: c03020203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/salario_remuneracion_media_nominal_sector_publico_grupo_institucional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020203 — Salario y remuneración media nominal del sector público según grupo institucional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020203
+  x-udape-filas: 2700
+  x-udape-sha256: 05d387593010704dc408d39b124e4dee028a5897eee330decc5998a56828d6e7
+- name: c03020204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/salario_remuneracion_media_nominal_sector_privado_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020204 — Salario y remuneración media nominal del sector privado según actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: actividad_economica
+      type: string
+      description: Actividad economica de la fila.
+    - name: actividad_economica_ruta
+      type: string
+      description: Ruta completa de `actividad_economica` con los grupos que la contienen, separados por ' > '.
+        Identifica la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020204
+  x-udape-filas: 8580
+  x-udape-sha256: 202ce95acefbd2305e905ebb193710cdad104dc485e496ca1172b58bc9ee2e5d
+- name: c03020205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/salario_remuneracion_media_real_sector_publico_grupo_institucional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020205 — Salario y remuneración media real del sector público según grupo institucional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020205
+  x-udape-filas: 2700
+  x-udape-sha256: 21d7f3559e2b8cd4a05d9725b364f8976b2b35c2732cbc99f7af14e0f9df493a
+- name: c03020206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/salario_remuneracion_media_real_sector_privado_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020206 — Salario y remuneración media real del sector privado según actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: actividad_economica
+      type: string
+      description: Actividad economica de la fila.
+    - name: actividad_economica_ruta
+      type: string
+      description: Ruta completa de `actividad_economica` con los grupos que la contienen, separados por ' > '.
+        Identifica la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: unidad
+      type: string
+      description: Unidad del valor de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020206
+  x-udape-filas: 8580
+  x-udape-sha256: 69b85dcc8e6611dc5354f7fed805f8fe95bbcde434b68f16e8724b5dd151a652
+- name: c03020207
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/indice_empleo_sector_publico_grupo_institucional/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020207 — Índice de empleo del sector público según grupo institucional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (base 1995). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020207
+  x-udape-filas: 1350
+  x-udape-sha256: 5d1062f0dd8e86b4864cc6afba634de80598385756b66611ba3292ef75f09fc2
+- name: c03020208
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/indice_empleo_sector_privado_rama_actividad/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020208 — Índice de empleo del sector privado según rama de actividad
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: actividad_economica
+      type: string
+      description: Actividad economica de la fila.
+    - name: actividad_economica_ruta
+      type: string
+      description: Ruta completa de `actividad_economica` con los grupos que la contienen, separados por ' > '.
+        Identifica la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (base 1995). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020208
+  x-udape-filas: 4290
+  x-udape-sha256: fc41b776f0eb0f89745b2c1ecb7f7a5796d6a94cf7ecb1e0ad484b75d7be8866
+- name: c03020301
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020301 — Número de nuevas empresas registradas según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+  x-udape-codigo: c03020301
+  x-udape-filas: 189
+  x-udape-sha256: 1045a5ee6a61b55a7b316b0771fac4e3a51dc711e046d1755db9bd8cef8fe164
+- name: c03020302
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_tipo_societario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020302 — Número de nuevas empresas registradas según tipo societario
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020302
+  x-udape-filas: 215
+  x-udape-sha256: 200e63f50c16a0dca42000922dbcd91f8c93474f49d37ca628a7e5e1316d9eb5
+- name: c03020303
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_actividad_economica/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020303 — Número de nuevas empresas registradas según actividad económica
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: rama_actividad
+      type: string
+      description: Rama actividad de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020303
+  x-udape-filas: 380
+  x-udape-sha256: 24fb0bf1745bc494f28d761235c345dabf575343ede420a35364a2c0b9cd16ad
+- name: c03020401
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/oferta_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020401 — Oferta laboral registrada en el ministerio de trabajo, empleo y previsión social, por sexo,
+    según departamento y trimestre
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020401
+  x-udape-filas: 2682
+  x-udape-sha256: 47a2138aad4a86ff9aa1084586aaff98ba9abb32dbb5ef5c27cdfae622949540
+- name: c03020402
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/oferta_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025_2/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020402 — Oferta laboral registrada en el ministerio de trabajo, empleo y previsión social, según sexo
+    y grupo ocupacional por trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020402
+  x-udape-filas: 2752
+  x-udape-sha256: 1535921f07de9832f9749007fdefd7152e356108b7844e6217e9f69746549d22
+- name: c03020403
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/oferta_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025_3/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020403 — Oferta laboral registrada en el ministerio de trabajo, empleo y previsión social, según sexo
+    y rango de edad por trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020403
+  x-udape-filas: 2760
+  x-udape-sha256: 977d9746df895904f494d39d54668f84a3dea1eafe2b36378ea55b0abde95ed5
+- name: c03020404
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/pretension_salarial_promedio_mensual_oferta_laboral_registrada/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020404 — Pretensión salarial (promedio mensual) de la oferta laboral registrada en el ministerio de
+    trabajo, empleo y previsión social, según sexo y grupo ocupacional por trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (pROMEDIO MENSUAL; En bolivianos corrientes). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020404
+  x-udape-filas: 2745
+  x-udape-sha256: aef67827bb39e4e5044916e3e9a7626f9591880e9a00cdab8779a7267dd5f22f
+- name: c03020405
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2008_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020405 — Demanda laboral registrada en el ministerio de trabajo, empleo y previsión social, según sexo
+    y departamento por trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020405
+  x-udape-filas: 3216
+  x-udape-sha256: 7833ad239833c680b1a4006afe72793c64d8985e2b0b8024071c9bf1d14541f6
+- name: c03020406
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020406 — Demanda laboral registrada en el ministerio de trabajo, empleo y previsión social, según sexo
+    y grupo ocupacional por trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020406
+  x-udape-filas: 734
+  x-udape-sha256: c05169481b36a6360980404a6fce369e7c149ff9dc98bceef90ddd6234d128ad
+- name: c03020407
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/salario_promedio_mensual_ofrecido_demanda_laboral_registrada/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020407 — Salario promedio mensual ofrecido por la demanda laboral registrada en el ministerio de trabajo,
+    empleo y previsión social, según sexo y grupo ocupacional por trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020407
+  x-udape-filas: 3668
+  x-udape-sha256: c5dcea577416437e52c9be941a25eec2a6f694e1a54aa44097d0ac90baa3d5ef
+- name: c03020408
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/numero_empresas_registradas_ministerio_trabajo_empleo_prevision_social/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020408 — Número de empresas registradas en el ministerio de trabajo, empleo y previsión social, por
+    actividad económica según año y departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020408
+  x-udape-filas: 2910
+  x-udape-sha256: c494fc2577402ff5cb5d1417b047446111c89e342b1c490cf9b4af28a055a1d9
+- name: c03020409
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/numero_accidentes_trabajo_reportados_ministerio_trabajo_empleo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020409 — Número de accidentes de trabajo reportados al ministerio de trabajo, empleo y previsión social,
+    por gestión y sexo según departamento y trimestre
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: trimestre
+      type: integer
+      description: 'Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: valor
+      type: integer
+      description: Valor publicado (número (según el título)). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020409
+  x-udape-filas: 2426
+  x-udape-sha256: 3667a144d8ee44b7712ea675182c5d7c6df1c60554e93af779a0785bb27d74f8
+- name: c03020501
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_5_17_anos_que_realizan_una_actividad_laboral_o_trabajo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020501 — Población de 5 a 17 años que realizan una actividad laboral o trabajo peligroso, prohibido
+    e insalubre, por año según área y sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020501
+  x-udape-filas: 72
+  x-udape-sha256: 58ed8f53051da2a8e6cca4ced236d7514cb0ebb770525fe08595a7602d5740cf
+- name: c03020502
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/condicion_actividad_poblacion_5_17_anos_ano_area_sexo/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020502 — Condición de actividad de la población de 5 a 17 años, por año y área según sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de personas). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020502
+  x-udape-filas: 126
+  x-udape-sha256: 63504bd82ab42778a9e770829f7d44ee661e13ec576628d8e2aec82f7587d979
+- name: c03020503
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_5_17_anos_que_trabaja_o_tiene_actividad_laboral_ano_area/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020503 — Población de 5 a 17 años que trabaja o tiene actividad laboral, por año y área según sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de personas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c03020503
+  x-udape-filas: 144
+  x-udape-sha256: ccbab533c2a6fafac69f1e9af2b6766bf563bb2dc1a973e52c9405ab1949cfd8
+- name: c03020504
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/social/empleo_y_salarios/poblacion_5_17_anos_que_estudia_trabaja_o_tiene_actividad_laboral_o/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c03020504 — Población de 5 a 17 años que estudia, trabaja o tiene actividad laboral o realiza tareas del
+    hogar, por año y área según sexo
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: area_geografica
+      type: string
+      description: 'Área geográfica: Urbana o Rural.'
+    - name: sexo
+      type: string
+      description: 'Sexo: Hombres o Mujeres.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de personas). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c03020504
+  x-udape-filas: 72
+  x-udape-sha256: 65030704535d629798d577275d30c830d780cfcd26cc3fb13e636999109c6499

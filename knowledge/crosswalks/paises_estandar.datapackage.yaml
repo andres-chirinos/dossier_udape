@@ -1,0 +1,23 @@
+profile: data-package
+name: paises_estandar
+title: Crosswalk de países UDAPE a ISO 3166-1 alpha-3
+resources:
+- name: paises_estandar
+  path: paises_estandar.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: source_code
+      type: string
+    - name: target_code
+      type: string
+    - name: valid_from
+      type: string
+    - name: valid_to
+      type: string
+    - name: cardinality
+      type: string
+    - name: rule_ref
+      type: string

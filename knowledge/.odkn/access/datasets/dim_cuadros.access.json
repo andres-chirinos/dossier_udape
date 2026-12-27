@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/dim_cuadros",
+  "resources": [
+    {
+      "id": "dim-cuadros-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/dim_cuadros.csv",
+      "contract_ref": "datasets/dim_cuadros.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 269921
+    },
+    {
+      "id": "dim-cuadros-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/dim_cuadros.parquet",
+      "contract_ref": "datasets/dim_cuadros.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 99472
+    },
+    {
+      "id": "catalogo-origin-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/catalogo.csv",
+      "contract_ref": "datasets/dim_cuadros.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 396798
+    }
+  ]
+}

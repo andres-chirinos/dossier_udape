@@ -1,0 +1,1111 @@
+profile: data-package
+name: macroeconomico_monetario
+title: 'UDAPE — Área Macroeconómica: Sector Monetario'
+resources:
+- name: c01040101_base_monetaria
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040101 — Base monetaria por origen y destino (base_monetaria)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - dato
+  x-udape-codigo: c01040101
+  x-udape-filas: 4332
+  x-udape-sha256: 18138f40b8ae45dfd96e5854f875ad4db94030b82b4e3b96f1a078d9063105e8
+- name: c01040101_base_monetaria_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040101 — Base monetaria por origen y destino (base_monetaria_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - dato
+  x-udape-codigo: c01040101
+  x-udape-filas: 361
+  x-udape-sha256: 9a07370f2dcd7fc8efc9ff310cf8fecae6d6d569d2d60945d8763c4676b4cbc1
+- name: c01040102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/variables_monetarias__miles_bs/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040102 — Variables monetarias
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01040102
+  x-udape-filas: 7176
+  x-udape-sha256: b71f978330e1ae683f0115b50395c77f4ebde5d4752b08fac622aa3eec2a42e4
+- name: c01040103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/agregados_monetarios__miles_bs/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040103 — Agregados monetarios
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01040103
+  x-udape-filas: 3743
+  x-udape-sha256: 34edeb2d7dd93da86edac4dbe44afb5163ade26bb209a2815212b9630888ad56
+- name: c01040104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/agregados_monetarios__pct_pib/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040104 — Agregados monetarios
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje del PIB). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01040104
+  x-udape-filas: 288
+  x-udape-sha256: 95503253ceb80742c99653537abcebfefd027c52485b8a1ae22f81534bcaae60
+- name: c01040105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/velocidad_circulacion_dinero/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040105 — Velocidad de circulación del dinero
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01040105
+  x-udape-filas: 288
+  x-udape-sha256: 19b3c00bb9fda6ab3b832f4664cfb0448d0805977a14d86fc3e77abb0b0387f2
+- name: c01040106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/variables_monetarias__pct_pib/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040106 — Variables monetarias
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje del PIB). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01040106
+  x-udape-filas: 552
+  x-udape-sha256: 9e575fec918c43f86f087319805c0f51aa59976091720107f01c6ba8dbbb6ad5
+- name: c01040107_activos_1980_2011
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040107 — Activos del sistema bancario (activos_1980_2011)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - dato
+  x-udape-codigo: c01040107
+  x-udape-filas: 3710
+  x-udape-sha256: a6780d3d3f2e7bc6eb20584e53b8997e70bb83ef0f7a696a98fe661930a3734f
+- name: c01040107_activos_1980_2011_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040107 — Activos del sistema bancario (activos_1980_2011_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - dato
+  x-udape-codigo: c01040107
+  x-udape-filas: 462
+  x-udape-sha256: ea71728c4c5a6d538f3011490589563e6a3d455943205e6bfaad73a68437ac05
+- name: c01040107_activos_2012
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040107 — Activos del sistema bancario (activos_2012)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - dato
+  x-udape-codigo: c01040107
+  x-udape-filas: 2473
+  x-udape-sha256: f119a67898542e28a07c8d3459bdaa79027999a0365a161ea3ff2429a44f0e51
+- name: c01040107_activos_2012_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040107 — Activos del sistema bancario (activos_2012_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - dato
+  x-udape-codigo: c01040107
+  x-udape-filas: 192
+  x-udape-sha256: 73a3f299f6af346aadd0558de99c164089deb4e5304ce8f9c6f4b9e6e4256681
+- name: c01040108_pasivos_1980_1999
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_1980_1999.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040108 — PASIVOS DEL SISTEMA BANCARIO (Primera Parte) (pasivos_1980_1999)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040108
+  x-udape-filas: 2505
+  x-udape-sha256: 8bdeb85cc295985a69736352dd21c45964fe8ebcca414d07d836fa0fb5455f0d
+- name: c01040108_pasivos_1980_1999_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_1980_1999_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040108 — PASIVOS DEL SISTEMA BANCARIO (Primera Parte) (pasivos_1980_1999_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040108
+  x-udape-filas: 399
+  x-udape-sha256: 8faa7adb2a8a2f3e56740c8c1ce52a8563959420c2b1fb303e56065854e8a591
+- name: c01040108_pasivos_2000
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_2000.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040108 — PASIVOS DEL SISTEMA BANCARIO (Primera Parte) (pasivos_2000)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040108
+  x-udape-filas: 6646
+  x-udape-sha256: d23a74c45c6ec3174c696ffdd56cf6d24d761da15d5fd37c2527c3ab574f36e2
+- name: c01040108_pasivos_2000_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_primera_parte/pasivos_2000_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040108 — PASIVOS DEL SISTEMA BANCARIO (Primera Parte) (pasivos_2000_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040108
+  x-udape-filas: 560
+  x-udape-sha256: 81395b8d41653ef910a999f01917b7074304dafd8c585439ec466b9fe9b8c0fb
+- name: c01040109_pasivos_1980_2003
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040109 — PASIVOS DEL SISTEMA BANCARIO (Segunda Parte) (pasivos_1980_2003)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040109
+  x-udape-filas: 1440
+  x-udape-sha256: 10e465381e583a656da792f30a48645e34ee57c464c4569910ce84ad7f1d4ed5
+- name: c01040109_pasivos_1980_2003_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040109 — PASIVOS DEL SISTEMA BANCARIO (Segunda Parte) (pasivos_1980_2003_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040109
+  x-udape-filas: 200
+  x-udape-sha256: a9955d9fb5bc5f80f4d014a009668e6b490495153e31944cce9f871770e869a2
+- name: c01040109_pasivos_2004
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040109 — PASIVOS DEL SISTEMA BANCARIO (Segunda Parte) (pasivos_2004)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040109
+  x-udape-filas: 2359
+  x-udape-sha256: fd48f5fc2dc500f0f32e99a308f1be2f956017681ecde63e235af2af0cc84dad
+- name: c01040109_pasivos_2004_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040109 — PASIVOS DEL SISTEMA BANCARIO (Segunda Parte) (pasivos_2004_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: moneda
+      type: string
+      description: Desglose de la partida por `moneda`. Sus valores se listan debajo.
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - moneda
+    - dato
+  x-udape-codigo: c01040109
+  x-udape-filas: 197
+  x-udape-sha256: fa4e2bc5974920ad03898ebde82cb4a43fb384fa9fd29b055a9befe57ad413b1
+- name: c01040201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_anuales_activas_sistema_bancario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040201 — Tasas de interés anuales activas del sistema bancario
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (promedios mensuales; En porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01040201
+  x-udape-filas: 5730
+  x-udape-sha256: dce8a814906f945ec0bf8aa9a9ea071a5d51fd0516bfe300e2065a4f57076d0f
+- name: c01040202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_anuales_pasivas_sistema_bancario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040202 — Tasas de interés anuales pasivas del sistema bancario
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (promedios mensuales; En porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01040202
+  x-udape-filas: 9829
+  x-udape-sha256: fba7c4768b4c0db90fa85b915ae8c7ff067fb2d17ff99c7071f421593e1c7c17
+- name: c01040203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_reales_anuales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040203 — Tasas de interés reales anuales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01040203
+  x-udape-filas: 4404
+  x-udape-sha256: c81f9e1f66fb7db9a8c8dc09905ec27f3d09c1fb2a9868e9b973ef804a411073
+- name: c01040204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_interes_internacionales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040204 — Tasas de interés internacionales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+  x-udape-codigo: c01040204
+  x-udape-filas: 2438
+  x-udape-sha256: ffd905bab4bfb31d13336927bf19698e2659f88a8a30de0b9c341ad4dbf7f6da
+- name: c01040301
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tasas_encaje_legal/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040301 — Tasas de encaje legal
+  schema:
+    fields:
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en porcentaje). Nulo si la fuente no da un número.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01040301
+  x-udape-filas: 591
+  x-udape-sha256: 0a03f022482ce7b986900079211282eac5fef2550c8e16e81911fcfcb1800edb
+- name: c01040302
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_nacional/encaje_legal.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040302 — Situación de encaje legal del sistema bancario - moneda nacional
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: inicio
+      type: date
+      description: Primer día del periodo.
+    - name: fin
+      type: date
+      description: Último día del periodo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - inicio
+    - fin
+    - variable
+    - instrumento
+  x-udape-codigo: c01040302
+  x-udape-filas: 6453
+  x-udape-sha256: ffd96af072363bdb7108e17052239997475d3abddb672847eb2db651f96bff63
+- name: c01040303
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_extranjera/encaje_legal.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040303 — Situación de encaje legal del sistema bancario - moneda extranjera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: inicio
+      type: date
+      description: Primer día del periodo.
+    - name: fin
+      type: date
+      description: Último día del periodo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - inicio
+    - fin
+    - variable
+    - instrumento
+  x-udape-codigo: c01040303
+  x-udape-filas: 6453
+  x-udape-sha256: 8acb03f96300f3f5e0b54c5ef1ba77ed10d57da5c8f328204891350ad7995072
+- name: c01040304
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_nacional_mantenimiento__miles_bs__1998_2025/encaje_legal.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040304 — Situación de encaje legal del sistema bancario - moneda nacional con mantenimiento de valor
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: inicio
+      type: date
+      description: Primer día del periodo.
+    - name: fin
+      type: date
+      description: Último día del periodo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - inicio
+    - fin
+    - variable
+    - instrumento
+  x-udape-codigo: c01040304
+  x-udape-filas: 6451
+  x-udape-sha256: 1bb32d09d993805b0d909f9cf1017e71c448f0889d30a838f8f715fa6a8a4fe6
+- name: c01040305
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_nacional_mantenimiento__miles_bs__2002_2025/encaje_legal.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040305 — Situación de encaje legal del sistema bancario - moneda nacional con mantenimiento de valor
+    con relación a la UFV
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: instrumento
+      type: string
+      description: Desglose de la partida por `instrumento`. Sus valores se listan debajo.
+    - name: inicio
+      type: date
+      description: Primer día del periodo.
+    - name: fin
+      type: date
+      description: Último día del periodo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - inicio
+    - fin
+    - variable
+    - instrumento
+  x-udape-codigo: c01040305
+  x-udape-filas: 5414
+  x-udape-sha256: 3eb7d66c95ece724708f6a0a12adebef35f05b441a82bbea8e531e062e3cf5b9
+- name: c01040401
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/tipo_cambio_para_ajuste_cuentas_bancarias/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040401 — Tipo de cambio para ajuste de cuentas bancarias
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (bolivianos por Dólar). Nulo si la fuente no da un número.
+  x-udape-codigo: c01040401
+  x-udape-filas: 552
+  x-udape-sha256: d9c4a15bf98f1f1357cc782e7f787f18fd405733cee9b4e4a42bc50ba9814b5c
+- name: c01040501_reservas_1990_2012
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040501 — Reservas internacionales del sistema bancario consolidado (reservas_1990_2012)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - sector
+    - dato
+  x-udape-codigo: c01040501
+  x-udape-filas: 1836
+  x-udape-sha256: a011a7dfb32219f20a972adab13a70ed9c3fb8e02d4e7697ecb46e3c7999a2fa
+- name: c01040501_reservas_1990_2012_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040501 — Reservas internacionales del sistema bancario consolidado (reservas_1990_2012_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - sector
+    - dato
+  x-udape-codigo: c01040501
+  x-udape-filas: 54
+  x-udape-sha256: 1126459ef8d7fe73905fda347ca868affdd6a890e79e5ed39838d0dc088adf87
+- name: c01040501_reservas_2013
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_2013.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040501 — Reservas internacionales del sistema bancario consolidado (reservas_2013)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - sector
+    - dato
+  x-udape-codigo: c01040501
+  x-udape-filas: 250
+  x-udape-sha256: 3810858651df82b431cc4d79385aaf362dd4eb6f73e4a557fbfbbfedc59f5bcb
+- name: c01040502_reservas_1990_2012
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040502 — Reservas y activos externos consolidados (reservas_1990_2012)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - sector
+    - dato
+  x-udape-codigo: c01040502
+  x-udape-filas: 2100
+  x-udape-sha256: c7d5bd5e4adee47211d688d1fccdbce35d85525d655a1b415acdd8517e8d4fee
+- name: c01040502_reservas_1990_2012_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040502 — Reservas y activos externos consolidados (reservas_1990_2012_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - sector
+    - dato
+  x-udape-codigo: c01040502
+  x-udape-filas: 63
+  x-udape-sha256: aea50f309d6074e1d931c33c478084b2ae1650b028287c09d876c355b1ad8610
+- name: c01040502_reservas_2013
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_2013.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01040502 — Reservas y activos externos consolidados (reservas_2013)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: dato
+      type: string
+      description: Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - sector
+    - dato
+  x-udape-codigo: c01040502
+  x-udape-filas: 2206
+  x-udape-sha256: 6e7e990e357e89b573013a94916bb78473f69f5418c8a46d62df365db3faec46

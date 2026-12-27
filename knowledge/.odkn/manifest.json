@@ -1,0 +1,762 @@
+{
+  "schema_version": "0.3",
+  "generated_at": "2026-12-27T05:30:00Z",
+  "concepts": [
+    {
+      "concept_id": "classifications/areas",
+      "access": {
+        "path": ".odkn/access/classifications/areas.access.json",
+        "sha256": "6eca742d8b6d2998d4f6cb177286ee0800be8bb9220e38112f5212e73f89c85b"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/areas.policy.json",
+        "sha256": "bd9eff2a3732aae6cdf5cf59c3a84a6a9089991db38403bface33f20227b51cc"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "classifications/frecuencias",
+      "access": {
+        "path": ".odkn/access/classifications/frecuencias.access.json",
+        "sha256": "9849a90bde956857df13f16a27c76864cc9b87d9863986bc593aa05f9323f1ab"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/frecuencias.policy.json",
+        "sha256": "5a7c499b1c1cdba668d65bd2325fa7eb7af27b7f9b72807d10d226b0933a951d"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "classifications/ine_dpa_departamentos",
+      "access": {
+        "path": ".odkn/access/classifications/ine_dpa_departamentos.access.json",
+        "sha256": "5b0d600e72bdc1dfbe5582e2f82316c1391d3a583fcfdad71d139ecf253fbe4c"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/ine_dpa_departamentos.policy.json",
+        "sha256": "13770319499acc99485b90df67aecd7fc78bcaf9678f67fb0e7f828214e15c70"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "classifications/ine_dpa_municipios",
+      "access": {
+        "path": ".odkn/access/classifications/ine_dpa_municipios.access.json",
+        "sha256": "f75066b1f775dd6acfcac13235a5899b568a816b875bb1211581de750c85c52b"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/ine_dpa_municipios.policy.json",
+        "sha256": "4b0b136be1a0e79ccc2d81dff989a0e745c15f64cb2ea8f195efb916fa6578f3"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "classifications/ine_dpa_provincias",
+      "access": {
+        "path": ".odkn/access/classifications/ine_dpa_provincias.access.json",
+        "sha256": "4158a3b5809b4609799c4d06bd6f81e9721496cf97ebb9e9966886f83c74683c"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/ine_dpa_provincias.policy.json",
+        "sha256": "9dd9d1c65c512856f64e6f55078c57f27f393a3f325ca5b5f8d288bc4cef2ce5"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "classifications/subareas",
+      "access": {
+        "path": ".odkn/access/classifications/subareas.access.json",
+        "sha256": "da8242c9725523f69db82f6be484f4551f8f23ac427cd86197d4fcb37795bee4"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/subareas.policy.json",
+        "sha256": "04871be09993089276857db1b433bbc63ed832fe7cbff429c63b7a117b95ac26"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "classifications/territorios",
+      "access": {
+        "path": ".odkn/access/classifications/territorios.access.json",
+        "sha256": "f61ca986d974b0400e4dfc574be2bd8191174931cb7a12255888e332a939b1fd"
+      },
+      "policy": {
+        "path": ".odkn/policy/classifications/territorios.policy.json",
+        "sha256": "325a25ca938e1873d39f71f437ddaef41a649ac2e0ac1b9a22369e1092aaf1c2"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "computations/join_departamental_ine_dpa",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/computations/join_departamental_ine_dpa.policy.json",
+        "sha256": "db6774f2622147a101349630e47067fbf756243826bdf170d88bbdcd4287aa8a"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "computations/join_municipal_ine_dpa",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/computations/join_municipal_ine_dpa.policy.json",
+        "sha256": "4b391a25fd14ed813e5b611587e2f65c3290b8e6f7658aa7540fdbd4b3994607"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "computations/resumen_catalogo_por_subarea",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/computations/resumen_catalogo_por_subarea.policy.json",
+        "sha256": "478127b68880d80af1ae6a235d0d9af1f01a13fa3ce6fdec48a529af80a5e623"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "concepts/area_macroeconomico",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/concepts/area_macroeconomico.policy.json",
+        "sha256": "0dc6b675447d9267bd0cf280f177cfbabc5bfe7494e7f978f4a1c31935e86b33"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "concepts/area_sectorial",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/concepts/area_sectorial.policy.json",
+        "sha256": "f5c7928739e7be7a309fc69b6ba7f79dc3364b65ef49cd69a06cc7cd9c478f45"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "concepts/area_social",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/concepts/area_social.policy.json",
+        "sha256": "333d54f91100c66f5cfaa31d16b83f97f0bbf58cf138ff67f71c8130d22ee937"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "concepts/cuadro_jerarquico",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/concepts/cuadro_jerarquico.policy.json",
+        "sha256": "11782ef5df05bf2268c4310c651ca7495854e26548a36ca4314c195458453571"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "concepts/modelo_contable",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/concepts/modelo_contable.policy.json",
+        "sha256": "c91d76eed55d4b1c13634030dc92cd49ca5e586ed38ae8480f22a4b7164b13a5"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "concepts/udape_dossier",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/concepts/udape_dossier.policy.json",
+        "sha256": "22e1c87b66c0f6c7a2470a1a6eb18340bb4944e3d0f7adb11e628c3ee0cb1ef5"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "crosswalks/ciudades_a_ine",
+      "access": {
+        "path": ".odkn/access/crosswalks/ciudades_a_ine.access.json",
+        "sha256": "885eae721aa063df7b1debdebd0091d895756d659e98b9d1ef053a5d1eb2a06e"
+      },
+      "policy": {
+        "path": ".odkn/policy/crosswalks/ciudades_a_ine.policy.json",
+        "sha256": "a1d6ccdcf5862cab5e14e910f79402cfe55b430c32a63beee9db0ee76d2a5c9e"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "crosswalks/departamentos_a_ine",
+      "access": {
+        "path": ".odkn/access/crosswalks/departamentos_a_ine.access.json",
+        "sha256": "d2c177d764243f01ab274f8ee112044091e954fa8ae01ef11bbe73e277ba98f7"
+      },
+      "policy": {
+        "path": ".odkn/policy/crosswalks/departamentos_a_ine.policy.json",
+        "sha256": "35da4ad5e2569638a3300f58686c67969fc640d8eb1efae11d7ead7acdc71aa6"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "crosswalks/lugares_a_ine",
+      "access": {
+        "path": ".odkn/access/crosswalks/lugares_a_ine.access.json",
+        "sha256": "74b87f4773787ab8127bfc2c36bdceef559871b99dc784ea4f9ef57a9241b8ec"
+      },
+      "policy": {
+        "path": ".odkn/policy/crosswalks/lugares_a_ine.policy.json",
+        "sha256": "664c77eb8538b50a01d3e9327d2753ca6f6e19ae1d1537d3a19789a630754c09"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "crosswalks/municipios_a_ine",
+      "access": {
+        "path": ".odkn/access/crosswalks/municipios_a_ine.access.json",
+        "sha256": "cf300c318cea206373a619e2c18086954a12a4d153d73afc69f67d882b18398d"
+      },
+      "policy": {
+        "path": ".odkn/policy/crosswalks/municipios_a_ine.policy.json",
+        "sha256": "5725a9dead631d17dd65316ae6b09de627da06d24e54cf10a0d79a01904bd679"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "crosswalks/paises_estandar",
+      "access": {
+        "path": ".odkn/access/crosswalks/paises_estandar.access.json",
+        "sha256": "343279adedfdadf116588dd54cb85466a2e93004128f71f01c0b53f53610afa2"
+      },
+      "policy": {
+        "path": ".odkn/policy/crosswalks/paises_estandar.policy.json",
+        "sha256": "1735651eff2e30c6de30c0eb3ece8cd210432cb60ad59330802aceb14c846a0c"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "crosswalks/provincias_a_ine",
+      "access": {
+        "path": ".odkn/access/crosswalks/provincias_a_ine.access.json",
+        "sha256": "503865b9746d4d258bcc6af771a8799e6404769d68443674069b3f0e989b445c"
+      },
+      "policy": {
+        "path": ".odkn/policy/crosswalks/provincias_a_ine.policy.json",
+        "sha256": "e941ceec203b15c28bd8f018b5ee33a96fd67223426a37ba182633100fb9d5bd"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/dim_cuadros",
+      "access": {
+        "path": ".odkn/access/datasets/dim_cuadros.access.json",
+        "sha256": "5b569b8723a72261f405632fea6078e9d6a77368f35ccaac6faeba64c518e5e9"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/dim_cuadros.policy.json",
+        "sha256": "843696e08573ca19b728518cfabf170e68977ae99621d57f35bda0666c7957bb"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/macroeconomico_externo",
+      "access": {
+        "path": ".odkn/access/datasets/macroeconomico_externo.access.json",
+        "sha256": "613ca3c692dd2d842f880ce432ceab8d994f4c4b1083a837192367d68f79736d"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/macroeconomico_externo.policy.json",
+        "sha256": "4100b58e5db85461ed1ef9f32c3a1d7dc09d3db1aac48a0ce76af5f153421c15"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/macroeconomico_financiero",
+      "access": {
+        "path": ".odkn/access/datasets/macroeconomico_financiero.access.json",
+        "sha256": "b29a47e575986c979c711d2379955e2bc09e3857be34d4dd4214fcb89652d44d"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/macroeconomico_financiero.policy.json",
+        "sha256": "e4fb883fc6b8644e642b39c01f9044c8564c7e7fa07f44b0b321ed531c782230"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/macroeconomico_fiscal",
+      "access": {
+        "path": ".odkn/access/datasets/macroeconomico_fiscal.access.json",
+        "sha256": "40735f4d6527ce92d63267d9082d48ea828b90437a8ad2575ddaeff6c59a51e0"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/macroeconomico_fiscal.policy.json",
+        "sha256": "8764b6b8859a5162f931d7e2bb9b3fdd1c0ec2a8456c532177de8cb17633db75"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/macroeconomico_monetario",
+      "access": {
+        "path": ".odkn/access/datasets/macroeconomico_monetario.access.json",
+        "sha256": "b798f49b5826f5197c8154c5e4a63acb3c1156487f833d2f398c1325f3f431d1"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/macroeconomico_monetario.policy.json",
+        "sha256": "2076a1293eec8dc508f57d3d44012c9d0825a6691a3a247de75b2821c4f6c884"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/macroeconomico_precios",
+      "access": {
+        "path": ".odkn/access/datasets/macroeconomico_precios.access.json",
+        "sha256": "0c94e7112b8c4ab96b8c086f0a047cb41fd5f1577adfe818ca7621bd1b6f47b2"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/macroeconomico_precios.policy.json",
+        "sha256": "1af6ab4dc173b8b93cc9e2bd33a9c512f3dc1768a1e8c2694a85e49fa9804931"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/macroeconomico_real",
+      "access": {
+        "path": ".odkn/access/datasets/macroeconomico_real.access.json",
+        "sha256": "75e5b75462addb6acd35f214820eaf86cc9b830a907d4a6417c8dbd990198331"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/macroeconomico_real.policy.json",
+        "sha256": "7d95096bbbd9254e4b939cbb97cff8e8bec10053e4e6e90c2c678cd9b9b68723"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_agropecuario_y_forestal",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_agropecuario_y_forestal.access.json",
+        "sha256": "f7a7521455ea419422b845d2781147b22a896b4c2529d5e3e8d95647baecf93c"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_agropecuario_y_forestal.policy.json",
+        "sha256": "f448e7fb4b5f1798ff12b103444a4343da55bde9e03a6ea0a92da35044dd33c2"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_electricidad",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_electricidad.access.json",
+        "sha256": "8ff2aebde1b51201d961c65bbbb67995a3d5cb7c37159d8e83ee12ee4b7f6f4e"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_electricidad.policy.json",
+        "sha256": "e93bbc520f0f1696c3b9e0124f5bfb7d2faf100644f87b196299ee0e2d86d279"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_hidrocarburos",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_hidrocarburos.access.json",
+        "sha256": "4924c2b99a21c76c3dcba2a472a4e095df5b04ea613a0fbd8f5daddadf97e5e7"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_hidrocarburos.policy.json",
+        "sha256": "4409b9cab42f9bba120d96de01dc8def40b1fef1f3fdd2e205b3eb45c43027f7"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_industria",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_industria.access.json",
+        "sha256": "86040d7a39376366913fe5b45beb6c763375978ae459cfb0fb8fd12cd8e4e690"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_industria.policy.json",
+        "sha256": "f987ea9c82d8b23b59c9c6e525e3464109170dc87680877cd2303d533b7607a5"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_minero",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_minero.access.json",
+        "sha256": "06f221da1b7e165afdb9c0b6adbb2ebed8634e160b3466b0ed1c814e7959c354"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_minero.policy.json",
+        "sha256": "2e2a35a2bac214bd2e67c1e11597d1dcc962297e2548167d3505fce098546080"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_recursos_evaporiticos",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_recursos_evaporiticos.access.json",
+        "sha256": "27f60c9a984dca932bd3038da900721506037b2b4c8e862f80044f7627cbe845"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_recursos_evaporiticos.policy.json",
+        "sha256": "7cc6e1fa270073a7083966809907fa3bf718345504e1360ef58f1cb914ef2447"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_telecomunicaciones",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_telecomunicaciones.access.json",
+        "sha256": "871ba8f83b7b73739fd778048c9d9fab24632b538b58d64b1e8430849c5109e5"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_telecomunicaciones.policy.json",
+        "sha256": "610f15f50b89fb8447a38a8e63e4c9ea1aadd311200a7b52e4b254eb15012d30"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_transporte",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_transporte.access.json",
+        "sha256": "623219838ac39f25cb257fbce20b05ddbbe261da9af38e95830b963b118ad91c"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_transporte.policy.json",
+        "sha256": "2a8cf517654a43b374f969afcf41651e702b6db969ae226ba490ec0cb5a1135f"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/sectorial_turismo",
+      "access": {
+        "path": ".odkn/access/datasets/sectorial_turismo.access.json",
+        "sha256": "42c37148bccbe8c49ff3f30fae55b38a6fa57767563cdfeba117bfece60e4a49"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/sectorial_turismo.policy.json",
+        "sha256": "628059462a95962b93adbaf62052decbcde1d028598d4dd9424c198d2fe1a641"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_ciudadania",
+      "access": {
+        "path": ".odkn/access/datasets/social_ciudadania.access.json",
+        "sha256": "8e34feee277d747cc7ca5cd034b454fc1b41779174657402b6818c0e3c9d8512"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_ciudadania.policy.json",
+        "sha256": "a7abaf19fbed3b45c6f6e64b07058ac68818dd3745f1ed535e2396e96576e8e9"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_demografia",
+      "access": {
+        "path": ".odkn/access/datasets/social_demografia.access.json",
+        "sha256": "5ad08b5727b4fd96a3a07c3f7b9323d319d365508d303a2e0f54fb994ed16bda"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_demografia.policy.json",
+        "sha256": "7adce9d3a240ce17e01ece47981e1558335fdb6fc4c6ed01ab8863adb8f22457"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_educacion",
+      "access": {
+        "path": ".odkn/access/datasets/social_educacion.access.json",
+        "sha256": "3c2472fa052a699fbd025a3a5bdb4bdcdedd234f9e6125729f12de973123dd97"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_educacion.policy.json",
+        "sha256": "b1ba044af34c980ccb014f4995cb721dbc0ec5ae195082957f454a74a8efbb92"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_empleo_y_salarios",
+      "access": {
+        "path": ".odkn/access/datasets/social_empleo_y_salarios.access.json",
+        "sha256": "36281e4df8a969d6c7c30a20acf2fd614da66fdf71020a9d633ba4a3ec90609c"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_empleo_y_salarios.policy.json",
+        "sha256": "e0b3bd3b76974dc849c9b6a0e661131089705856a686cdda57109c9af7575bba"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_gasto_social",
+      "access": {
+        "path": ".odkn/access/datasets/social_gasto_social.access.json",
+        "sha256": "213d3965d2f1785a9d9233dc67b047077cf7d96b06f0aadfcf7e45cec1e61c01"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_gasto_social.policy.json",
+        "sha256": "6d80d079143987e7360de2c7cb80c157439362ce2d0b7451f9fecb95f0482f8d"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_justicia_y_seguridad",
+      "access": {
+        "path": ".odkn/access/datasets/social_justicia_y_seguridad.access.json",
+        "sha256": "e901884b46b085759ee575967e33f20b33a941e7c9451d86c5c741e29d71671d"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_justicia_y_seguridad.policy.json",
+        "sha256": "7c42a16c2276311c968563c335864f0063e39e4e7b15a61e7ea3486bc97d85c8"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_pobreza_y_desigualdad",
+      "access": {
+        "path": ".odkn/access/datasets/social_pobreza_y_desigualdad.access.json",
+        "sha256": "39e7e495f3a0472e2306ff1cf6da6b024aeb315eb443446896b8f6fa345295d8"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_pobreza_y_desigualdad.policy.json",
+        "sha256": "0629e9d28d9485c78e5be9c078771588c32f7d3c7266c82305e4c1ec1602ca42"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_proteccion_social",
+      "access": {
+        "path": ".odkn/access/datasets/social_proteccion_social.access.json",
+        "sha256": "d0461ac901c09f393b4194cbb9af55200574dbd804e7f90f9fb574bb84a15381"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_proteccion_social.policy.json",
+        "sha256": "39363a9286024a25552c9cfb2227cde8de6cc28baaca07b67c1edbcae9bf31a3"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_salud",
+      "access": {
+        "path": ".odkn/access/datasets/social_salud.access.json",
+        "sha256": "6b59ae3d198ae0057f4a4fb0ef7bcc6a56840f64d5490481f15ea63781ec5f96"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_salud.policy.json",
+        "sha256": "bcc2230007ef83eb970c5ce30345c4b9ca2739c9bf57508aef25b15b8a09a55d"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "datasets/social_vivienda",
+      "access": {
+        "path": ".odkn/access/datasets/social_vivienda.access.json",
+        "sha256": "7d9621b8ca50749fd0f2a8491cfcd0711e951354c0aba79ff633cb9fa8e585fd"
+      },
+      "policy": {
+        "path": ".odkn/policy/datasets/social_vivienda.policy.json",
+        "sha256": "ded54f1b784430bbe4228bc2603cc3e996b7d12d7896b11c43e5875f7e840e2b"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "references/ine_dpa",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/references/ine_dpa.policy.json",
+        "sha256": "e10af5ac5a2cb53ff56260c671dcbfe7df384d038b855053f7ed117525e9e27e"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/c01060802_revisar",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/c01060802_revisar.policy.json",
+        "sha256": "517b102af7f5abe758ffbea79f113dc7ad24e5e4b4dabb39d66861ab161157d0"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/cuadros_duplicados",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/cuadros_duplicados.policy.json",
+        "sha256": "1b4a6c92bcd24c7236086153336dcceea38d26d50addabd9c4c6b950290fdcdc"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/es_agregado",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/es_agregado.policy.json",
+        "sha256": "75ea75bc41eee23915eb8e433a306a6c8fc98d8d050f3526384bbf340a83f493"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/identidades_contables",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/identidades_contables.policy.json",
+        "sha256": "0c6135b8f6f70fa6f8054f2dd7e1d4b154bf62fcff3f16b0c71706a84285fea1"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/normalizacion_paises",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/normalizacion_paises.policy.json",
+        "sha256": "7e98891e8f7095806e937a27a813a6584f7b842436550bf607e3645475d5798b"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/oculta_en_fuente",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/oculta_en_fuente.policy.json",
+        "sha256": "37b79119af0f33f4f07a2a9134a9657ad34f4065f7d8f5a9da5738be1d17e787"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/series_metodologicas",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/series_metodologicas.policy.json",
+        "sha256": "f871f4082d91dc5401c6b1cb4e4f1984b1e73324ebc2aed1dbdbff3602312318"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "rules/territorio_no_mapeable_1a0",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/rules/territorio_no_mapeable_1a0.policy.json",
+        "sha256": "5ec2eb78bb03f47ce5370adaef76de2083b41a7f16ff59fc277a2096256d4f5c"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/anio",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/anio.policy.json",
+        "sha256": "9c2c5671e5e1746c87804817236bfb4406a6a8c1f7c1e243851009bd56a86872"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/ciudad",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/ciudad.policy.json",
+        "sha256": "d6b2241bb8c454b8a13ff7ba830ee3aa958265a53aa6372409d401be6198f989"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/dato_faltante",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/dato_faltante.policy.json",
+        "sha256": "d1fa1a766c2a73876cc6bae629c175f91982887a9e2b245d96e43aa6f262342f"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/departamento",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/departamento.policy.json",
+        "sha256": "638f3c71b345cb523cb0a8cdbc91212b5566376d4c2e7f8331d47cc0a7a2b1e7"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/es_agregado",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/es_agregado.policy.json",
+        "sha256": "05a8384834165c34264eb56a694cd615eaaeeb6dfa2533ab5e39a18c4db20737"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/lugar",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/lugar.policy.json",
+        "sha256": "2f9e0ba7e69a06d858e6130639c2d9678d4d86f47b54a97f2976c4f18e068d50"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/municipio",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/municipio.policy.json",
+        "sha256": "57aa53f577b15cd7a6745e8380d69769064a9edd8725050444b82273cba7c957"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/oculta_en_fuente",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/oculta_en_fuente.policy.json",
+        "sha256": "28b40b6a6a7b701a3776c214fc43e02ef66a89e274bba7a89fdfef09d14ec1b0"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/pais",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/pais.policy.json",
+        "sha256": "d821d9b8f55c1cbd418773a462cfea9fc9de78280e15c0db3e2c33c08792dfe7"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/preliminar",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/preliminar.policy.json",
+        "sha256": "a46cf5a523de0c18065a651d7da75d4d82cdacd832aae12e842543da7a263c12"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/provincia",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/provincia.policy.json",
+        "sha256": "f157e3d81c74b45631bcb64f76cf9e6353b7152550795ac76cf4d814f11c7b33"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/serie",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/serie.policy.json",
+        "sha256": "9bcc9686215f7b775fe90c80bcc66dc64fbec5b628fc73549641ad7b074fdca9"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/valor",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/valor.policy.json",
+        "sha256": "d2135e7e5cfc79370f809b5de089e678c4626de29ea4ec712c16ad0866709248"
+      },
+      "attestations": []
+    },
+    {
+      "concept_id": "variables/variable",
+      "access": null,
+      "policy": {
+        "path": ".odkn/policy/variables/variable.policy.json",
+        "sha256": "8907afdc12906fe137757911270e8ab68c3bb3d2910ebc338e2ac6fb2e2a04dc"
+      },
+      "attestations": []
+    }
+  ]
+}

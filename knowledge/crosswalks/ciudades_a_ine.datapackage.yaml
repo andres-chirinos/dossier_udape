@@ -1,0 +1,23 @@
+profile: data-package
+name: ciudades_a_ine
+title: Crosswalk de ciudades UDAPE a INE-DPA
+resources:
+- name: ciudades_a_ine
+  path: ciudades_a_ine.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: source_code
+      type: string
+    - name: target_code
+      type: string
+    - name: valid_from
+      type: string
+    - name: valid_to
+      type: string
+    - name: cardinality
+      type: string
+    - name: rule_ref
+      type: string

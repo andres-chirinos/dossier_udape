@@ -1,0 +1,527 @@
+profile: data-package
+name: sectorial_agropecuario_y_forestal
+title: 'UDAPE — Área Sectorial: Agropecuario y Forestal'
+resources:
+- name: c02040101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__hectareas/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040101 — Superficie cosechada de productos agrícolas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en hectáreas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040101
+  x-udape-filas: 2208
+  x-udape-sha256: 9575c7c79bd6ab308f2f18898cf2c26c8703972400991b884606c8bd948f491b
+- name: c02040102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__estructura_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040102 — Superficie cosechada de productos agrícolas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (estructura porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040102
+  x-udape-filas: 2208
+  x-udape-sha256: bcd6b383b7f91cf1a328a026c7d971a969b4cdf80d649faf8cd8fab51a4b52d3
+- name: c02040103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040103 — Superficie cosechada de productos agrícolas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040103
+  x-udape-filas: 2160
+  x-udape-sha256: 09591b7772951b8c9204052dd5b487d51ce30bd8fcbaed43ec93a1e52846f792
+- name: c02040104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__incidencias/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040104 — Superficie cosechada de productos agrícolas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040104
+  x-udape-filas: 2160
+  x-udape-sha256: 9c8045ad6d70b1e52045add3bbdd8f99af92670bfde0faeb154c690bd0c8bfa7
+- name: c02040105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/produccion_agricola__toneladas_metricas/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040105 — Producción agrícola
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (toneladas métricas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040105
+  x-udape-filas: 1840
+  x-udape-sha256: 6a9c9a1bbd72129c4d221e8d490ba6dae901395bf089355bb2f5b58456816780
+- name: c02040106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/produccion_agricola__variacion_porcentual/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040106 — Producción agrícola
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040106
+  x-udape-filas: 1800
+  x-udape-sha256: 359c78da059e98812941508277cd6b05ead9fdd2cb8b5a29c6db57909058f606
+- name: c02040107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/rendimientos_agricolas__toneladas_metricas_hectarea/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040107 — Rendimientos agrícolas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (toneladas métricas/Hectáreas). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040107
+  x-udape-filas: 1840
+  x-udape-sha256: b9a315b303534705da11f6ffaec6406b21cd8f0d1b209d1f5e61fb6be203321a
+- name: c02040108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/rendimientos_agricolas__variacion_porcentual/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040108 — Rendimientos agrícolas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c02040108
+  x-udape-filas: 1800
+  x-udape-sha256: 2fdaf7e0c0d3ba0d92f521f51e5af45b023185595cc486228cd02d07716973f5
+- name: c02040109
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/produccion_pecuaria_especies/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040109 — Producción pecuaria por especies
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado. Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02040109
+  x-udape-filas: 1034
+  x-udape-sha256: 80858ecb17e997abb64bb003148e4a6c2b2c5d7fdd79d083917f1143316a9393
+- name: c02040110
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/produccion_pecuaria_especies__variacion_porcentual/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040110 — Producción pecuaria por especies
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02040110
+  x-udape-filas: 1015
+  x-udape-sha256: 3b1451d0103359ce116e5dfc4eb2dc6f830b377b2cedba537a4d27466646c9be
+- name: c02040111
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_departamento__metros_cubicos_rola/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040111 — Volumen de madera extraída, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: integer
+      description: Valor publicado (en metros cúbicos en rola). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02040111
+  x-udape-filas: 280
+  x-udape-sha256: 3b37df36a822800e147d23f5bc378081e5582d96a8361aba477b225f5f7eb9c0
+- name: c02040112
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_departamento__estructura_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040112 — Volumen de madera extraída, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado (estructura porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+  x-udape-codigo: c02040112
+  x-udape-filas: 252
+  x-udape-sha256: b9834e83322cfbf689b0a5a1a7bcedeebd200c277763de2ecf4bbf3b2a28483b
+- name: c02040113
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_departamento__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040113 — Volumen de madera extraída, según departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual con relación al periodo anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02040113
+  x-udape-filas: 270
+  x-udape-sha256: 2af7763f53fe603d6705dc962e359777f6073830118b99a6bc229488a10669e8
+- name: c02040114
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__metros_cubicos_rola/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040114 — Volumen de madera extraída, según especie
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: integer
+      description: Valor publicado (en metros cúbicos en rola). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02040114
+  x-udape-filas: 1288
+  x-udape-sha256: 8c8854f4a604aa0c0c3f89f4227792dd8fcbf0671cfc1239459abdf7fde3db8b
+- name: c02040115
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__estructura_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040115 — Volumen de madera extraída, según especie
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (estructura porcentual). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02040115
+  x-udape-filas: 1288
+  x-udape-sha256: 347edd7266c3994445b6130f040ef26031ea85902b809ce7fc0bc6bc7a12c0b1
+- name: c02040116
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__variacion_pct/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c02040116 — Volumen de madera extraída, según especie
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (variación porcentual con relación al período anterior). Nulo si la fuente no
+        da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c02040116
+  x-udape-filas: 1242
+  x-udape-sha256: 887a20934d72bc48df2da0dba2ea568066121c5e5b587728965987b46390387c

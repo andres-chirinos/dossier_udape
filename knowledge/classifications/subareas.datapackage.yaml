@@ -1,0 +1,27 @@
+profile: data-package
+name: subareas
+title: Subáreas temáticas UDAPE
+resources:
+- name: subareas
+  path: subareas.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  schema:
+    fields:
+    - name: code
+      type: string
+    - name: area
+      type: string
+    - name: subarea
+      type: string
+    - name: label
+      type: string
+    - name: cuadros
+      type: string
+    - name: valid_from
+      type: string
+    - name: valid_to
+      type: string
+    primaryKey:
+    - code

@@ -1,0 +1,390 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/macroeconomico_fiscal",
+  "resources": [
+    {
+      "id": "c01030101-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_consolidadas_spnf/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6384
+    },
+    {
+      "id": "c01030102-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_consolidadas_gobierno_general/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 14227
+    },
+    {
+      "id": "c01030103-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_tgn__millones_bs__1990_2025/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8188
+    },
+    {
+      "id": "c01030104-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_administradora_boliviana_carreteras/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5595
+    },
+    {
+      "id": "c01030105-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_tgn__copia_de_c01030103/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8188
+    },
+    {
+      "id": "c01030106-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_gobiernos_autonomos_municipales/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7036
+    },
+    {
+      "id": "c01030107-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_gobiernos_autonomos_departamentales/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7192
+    },
+    {
+      "id": "c01030108-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_seguridad_social/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5451
+    },
+    {
+      "id": "c01030201-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_consolidadas_empresas_publicas/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7018
+    },
+    {
+      "id": "c01030202-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_yacimientos_petroliferos_fiscales_bolivianos_ypfb/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6169
+    },
+    {
+      "id": "c01030203-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_empresa_nacional_ferrocarriles_enfe/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3528
+    },
+    {
+      "id": "c01030204-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_empresa_nacional_electricidad_ende/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5301
+    },
+    {
+      "id": "c01030205-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_vinto_ex_enaf/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4766
+    },
+    {
+      "id": "c01030206-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_corporacion_minera_bolivia_comibol/operaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5496
+    },
+    {
+      "id": "c01030301-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/flujo_caja_tgn/flujo_caja.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 38312
+    },
+    {
+      "id": "c01030401-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_renta_interna_tipo_impuestos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7782
+    },
+    {
+      "id": "c01030402-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_renta_interna_departamento/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5145
+    },
+    {
+      "id": "c01030403-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_actividad_tipo_impuesto_sector_hidrocarburos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8305
+    },
+    {
+      "id": "c01030404-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/evolucion_historica_numero_identificacion_tributaria/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7478
+    },
+    {
+      "id": "c01030405-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/padron_contribuyentes_regimen_departamento/padron.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11239
+    },
+    {
+      "id": "c01030406-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudaciones_tributarias_actividad_economica_tipo_impuesto/recaudaciones.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 28541
+    },
+    {
+      "id": "c01030501-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_gravamen_arancelario/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3701
+    },
+    {
+      "id": "c01030502-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_ordinaria_gravamen_arancelario_administracion_aduanera/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 72152
+    },
+    {
+      "id": "c01030601-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/emision_recuperacion_valores_fiscales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6138
+    },
+    {
+      "id": "c01030701-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_sectores/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13046
+    },
+    {
+      "id": "c01030702-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_fuente_financiamiento/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5860
+    },
+    {
+      "id": "c01030703-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_departamento/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3736
+    },
+    {
+      "id": "c01030704-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_departamento_sector/inversion_publica.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 31286
+    },
+    {
+      "id": "c01030801-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/coparticipacion_tributaria_gobierno_autonomo_municipal_recursos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 75129
+    },
+    {
+      "id": "c01030802-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/coparticipacion_tributaria_gobiernos_autonomos_municipales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3663
+    },
+    {
+      "id": "c01030803-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/universidades_coparticipacion_tributaria/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7395
+    },
+    {
+      "id": "c01030804-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/hipc_transferencias_gobiernos_autonomos_municipales_derivadas_ley/transferencias.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 27455
+    },
+    {
+      "id": "c01030805-transferencias-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_municipales/transferencias.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 119089
+    },
+    {
+      "id": "c01030805-transferencias-anual-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_municipales/transferencias_anual.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 24093
+    },
+    {
+      "id": "c01030806-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_departamentales/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 7155
+    },
+    {
+      "id": "c01030807-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_universidades/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6949
+    },
+    {
+      "id": "c01030808-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/bolivia_resumen_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5287
+    },
+    {
+      "id": "c01030809-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/chuquisaca_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 11550
+    },
+    {
+      "id": "c01030810-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/paz_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 21988
+    },
+    {
+      "id": "c01030811-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/cochabamba_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 15312
+    },
+    {
+      "id": "c01030812-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/oruro_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12393
+    },
+    {
+      "id": "c01030813-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/potosi_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 13933
+    },
+    {
+      "id": "c01030814-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/tarija_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8825
+    },
+    {
+      "id": "c01030815-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/santa_cruz_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 17855
+    },
+    {
+      "id": "c01030816-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/beni_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 9820
+    },
+    {
+      "id": "c01030817-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/pando_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8412
+    },
+    {
+      "id": "c01030818-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/ingresos_gobiernos_autonomos/datos.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3888
+    },
+    {
+      "id": "c01030901-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/stock_deuda_publica_interna_tgn/stock.parquet",
+      "contract_ref": "datasets/macroeconomico_fiscal.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3918
+    }
+  ]
+}

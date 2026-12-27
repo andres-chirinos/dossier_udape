@@ -1,0 +1,1522 @@
+profile: data-package
+name: macroeconomico_fiscal
+title: 'UDAPE — Área Macroeconómica: Sector Fiscal'
+resources:
+- name: c01030101
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_consolidadas_spnf/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030101 — Operaciones consolidadas del sector público no financiero
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030101
+  x-udape-filas: 900
+  x-udape-sha256: f5f4ba68382947df3e8b13d70335869dc62c0d9c5a735d3b8c4770e9fc840ab9
+- name: c01030102
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_consolidadas_gobierno_general/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030102 — Operaciones consolidadas del gobierno general
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030102
+  x-udape-filas: 2928
+  x-udape-sha256: a1cd8a8b179b103360dbe7aab545e5d07490458c7d97ad0e1c6e5af6cab06a51
+- name: c01030103
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_tgn__millones_bs__1990_2025/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030103 — Operaciones del tesoro general de la nación
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030103
+  x-udape-filas: 1667
+  x-udape-sha256: dbabcca13fac682f469d37159fb1e4cc10d0ac0e772839503ae956784868a414
+- name: c01030104
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_administradora_boliviana_carreteras/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030104 — Operaciones de la administradora boliviana de carreteras
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030104
+  x-udape-filas: 1565
+  x-udape-sha256: 0574a5acc5ffd006d721e23c5a0fbfc06a05dd8be838741979deee85195bce95
+- name: c01030105
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_tgn__copia_de_c01030103/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030105 — Operaciones del tesoro general de la nación
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030105
+  x-udape-filas: 1667
+  x-udape-sha256: dbabcca13fac682f469d37159fb1e4cc10d0ac0e772839503ae956784868a414
+- name: c01030106
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_gobiernos_autonomos_municipales/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030106 — Operaciones de gobiernos autónomos municipales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030106
+  x-udape-filas: 1732
+  x-udape-sha256: 9058029894e874338297219345868f42cd3d8d7a7aae5d1b68f7a6da573bee4b
+- name: c01030107
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_gobiernos_autonomos_departamentales/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030107 — Operaciones de gobiernos autónomos departamentales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030107
+  x-udape-filas: 1662
+  x-udape-sha256: cf4e0cd03417b99a36d55b23706dfb76fe8bf6b4e3e328728ee3ad39b91ec960
+- name: c01030108
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_seguridad_social/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030108 — Operaciones de seguridad social
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030108
+  x-udape-filas: 1599
+  x-udape-sha256: 4f800abb9ba8004e7f490c1d24951d2ad53a15dc03fb8edb88a520b3003347ed
+- name: c01030201
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_consolidadas_empresas_publicas/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030201 — Operaciones consolidadas de empresas públicas
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030201
+  x-udape-filas: 1566
+  x-udape-sha256: 84ae8eac13d1275b55cc86b6ce8e37f670b798dd999b760c8b5228755efa1ff6
+- name: c01030202
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_yacimientos_petroliferos_fiscales_bolivianos_ypfb/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030202 — Operaciones de yacimientos petrolíferos fiscales bolivianos (YPFB)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030202
+  x-udape-filas: 1650
+  x-udape-sha256: 13a0ac4803081eabf16db15e0ab1d153177e2fa774608418ee28f61a22debbc7
+- name: c01030203
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_empresa_nacional_ferrocarriles_enfe/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030203 — Operaciones de la empresa nacional de ferrocarriles (enfe)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030203
+  x-udape-filas: 1571
+  x-udape-sha256: a6d10c5e36996b6a914ef46e99fee73e4eb3dcc678902c2d0db4252de27467b0
+- name: c01030204
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_empresa_nacional_electricidad_ende/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030204 — Operaciones de la empresa nacional de electricidad (ENDE)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030204
+  x-udape-filas: 1649
+  x-udape-sha256: f3df239e415e684e98fba2937bc835e370954fb5c64dd167f33ecc0592b7aab7
+- name: c01030205
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_vinto_ex_enaf/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030205 — Operaciones de vinto (ex - enaf)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030205
+  x-udape-filas: 1676
+  x-udape-sha256: fc77680e98b13f47a0d051c386d31c6fba8101f718eb68dd7dc76cabfb875de1
+- name: c01030206
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/operaciones_corporacion_minera_bolivia_comibol/operaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030206 — Operaciones de la corporación minera de Bolivia (COMIBOL)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030206
+  x-udape-filas: 1681
+  x-udape-sha256: 8b25265a8957c2762b9ec7c1c0fda89b00ea84152e67898b5d6c270d73481668
+- name: c01030301
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/flujo_caja_tgn/flujo_caja.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030301 — Flujo de caja del tesoro general de la nación
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: periodo
+      type: string
+      description: Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - periodo
+  x-udape-codigo: c01030301
+  x-udape-filas: 10242
+  x-udape-sha256: 435c5e701fdb2559ae510805f88c2fa107e9015a5926dad2d7f09b1de5bf2ed7
+- name: c01030401
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_renta_interna_tipo_impuestos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030401 — Recaudación renta interna por tipo de impuestos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: integer
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030401
+  x-udape-filas: 1053
+  x-udape-sha256: b73fa9e75441aca63bb78accf21bad4e38c5c094842930560d76070abab45c0f
+- name: c01030402
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_renta_interna_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030402 — Recaudación renta interna por departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030402
+  x-udape-filas: 503
+  x-udape-sha256: 6e007dfe7586aafbb0729e01f8078f2edd2746d223f60e9beeff6fbeba1d2bcf
+- name: c01030403
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_actividad_tipo_impuesto_sector_hidrocarburos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030403 — Recaudación por actividad y tipo de impuesto del sector hidrocarburos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01030403
+  x-udape-filas: 2530
+  x-udape-sha256: b9baaa485c41083a0e271e9e226361d3fdd0d8735cd5a683875d8f8f8a5df42f
+- name: c01030404
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/evolucion_historica_numero_identificacion_tributaria/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030404 — Evolución histórica del número de identificación tributaria
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: periodo
+      type: string
+      description: Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: integer
+      description: Valor publicado (en número de contribuyentes). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030404
+  x-udape-filas: 1150
+  x-udape-sha256: ce49680a4f9fb2fd3e75714052aec95a6fa5e29273ceb267c1a567197f147352
+- name: c01030405
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/padron_contribuyentes_regimen_departamento/padron.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030405 — Padrón de contribuyentes por régimen y departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: departamento
+      type: string
+      description: Desglose de la partida por `departamento`. Sus valores se listan debajo.
+    - name: regimen
+      type: string
+      description: Desglose de la partida por `regimen`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - departamento
+    - regimen
+  x-udape-codigo: c01030405
+  x-udape-filas: 2495
+  x-udape-sha256: 2e8d7275f78459d3ca3921378becba8e044804f094d71913acc0a298120dfdf8
+- name: c01030406
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudaciones_tributarias_actividad_economica_tipo_impuesto/recaudaciones.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030406 — Recaudaciones tributarias por actividad económica y tipo de impuesto
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: impuesto
+      type: string
+      description: Desglose por `impuesto`, que en la hoja va en las columnas. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - impuesto
+  x-udape-codigo: c01030406
+  x-udape-filas: 8185
+  x-udape-sha256: ff79b793790ded8097a0537b849905116f3e394edf0d4bbd619e5275902e3519
+- name: c01030501
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_gravamen_arancelario/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030501 — Recaudación del gravamen arancelario
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01030501
+  x-udape-filas: 520
+  x-udape-sha256: 5a4366d616eba44e31d263dd64df26240595377bb368b524ac3e51603fdbf464
+- name: c01030502
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/recaudacion_ordinaria_gravamen_arancelario_administracion_aduanera/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030502 — Recaudación ordinaria del gravamen arancelario según administración aduanera
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: oculta_en_fuente
+      type: boolean
+      description: Verdadero si la fila existe en el archivo pero la web no la muestra; compruébela antes de sumarla.
+  x-udape-codigo: c01030502
+  x-udape-filas: 17550
+  x-udape-sha256: 01d6ef684ceea75b76c034d88fffdaeca892672a98b94071f3d229adf79d269b
+- name: c01030601
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/emision_recuperacion_valores_fiscales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030601 — Emisión y recuperación de valores fiscales
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030601
+  x-udape-filas: 747
+  x-udape-sha256: 500a7c97dacabf3bdb22fcbfacc53655baf64f878b2b6b81d38868587176c4f1
+- name: c01030701
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_sectores/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030701 — Inversión pública por sectores
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: sector
+      type: string
+      description: Sector de la fila.
+    - name: sector_ruta
+      type: string
+      description: Ruta completa de `sector` con los grupos que la contienen, separados por ' > '. Identifica la
+        categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030701
+  x-udape-filas: 1612
+  x-udape-sha256: 73e0273c328df465cedf73a379a832dc08872f2d62ff80b1b57922f817a3f962
+- name: c01030702
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_fuente_financiamiento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030702 — Inversión pública por fuente de financiamiento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030702
+  x-udape-filas: 684
+  x-udape-sha256: 7ca3498e60a471864f53e2237b693eb1ae57c296827a7ef72ab960d88267812d
+- name: c01030703
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_departamento/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030703 — Inversión pública por departamento
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: valor
+      type: number
+      description: Valor publicado (en miles de dólares). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030703
+  x-udape-filas: 360
+  x-udape-sha256: 76ee1158e854c6ef28957244ac261ab54419a6788b1cb54bd67939c6f3ec488d
+- name: c01030704
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/inversion_publica_departamento_sector/inversion_publica.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030704 — Inversión pública por departamento y sector
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: departamento
+      type: string
+      description: Desglose de la partida por `departamento`. Sus valores se listan debajo.
+    - name: sector
+      type: string
+      description: Desglose de la partida por `sector`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - departamento
+    - sector
+  x-udape-codigo: c01030704
+  x-udape-filas: 7769
+  x-udape-sha256: b6567a9c831935a2de571567b6d7493f1076e88fbe6a5d986bcc75e3af10a020
+- name: c01030801
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/coparticipacion_tributaria_gobierno_autonomo_municipal_recursos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030801 — Coparticipación tributaria por gobierno autónomo municipal - recursos participación popular
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: municipio
+      type: string
+      description: Municipio o autonomía indígena, con el nombre que usa la fuente.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030801
+  x-udape-filas: 67776
+  x-udape-sha256: 178a23481a208ce7e9cdde2e353a3a331a63253897cdb75d78ba04e86ec484fd
+- name: c01030802
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/coparticipacion_tributaria_gobiernos_autonomos_municipales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030802 — Coparticipación tributaria de los gobiernos autónomos municipales por departamento - recursos
+    participación popular
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: departamento
+      type: string
+      description: Departamento de Bolivia.
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01030802
+  x-udape-filas: 380
+  x-udape-sha256: 1154c5614ee3adfd38ecf3e60f125429c1a8b227d6f61095da798115a858223b
+- name: c01030803
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/universidades_coparticipacion_tributaria/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030803 — Universidades - coparticipación tributaria
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: entidad
+      type: string
+      description: Entidad de la fila.
+    - name: entidad_ruta
+      type: string
+      description: Ruta completa de `entidad` con los grupos que la contienen, separados por ' > '. Identifica la
+        categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: dato_faltante
+      type: string
+      description: Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030803
+  x-udape-filas: 2304
+  x-udape-sha256: 8d308b064f2797938b85b23d4dad86fa450b8e896d4d8ccf848bfc7007711841
+- name: c01030804
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/hipc_transferencias_gobiernos_autonomos_municipales_derivadas_ley/transferencias.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030804 — HIPC - transferencias a gobiernos autónomos municipales derivadas de la ley del diálogo 2000
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: departamento
+      type: string
+      description: Desglose de la partida por `departamento`. Sus valores se listan debajo.
+    - name: municipio
+      type: string
+      description: Desglose de la partida por `municipio`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - departamento
+    - municipio
+  x-udape-codigo: c01030804
+  x-udape-filas: 27936
+  x-udape-sha256: 74bbea1db7460e60d075797dcc6fa50d30815c514e333259be81251fd9a5ad65
+- name: c01030805_transferencias
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_municipales/transferencias.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030805 — IDH - transferencias a gobiernos autónomos municipales (transferencias)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: departamento
+      type: string
+      description: Desglose de la partida por `departamento`. Sus valores se listan debajo.
+    - name: municipio
+      type: string
+      description: Desglose de la partida por `municipio`. Sus valores se listan debajo.
+    - name: mes
+      type: integer
+      description: Mes (1 = enero, 12 = diciembre).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - mes
+    - variable
+    - departamento
+    - municipio
+  x-udape-codigo: c01030805
+  x-udape-filas: 83882
+  x-udape-sha256: 30cb832440a743946d28a490296b700d6e00599981c481d609cbad203e300b1c
+- name: c01030805_transferencias_anual
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_municipales/transferencias_anual.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030805 — IDH - transferencias a gobiernos autónomos municipales (transferencias_anual)
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: departamento
+      type: string
+      description: Desglose de la partida por `departamento`. Sus valores se listan debajo.
+    - name: municipio
+      type: string
+      description: Desglose de la partida por `municipio`. Sus valores se listan debajo.
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+    - departamento
+    - municipio
+  x-udape-codigo: c01030805
+  x-udape-filas: 7243
+  x-udape-sha256: c01f236d52ae239e527566f188d07452a187e31bd23785ea09eb8eefb404c39e
+- name: c01030806
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_departamentales/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030806 — IDH - transferencias a gobiernos autónomos departamentales
+  schema:
+    fields:
+    - name: seccion
+      type: string
+      description: Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: entidad
+      type: string
+      description: Entidad de la fila.
+    - name: medida
+      type: string
+      description: 'Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con '' > ''.'
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01030806
+  x-udape-filas: 2680
+  x-udape-sha256: db2190afad1523c316932a3b21c6923367a0978799a933f797ff15c75d36e12a
+- name: c01030807
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/idh_transferencias_universidades/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030807 — IDH - transferencias a universidades
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: mes
+      type: integer
+      description: 'Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular.'
+    - name: entidad
+      type: string
+      description: Entidad de la fila.
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01030807
+  x-udape-filas: 3168
+  x-udape-sha256: 55689c63bcaabcda0a4ef84688543c0f7a79ffd085e0c30587232de9aead980f
+- name: c01030808
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/bolivia_resumen_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030808 — Bolivia resumen: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030808
+  x-udape-filas: 575
+  x-udape-sha256: 29fd73c38a8f30a9fcef6d756b8ad64ad35b249dfba71a2bd89bd2edcbd86c84
+- name: c01030809
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/chuquisaca_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030809 — Chuquisaca: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030809
+  x-udape-filas: 3675
+  x-udape-sha256: 8e35f8a988d1d5aca5020168bfd372dc5f87f7b7eff46197c44e421af1a8bb9f
+- name: c01030810
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/paz_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030810 — La Paz: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030810
+  x-udape-filas: 9650
+  x-udape-sha256: 716f756e7a5e4acd88fbef23657874cb0f3b5ef5b9491c9bc3e834e9ccfefe42
+- name: c01030811
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/cochabamba_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030811 — Cochabamba: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030811
+  x-udape-filas: 5625
+  x-udape-sha256: 1f720ca715dbc66f93cddb5ba55b1e1c9fa8551026f4805161d9dcaa4cc96151
+- name: c01030812
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/oruro_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030812 — Oruro: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030812
+  x-udape-filas: 4500
+  x-udape-sha256: 7d5469aa94cf1167435611cc769bfeef77f769252e438380b777ce1fb9e4b7bb
+- name: c01030813
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/potosi_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030813 — Potosí: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030813
+  x-udape-filas: 5025
+  x-udape-sha256: 0feb46fbbef9a31d3b7ebdf587775c266e39e97d1fa3adf2419d3ee8f08f3ff9
+- name: c01030814
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/tarija_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030814 — Tarija: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030814
+  x-udape-filas: 1750
+  x-udape-sha256: c547fa6d8b9c8f2738f68b044b4c6090fe4c6c1fac615f1e7ab067d850d31601
+- name: c01030815
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/santa_cruz_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030815 — Santa Cruz: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: ciudad
+      type: string
+      description: Ciudad a la que se refieren los datos (figura en el título del cuadro).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030815
+  x-udape-filas: 6575
+  x-udape-sha256: 88f350cca72ae06d2c4266f1048f7b56e4aa976913343cdcf4ac74a70fe77137
+- name: c01030816
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/beni_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030816 — Beni: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030816
+  x-udape-filas: 2625
+  x-udape-sha256: 56a762114ba4d58a30185a8d0e00e7030b86b5e88fea586962ecb4b40187e06d
+- name: c01030817
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/pando_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: 'c01030817 — Pando: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii'
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: concepto
+      type: string
+      description: Categoría o concepto de la fila.
+    - name: concepto_ruta
+      type: string
+      description: Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica
+        la categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+    - name: notas
+      type: string
+      description: Identificadores de las notas al pie que se aplican a la fila, separados por comas.
+  x-udape-codigo: c01030817
+  x-udape-filas: 2075
+  x-udape-sha256: dd8f1a0e56ff54f6c03c100a3f9ef5fbb5569a7f7b714c4c3705ac544257abe0
+- name: c01030818
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/ingresos_gobiernos_autonomos/datos.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030818 — Ingresos de gobiernos autónomos
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año (gestión).
+    - name: entidad
+      type: string
+      description: Entidad de la fila.
+    - name: entidad_ruta
+      type: string
+      description: Ruta completa de `entidad` con los grupos que la contienen, separados por ' > '. Identifica la
+        categoría sin ambigüedad cuando el nombre se repite.
+    - name: nivel
+      type: integer
+      description: Nivel de profundidad en la jerarquía (1 = más general).
+    - name: valor
+      type: number
+      description: Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número.
+    - name: preliminar
+      type: boolean
+      description: Verdadero si la fuente marca el dato como preliminar y puede revisarlo.
+    - name: es_agregado
+      type: boolean
+      description: Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»).
+  x-udape-codigo: c01030818
+  x-udape-filas: 270
+  x-udape-sha256: c58aabb39227d6093f4d18fb94f5c8a74bac6dbe22d17dcdd2fdc6dc4be60eae
+- name: c01030901
+  path: https://raw.githubusercontent.com/andres-chirinos/dossier_udape/main/datos/macroeconomico/fiscal/stock_deuda_publica_interna_tgn/stock.parquet
+  format: parquet
+  mediatype: application/vnd.apache.parquet
+  title: c01030901 — Stock de la deuda pública interna del tesoro general de la nación
+  schema:
+    fields:
+    - name: anio
+      type: integer
+      description: Año.
+    - name: variable
+      type: string
+      description: Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).
+    - name: valor
+      type: number
+      description: Valor publicado en la unidad del paquete.
+    - name: preliminar
+      type: boolean
+      description: La fuente marca el año como preliminar.
+    primaryKey:
+    - anio
+    - variable
+  x-udape-codigo: c01030901
+  x-udape-filas: 847
+  x-udape-sha256: 3592f0e7eea70bc130777ed621d09d97032f508f130a67ca1140652d25a19491

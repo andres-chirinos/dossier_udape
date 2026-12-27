@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T05:37:23Z",
+  "concept_id": "classifications/frecuencias",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 346,
+        "profiled_at": "2026-12-27T05:37:23Z",
+        "row_count": 6
+      },
+      "target_ref": "classifications/frecuencias.csv",
+      "target_sha256": "ee5b99f3d1ef4fb248c76f6d780ee18482b157d4d4053186f2d16bca0109f172"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

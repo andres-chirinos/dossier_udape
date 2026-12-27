@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/territorios",
+  "resources": [
+    {
+      "id": "territorios-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/territorios.csv",
+      "contract_ref": "classifications/territorios.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 204
+    },
+    {
+      "id": "territorios-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/territorios.parquet",
+      "contract_ref": "classifications/territorios.datapackage.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1526
+    }
+  ]
+}
