@@ -4,3 +4,8 @@ codigo/evaluacion/trabajo/
 .venv/
 .pytest_cache/
 .ruff_cache/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.astro/
+dashboard/public/data/
+dashboard/test-results/

@@ -154,3 +154,22 @@ external:
         uri: https://github.com/andres-chirinos/dossier_udape
     notes: "ODKN v0.4 / OKF v0.3 sobre los 705 cuadros (1,543,766 filas) en datos/, sin duplicar Parquet; CSV UTF-8 sin BOM ni CRLF, status draft, TLP:CLEAR."
 ```
+
+## Explorador editorial (`dashboard/`)
+
+El directorio [`dashboard/`](dashboard/) incluye un explorador web estático (**Astro 5 + Observable JS**, 100 % sin conexión) organizado en seis vistas (`Resumen`, `Economía`, `Sectores`, `Sociedad`, `Territorio` y `Datos`), más un buscador global con `<dialog>` nativo (`Buscar`, atajo `⌘K` / `Ctrl+K` / `/`).
+
+- **Sincronización de solo lectura**: `dashboard/scripts/sync_data.py` lee `datos/` y `knowledge/crosswalks/` sin modificarlos y genera archivos locales (excluidos de Git en `dashboard/public/data/`) con los 768 fragmentos **CSV limpio (UTF-8)**, las 768 copias originales en **Parquet**, el catálogo, el índice de búsqueda saneado y las vistas precalculadas.
+- **Visor interactivo dual**: cualquiera de los 705 cuadros se abre bajo demanda en `/datos/?cuadro=<slug>` con gráficos Observable, tabla paginada (`100` filas/página) para cuadros masivos, estado contable pivotado en los 83 cuadros con modelo y descarga directa en CSV y Parquet.
+- **Territorio sin conexión**: mapa coroplético local de los 9 departamentos (`dashboard/src/data/bolivia-deptos.json`, procedente de `andres-chirinos/ine-data`) y comparativas departamentales, municipales y por ciudad capital con aviso explícito de que el Dossier no publica PIB departamental.
+- **Despliegue**: `.github/workflows/deploy-pages.yml` sincroniza los datos con `uv`, compila el sitio con `SITE_URL` y `BASE_PATH`, y publica `knowledge/` junto al explorador en `dashboard/dist/knowledge/`.
+
+### Previsualización local y pruebas
+
+```bash
+.venv/bin/python dashboard/scripts/sync_data.py
+cd dashboard && npm ci
+BASE_PATH=/ npm run build
+node scripts/preview.mjs   # http://127.0.0.1:4329/
+PLAYWRIGHT_SKIP_BUILD=1 npx playwright test
+```

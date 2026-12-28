@@ -1,0 +1,22 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  source?: string;
+}
+
+const { eyebrow, title, subtitle, source = 'Dossier de UDAPE' } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="page-header-copy">
+    <p class="page-eyebrow">{eyebrow}</p>
+    <h1 class="page-title">{title}</h1>
+    <p class="page-subtitle">{subtitle}</p>
+  </div>
+  <div class="source-pill">
+    <span>Fuente:</span>
+    <strong>{source}</strong>
+  </div>
+</header>

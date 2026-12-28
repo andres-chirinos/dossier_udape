@@ -1,0 +1,108 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import KpiStrip from '../../components/KpiStrip.astro';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<EditorialLayout
+  title="Sectores"
+  description="Estadísticas sectoriales de Bolivia: hidrocarburos, litio, minería, industria, agropecuario, energía y turismo."
+  activeRoute="/sectores/"
+>
+  <PageHeader
+    eyebrow="Área productiva"
+    title="Sectores"
+    subtitle="Desempeño de las actividades extractivas, industriales, agrícolas y de servicios de infraestructura."
+    source="UDAPE"
+  />
+
+  <KpiStrip
+    cols={4}
+    items={[
+      { label: 'Cuadros', value: '69', delta: '9 subáreas productivas', id: 'kpi-sec-cuadros' },
+      { label: 'Minería', value: '—', delta: 'Valor de producción mineral', tone: 'accent', id: 'kpi-sec-mineria' },
+      { label: 'Litio', value: '—', delta: 'Carbonato grado técnico', id: 'kpi-sec-litio' },
+      { label: 'Regalías', value: '—', delta: 'Hidrocarburos (11% + 1%)', id: 'kpi-sec-regalias' },
+    ]}
+  />
+
+  <section class="grid-12" aria-label="Gráficos sectoriales">
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Hidrocarburos</h2>
+          <p class="card-desc">Liquidación total anual de regalías y participaciones (11% + 1%).</p>
+        </div>
+        <span class="card-meta" id="sec-meta-regalias">—</span>
+      </div>
+      <div id="sec-chart-regalias" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Millones de dólares</span>
+        <a href={`${base}datos/?cuadro=c02020108`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Minería</h2>
+          <p class="card-desc">Valor anual de la producción nacional por mineral principal.</p>
+        </div>
+        <span class="card-meta" id="sec-meta-mineria">—</span>
+      </div>
+      <div id="sec-legend-mineria"></div>
+      <div id="sec-chart-mineria" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Millones de dólares</span>
+        <a href={`${base}datos/?cuadro=c02080107`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Evaporíticos</h2>
+          <p class="card-desc">Producción nacional anual de carbonato de litio grado técnico.</p>
+        </div>
+        <span class="card-meta" id="sec-meta-litio">—</span>
+      </div>
+      <div id="sec-chart-litio" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Toneladas métricas</span>
+        <a href={`${base}datos/?cuadro=c02090101`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Agropecuario</h2>
+          <p class="card-desc">Principales cultivos por volumen de producción en el último año.</p>
+        </div>
+        <span class="card-meta" id="sec-meta-agro">—</span>
+      </div>
+      <div id="sec-chart-agro" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Miles de toneladas métricas</span>
+        <a href={`${base}datos/?cuadro=c02040105`}>Abrir cuadro →</a>
+      </p>
+    </article>
+  </section>
+
+  <section class="section-spacer" aria-label="Subáreas sectoriales">
+    <div class="section-bar">
+      <h2 class="section-title">Subáreas</h2>
+      <p class="section-note">Acceso directo a los 69 cuadros sectoriales.</p>
+    </div>
+    <div id="sectores-subareas" class="subarea-grid"></div>
+  </section>
+
+  <script>
+    import { mountSectores } from '../../ojs/sectores.ojs.js';
+    import { mountWithErrorBoundary } from '../../ojs/runtime.js';
+    mountWithErrorBoundary(mountSectores);
+  </script>
+</EditorialLayout>

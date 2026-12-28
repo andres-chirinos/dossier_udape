@@ -1,0 +1,184 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import KpiStrip from '../components/KpiStrip.astro';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const catalogPath = path.resolve(process.cwd(), 'public/data/catalog.json');
+if (!fs.existsSync(catalogPath)) {
+  throw new Error(`Falta catalog.json en ${catalogPath}; ejecute sync_data.py antes de compilar.`);
+}
+const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+if (!Array.isArray(catalog) || catalog.length === 0) {
+  throw new Error('catalog.json está vacío o no es una lista.');
+}
+const areaCounts: Record<string, number> = {
+  macroeconomico: 0,
+  sectorial: 0,
+  social: 0,
+};
+const subareas = new Set<string>();
+for (const item of catalog) {
+  if (item.areaClave in areaCounts) areaCounts[item.areaClave] += 1;
+  if (item.subareaClave) subareas.add(item.subareaClave);
+}
+if (!areaCounts.macroeconomico || !areaCounts.sectorial || !areaCounts.social) {
+  throw new Error(`Conteos de área incompletos en catalog.json: ${JSON.stringify(areaCounts)}`);
+}
+const totalCuadros = catalog.length;
+const totalSubareas = subareas.size;
+---
+
+<EditorialLayout
+  title="Resumen"
+  description="Panorama editorial de las estadísticas económicas, sectoriales y sociales de Bolivia."
+  activeRoute="/"
+>
+  <PageHeader
+    eyebrow="Bolivia · Dossier estadístico"
+    title="Resumen"
+    subtitle={`Seis series emblemáticas del panorama macroeconómico y social a partir de ${totalCuadros} cuadros oficiales.`}
+    source="UDAPE"
+  />
+
+  <KpiStrip
+    cols={6}
+    items={[
+      { label: 'Cuadros', value: String(totalCuadros), delta: `3 áreas · ${totalSubareas} subáreas`, id: 'kpi-cuadros' },
+      { label: 'PIB', value: '—', delta: 'Variación real anual', tone: 'accent', id: 'kpi-pib' },
+      { label: 'Inflación', value: '—', delta: 'Interanual 12 meses', tone: 'danger', id: 'kpi-inflacion' },
+      { label: 'Pobreza', value: '—', delta: 'Incidencia moderada', tone: 'warn', id: 'kpi-pobreza' },
+      { label: 'Desocupación', value: '—', delta: 'Tasa trimestral', id: 'kpi-desocupacion' },
+      { label: 'Salud', value: '—', delta: 'Partos institucionales', id: 'kpi-salud' },
+    ]}
+  />
+
+  <section class="grid-12" aria-label="Series emblemáticas">
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Crecimiento</h2>
+          <p class="card-desc">Variación porcentual anual del producto interno bruto real.</p>
+        </div>
+        <span class="card-meta" id="meta-pib">—</span>
+      </div>
+      <div id="chart-pib" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Actividad económica a precios constantes</span>
+        <a href={`${base}datos/?cuadro=c01010102`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Inflación</h2>
+          <p class="card-desc">Variación interanual acumulada a doce meses (desde 2000).</p>
+        </div>
+        <span class="card-meta" id="meta-inflacion">—</span>
+      </div>
+      <div id="chart-inflacion" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Precios al consumidor, frecuencia mensual</span>
+        <a href={`${base}datos/?cuadro=c01050304`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Fiscal</h2>
+          <p class="card-desc">Ingresos, egresos y saldo global del sector público no financiero.</p>
+        </div>
+        <span class="card-meta" id="meta-fiscal">—</span>
+      </div>
+      <div id="legend-fiscal"></div>
+      <div id="chart-fiscal" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Millones de bolivianos corrientes</span>
+        <a href={`${base}datos/?cuadro=c01030101`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Exportaciones</h2>
+          <p class="card-desc">Valor oficial de productos tradicionales y no tradicionales.</p>
+        </div>
+        <span class="card-meta" id="meta-externo">—</span>
+      </div>
+      <div id="legend-externo"></div>
+      <div id="chart-externo" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Millones de dólares estadounidenses</span>
+        <a href={`${base}datos/?cuadro=c01020201`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Pobreza</h2>
+          <p class="card-desc">Incidencia nacional de pobreza moderada y pobreza extrema.</p>
+        </div>
+        <span class="card-meta" id="meta-pobreza">—</span>
+      </div>
+      <div id="legend-pobreza"></div>
+      <div id="chart-pobreza" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Método de línea de pobreza</span>
+        <a href={`${base}datos/?cuadro=c03060101`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Empleo</h2>
+          <p class="card-desc">Tasa nacional de desocupación trimestral desde 2016.</p>
+        </div>
+        <span class="card-meta" id="meta-empleo">—</span>
+      </div>
+      <div id="chart-empleo" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span id="note-empleo">Población económicamente activa</span>
+        <a href={`${base}datos/?cuadro=c03020102`}>Abrir cuadro →</a>
+      </p>
+    </article>
+  </section>
+
+  <section class="section-spacer" aria-label="Accesos temáticos">
+    <div class="section-bar">
+      <h2 class="section-title">Secciones</h2>
+      <p class="section-note">{`Explore cada ámbito o consulte los ${totalCuadros} cuadros en el catálogo.`}</p>
+    </div>
+    <div class="subarea-grid">
+      <a class="subarea-card" href={`${base}economia/`}>
+        <h3 class="card-title">Economía</h3>
+        <span class="subarea-card-value">{areaCounts.macroeconomico}</span>
+        <span class="subarea-card-meta">Cuentas nacionales, precios, finanzas, fisco y sector externo</span>
+      </a>
+      <a class="subarea-card" href={`${base}sectores/`}>
+        <h3 class="card-title">Sectores</h3>
+        <span class="subarea-card-value">{areaCounts.sectorial}</span>
+        <span class="subarea-card-meta">Agropecuario, hidrocarburos, minería, litio, industria y servicios</span>
+      </a>
+      <a class="subarea-card" href={`${base}sociedad/`}>
+        <h3 class="card-title">Sociedad</h3>
+        <span class="subarea-card-value">{areaCounts.social}</span>
+        <span class="subarea-card-meta">Pobreza, empleo, educación, salud, demografía y protección</span>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    import { mountResumen } from '../ojs/resumen.ojs.js';
+    import { mountWithErrorBoundary } from '../ojs/runtime.js';
+    mountWithErrorBoundary(mountResumen);
+  </script>
+</EditorialLayout>

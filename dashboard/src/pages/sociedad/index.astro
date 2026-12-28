@@ -1,0 +1,108 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import KpiStrip from '../../components/KpiStrip.astro';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<EditorialLayout
+  title="Sociedad"
+  description="Indicadores sociales de Bolivia: pobreza, desigualdad, empleo, educación, salud, demografía y vivienda."
+  activeRoute="/sociedad/"
+>
+  <PageHeader
+    eyebrow="Área social"
+    title="Sociedad"
+    subtitle="Evolución del bienestar, mercado laboral, servicios de educación y salud, demografía y protección social."
+    source="UDAPE"
+  />
+
+  <KpiStrip
+    cols={4}
+    items={[
+      { label: 'Cuadros', value: '352', delta: '10 subáreas sociales', id: 'kpi-soc-cuadros' },
+      { label: 'Gini', value: '—', delta: 'Desigualdad de ingreso nacional', tone: 'warn', id: 'kpi-soc-gini' },
+      { label: 'Salario', value: '—', delta: 'Salario mínimo nacional mensual', id: 'kpi-soc-salario' },
+      { label: 'Matrícula', value: '—', delta: 'Educación regular total', tone: 'accent', id: 'kpi-soc-matricula' },
+    ]}
+  />
+
+  <section class="grid-12" aria-label="Gráficos sociales">
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Desigualdad</h2>
+          <p class="card-desc">Índice de Gini nacional por serie metodológica de canasta alimentaria.</p>
+        </div>
+        <span class="card-meta" id="soc-meta-desigualdad">—</span>
+      </div>
+      <div id="soc-legend-desigualdad"></div>
+      <div id="soc-chart-desigualdad" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span id="soc-note-desigualdad">Escala de 0 a 1</span>
+        <a href={`${base}datos/?cuadro=c03060102`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Salarios</h2>
+          <p class="card-desc">Evolución anual del salario mínimo nacional nominal.</p>
+        </div>
+        <span class="card-meta" id="soc-meta-salarios">—</span>
+      </div>
+      <div id="soc-chart-salarios" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Bolivianos mensuales</span>
+        <a href={`${base}datos/?cuadro=c03020201`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Educación</h2>
+          <p class="card-desc">Evolución anual de estudiantes matriculados en educación regular.</p>
+        </div>
+        <span class="card-meta" id="soc-meta-educacion">—</span>
+      </div>
+      <div id="soc-chart-educacion" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span>Total subsistema regular</span>
+        <a href={`${base}datos/?cuadro=c03030203`}>Abrir cuadro →</a>
+      </p>
+    </article>
+
+    <article class="card span-6">
+      <div class="card-header">
+        <div class="card-heading">
+          <h2 class="card-title">Vacunación</h2>
+          <p class="card-desc">Cobertura de vacuna pentavalente (tercera dosis en menores de 1 año).</p>
+        </div>
+        <span class="card-meta" id="soc-meta-vacunacion">—</span>
+      </div>
+      <div id="soc-chart-vacunacion" class="chart-host"><div class="loading-state">Cargando serie...</div></div>
+      <p class="card-footer-note">
+        <span id="soc-note-vacunacion">Porcentaje menores de 1 año</span>
+        <a href={`${base}datos/?cuadro=c03040302`}>Abrir cuadro →</a>
+      </p>
+    </article>
+  </section>
+
+  <section class="section-spacer" aria-label="Subáreas sociales">
+    <div class="section-bar">
+      <h2 class="section-title">Subáreas</h2>
+      <p class="section-note">Acceso directo a los 352 cuadros sociales.</p>
+    </div>
+    <div id="sociedad-subareas" class="subarea-grid"></div>
+  </section>
+
+  <script>
+    import { mountSociedad } from '../../ojs/sociedad.ojs.js';
+    import { mountWithErrorBoundary } from '../../ojs/runtime.js';
+    mountWithErrorBoundary(mountSociedad);
+  </script>
+</EditorialLayout>
